@@ -3,11 +3,11 @@
 Local server for period-based timing in Jyotish. It states facts and the rule applied. Design, research notes and the
 session log are in `progress.md`; how to run the tests is in `test/README.md`.
 
-> **Status (2026-12-02):** all 20 test files pass with real Swiss Ephemeris. PyJHora comparisons pass for Vimshottari,
+> **Status (2026-12-02):** all 21 test files pass with real Swiss Ephemeris. PyJHora comparisons pass for Vimshottari,
 > the seven native nakshatra dashas (`diff_systems.py`, fixed and Sun-arc years) and the structural yogas
 > (`diff_yogas.py`). Agreement with PyJHora shows two implementations read a rule the same way, not that the rule is
 > right. **Still unverified:** the lord dossier against a trusted chart; its dignity and friendship tables are now checked against BPHS ch.3 (`test_tables_bphs.py`) but its combustion orbs, aspect counts and compound-relation table are not;
-> rectification on real charts, and the accuracy of any rule. (HTTP check 2026-12-02: a real MCP client listed 32 tools and called the yoga, transit, Ashtakavarga and gochara tools.) Transit windows were checked against published Saturn ingress dates, not against a source for the rules.
+> rectification on real charts, and the accuracy of any rule. (HTTP check 2026-12-02: a real MCP client listed 33 tools and called the yoga, transit, Ashtakavarga, gochara, partial-Shadbala and Ashtottari tools.) Transit windows were checked against published Saturn ingress dates, not against a source for the rules.
 
 **Install note:** use `mcp<2` (2.x removed `FastMCP`). For the PyJHora comparisons use `PyJHora==5.0.0` with
 `--no-deps`; 5.0.6 needs an `h3` build that failed on Python 3.14. 5.0.0 also needs `timezonefinder`, `numpy`,
@@ -38,7 +38,7 @@ Restart a running server after code changes. The server has no authentication: k
 when `timezone` is absent). Chart tools also need `latitude` and `geo_longitude` (east positive).
 Old time-zone records (pre-1906 India, war time) should be checked against a source.
 
-## Tools (32)
+## Tools (33)
 | Group | Tools |
 |---|---|
 | Reference (no birth data) | `dba_year_convention_table`, `dba_list_systems`, `dba_list_event_rules`, `dba_explain_rule` |
@@ -47,6 +47,7 @@ Old time-zone records (pre-1906 India, war time) should be checked against a sou
 | Chart context | `dba_lord_dossier`, `dba_sandhi_windows`, `dba_node_agents`, `dba_yoga_activation` |
 | Transit | `dba_sade_sati_overlay` (Saturn from the natal Moon, optional dasha overlay and Saturn's Ashtakavarga bindus), `dba_double_transit` (Jupiter and Saturn on a house, from Moon / lagna, optional lord and dasha overlay), `dba_transit_windows` (Jupiter / Saturn / Rahu / Ketu in chosen signs or houses), `dba_running_lord_gochara` (running lords and slow planets against the natal chart) |
 | Ashtakavarga | `dba_ashtakavarga` (BAV, SAV, prastara, gochara bindus at a date; two table variants) |
+| Strength | `dba_partial_shadbala` (Uccha, Kendradi, Naisargika, Dig bala in virupas; no total, no verdict) |
 | Other systems | `dba_nakshatra_dasha`, `dba_applicability_audit`, `dba_multi_system_matrix` |
 | Event windows and rectification | `dba_find_event_windows`, `dba_rectify_dasha`, `dba_blind_recovery_test` |
 | Measurement | `dba_chance_baseline`, `dba_validation_register`, `dba_backtest`, `dba_stack_report` |
