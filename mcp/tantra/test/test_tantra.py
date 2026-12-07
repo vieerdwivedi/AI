@@ -151,6 +151,21 @@ raises("varna bad", calc.varna_info, "q!")
 check("matrika chart 50+ letters", len(calc.matrika_chart()) >= 50)
 check("all 50 letters on 6 chakras", sum(len(l) for l in calc._CHAKRA_LETTERS.values()) == 50)
 
+# ------------------------------------------------------------- pronunciation / decomposition
+g = calc.pronunciation_guide("oṃ namaḥ śivāya")
+check("pron namah", g["words"][1]["respelling"] == "nuh-muhha", g["words"][1])
+check("pron shiva", g["words"][2]["respelling"] == "shih-vaa-yuh" and g["words"][2]["ipa"].startswith("ɕi"))
+check("pron hrim", calc.pronunciation_guide("hrīṃ")["words"][0]["respelling"] == "hreem")
+check("pron nasal assimilation", calc.pronunciation_guide("aṅka")["words"][0]["respelling"].startswith("uh"))
+check("pron devanagari input", calc.pronunciation_guide("ह्रीं")["words"][0]["respelling"] == "hreem")
+d = calc.decompose_bija("hrim")
+check("decompose hrim", [c["sound"] for c in d["components"]] == ["h", "r", "ī", "ṃ"] and d["entry_id"] == "hrim-bija" and "Mahamaya" in d["traditional_reading"])
+check("decompose unknown", calc.decompose_bija("pṛṭhu")["entry_id"] is None)
+check("tool pron", "respelling" in srv.pronunciation_guide("Om Hreem")["words"][1])
+check("tool decompose", srv.decompose_bija("klīṃ")["entry_id"] == "klim-bija")
+check("gap entries present", all(i in kb.by_id for i in ("bardo-thodol", "vedic-meters-chandas", "chod-practice", "vajra-body", "para-parapara-apara", "atharvaveda", "mantra-pronunciation-guide", "kriya-yoga-tradition")))
+check("kb >= 720", len(kb.entries) >= 720, len(kb.entries))
+
 # ------------------------------------------------------------- purposes / safety
 pf = calc.find_mantras_for_purpose("exam learning")
 check("purpose learning", pf["matched_purposes"][0]["purpose"] == "learning" and pf["matched_purposes"][0]["mantras"])
@@ -162,7 +177,7 @@ check("all PURPOSES ids exist", all(m in kb.by_id for _, (_, ms, bs, ds) in calc
 check("no entry gives marana procedure", not any("how to perform marana" in (e["summary"] + str(e["facts"])).lower() for e in kb.entries))
 
 # ------------------------------------------------------------- server tools
-check("tool count >= 45", len(asyncio.run(srv.mcp.list_tools())) >= 45)
+check("tool count >= 50", len(asyncio.run(srv.mcp.list_tools())) >= 50)
 check("overview", "Categories" in srv.tantra_overview())
 check("list_categories", set(srv.list_categories()) == set(core.CATEGORIES))
 check("get_entry", "Trika" in srv.get_entry("trika"))

@@ -24,7 +24,8 @@ mid = lambda nak: Q(40, 3) * nak + Q(20, 3)       # middle of nakshatra nak (0 =
 first = lambda s, nak: S.mahadashas(s, mid(nak))[0].lord
 
 totals = {"yogini": 36, "shodashottari": 116, "dwadashottari": 112, "panchottari": 105, "shatabdika": 100,
-          "chaturashiti_sama": 84, "dwisaptati_sama": 72, "shat_trimsha_sama": 36}
+          "chaturashiti_sama": 84, "dwisaptati_sama": 72, "shat_trimsha_sama": 36, "ashtottari": 108, "shashtihayani": 60,
+          "shashtihayani_jhora": 60}
 check("table totals", {n: d["total"] for n, d in S.SYSTEMS.items()} == totals)
 
 for name, nak, lord in (
@@ -41,9 +42,15 @@ for name, nak, lord in (
 for name, d in S.SYSTEMS.items():
     n = len(d["lords"])
     m = S.mahadashas(name, mid(3), "julian")
-    check(name + ": half balance at mid-star, contiguous, one cycle",
-          m[0].end == Q(d["years"][m[0].lord], 2) * Q("365.25") and m[0].start == -m[0].end and is_contiguous(m)
-          and m[-1].end - m[0].start == d["total"] * Q("365.25"))
+    if d.get("blocks"):
+        _, _, fr = S.start_lord(name, mid(3))
+        check(name + ": block system: balance = unelapsed share, contiguous, one cycle",
+              m[0].start == -fr * d["years"][m[0].lord] * Q("365.25") and is_contiguous(m)
+              and m[-1].end - m[0].start == d["total"] * Q("365.25"))
+    else:
+        check(name + ": half balance at mid-star, contiguous, one cycle",
+              m[0].end == Q(d["years"][m[0].lord], 2) * Q("365.25") and m[0].start == -m[0].end and is_contiguous(m)
+              and m[-1].end - m[0].start == d["total"] * Q("365.25"))
     for mode in S.SUB_STARTS:
         k = S.children(name, m[1], mode)
         exp = d["lords"][(d["lords"].index(m[1].lord) + (mode == "next")) % n]
@@ -59,7 +66,30 @@ r = S.find_periods("yogini", mid(0), lambda p: p.lord == "Rahu", 1, 0, 36 * Q("3
 check("find_periods over 3 cycles", len(r["periods"]) == 3 and not r["truncated"])
 check("find_periods truncated flag", S.find_periods("yogini", mid(0), lambda p: True, 2, 0, 20000, max_results=3)["truncated"])
 check("vimshottari delegates to the exact core", S.mahadashas("vimshottari", 100) == v.mahadashas(100))
-check("ashtottari timeline refused", raises(lambda: S.mahadashas("ashtottari", 1), NotImplementedError))
+# ---- block systems (BPHS 46.17-20 and 46.40-42), hand-listed from the verses: first lord of every star, 0 = Ashwini
+ASHT = {5: "Sun", 6: "Sun", 7: "Sun", 8: "Sun", 9: "Moon", 10: "Moon", 11: "Moon", 12: "Mars", 13: "Mars", 14: "Mars", 15: "Mars",
+        16: "Mercury", 17: "Mercury", 18: "Mercury", 19: "Saturn", 20: "Saturn", 21: "Saturn", 22: "Jupiter", 23: "Jupiter",
+        24: "Jupiter", 25: "Rahu", 26: "Rahu", 0: "Rahu", 1: "Rahu", 2: "Venus", 3: "Venus", 4: "Venus"}
+check("Ashtottari: lord of every star = Ardra Sun x4, Magha Moon x3, Hasta Mars x4, Anuradha Mercury x3, Purvashadha Saturn x3, "
+      "Dhanishta Jupiter x3, Uttarabhadra Rahu x4, Krittika Venus x3",
+      all(first("ashtottari", k) == v for k, v in ASHT.items()) and len(ASHT) == 27)
+SH = ["Jupiter"] * 3 + ["Sun"] * 4 + ["Mars"] * 3 + ["Moon"] * 3 + ["Mercury"] * 4 + ["Venus"] * 3 + ["Saturn"] * 3 + ["Rahu"] * 4
+check("Shashtihayani (verse reading 3,4,3,3,4,3,3,4): lord of every star from Ashwini", [first("shashtihayani", k) for k in range(27)] == SH)
+SHJ = list(SH)
+SHJ[13] = "Moon"
+check("shashtihayani_jhora differs from the verse reading only for Chitra (Moon instead of Mercury)",
+      [first("shashtihayani_jhora", k) for k in range(27)] == SHJ and sum(a != b for a, b in zip(SH, SHJ)) == 1)
+blk = S.SYSTEMS["ashtottari"]["blocks"]
+check("Ashtottari: the middle of Hasta's block (stars 12-15) leaves exactly half of Mars's 8 years",
+      S.mahadashas("ashtottari", Q(40, 3) * 12 + Q(80, 3))[0].end == Q(4) * Q("365.25"))
+check("Ashtottari: Moon at the first degree of the block (Ardra start) leaves the full 6 years of the Sun",
+      S.mahadashas("ashtottari", Q(40, 3) * 5)[0].end == 6 * Q("365.25"))
+check("Shashtihayani: Moon 3 stars into the Sun's 4-star block leaves 1/4 of 10 years; the PyJHora rule (share of star / 4 slots) gives 7/8 at the star start",
+      S.mahadashas("shashtihayani", Q(40, 3) * 6)[0].end == Q(10, 4) * Q("365.25")
+      and S.start_lord("shashtihayani_jhora", Q(40, 3) * 6)[2] == 0)
+check("block tables cover the 27 stars exactly once",
+      all(sorted((f + k) % 27 for _, f, n in S.SYSTEMS[nm]["blocks"] for k in range(n)) == list(range(27)) for nm in ("ashtottari", "shashtihayani", "shashtihayani_jhora")))
+check("no conditional system is left without a native timeline", S.NOT_NATIVE == {})
 check("bad sub_start refused", raises(lambda: S.children("yogini", S.mahadashas("yogini", 1)[0], "x")))
 
 # ---------- applicability

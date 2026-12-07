@@ -98,6 +98,19 @@ def chara_marriage_windows(state: ChartState, start: date, end: date, min_antard
 
 
 @tool
+def narayana_dasha(state: ChartState, chart: str = "rasi", convention: str = "pvr", cycles: int = 2, with_antardashas: bool = True, time_basis: str = "solar") -> dict[str, Any]:
+    """Narayana dasa (PVR/Rath): start = stronger of lagna/7th, progression by sign type, Saturn/Ketu exceptions, years by count to lord, 12 equal sub-periods. chart: 'rasi' or 'navamsa' (the marriage dasa). convention: 'pvr' or 'rath' (sub-period direction/exceptions). time_basis: 'solar' (1 year = 360 deg of Sun) or 'mean' (365.25 d). Dates need birth data."""
+    return E.narayana_dasha(state, chart, convention, cycles, with_antardashas, time_basis)
+
+
+@tool
+def narayana_marriage_windows(state: ChartState, start: date, end: date, chart: str = "navamsa", convention: str = "pvr", min_antardasha_score: int = 2,
+                              cycles: int = 2, time_basis: str = "solar", max_rows: int = 40) -> dict[str, Any]:
+    """Narayana (default Navamsa) antardashas between two dates whose sign connects to K.N. Rao's marriage points (DK, DK in Navamsa, A7, UL, 7th lord, 7th from Navamsa lagna; 2nd/7th from UL). Heuristic over-generating checklist: narrow with upapada_timing."""
+    return E.narayana_marriage_windows(state, start, end, chart, convention, min_antardasha_score, cycles, time_basis, max_rows)
+
+
+@tool
 def navamsa_upapada(state: ChartState) -> dict[str, Any]:
     """UL, Arudha Lagna and Darapada computed inside the Navamsa (D9) chart, next to the rasi UL."""
     return E.navamsa_upapada(state)

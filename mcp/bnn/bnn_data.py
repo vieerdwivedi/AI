@@ -39,8 +39,6 @@ MACRO_MICRO = {"Jupiter": (12.0, 1.0), "Saturn": (30.0, 2.5), "Rahu": (18.0, 1.5
 DEGREES_PER_YEAR = {"Jupiter": 2.5, "Saturn": 1.0, "Rahu": 30.0 / 18.0, "Ketu": 30.0 / 18.0}
 
 # Sign gender as given in S15 (Kumar, following Rao); tier C, not checked against Rao's own text.
-SIGN_GENDER = ["male", "female", "female", "female", "male", "female", "female", "male", "male", "male", "female", "male"]
-
 PLANETS = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
 SEVEN = PLANETS[:7]
 NODES = ["Rahu", "Ketu"]
@@ -191,20 +189,6 @@ RELATION_KARAKAS = [
     ("servants", "Saturn", "S15", ""),
     ("guru_teacher", "Jupiter", "S15", ""),
     ("friends", "Mercury", "S15", ""),
-    ("first_son", "Sun", "S15", "Kumar: Sun = father and first son (supports the example-derived 'sons: Sun' row)"),
-    ("second_son", "Mars", "S15", ""),
-    ("daughter", "Venus", "S15", ""),
-    ("second_wife", "Mercury", "S15", "male chart"),
-    ("third_wife", "Moon", "S15", "male chart"),
-    ("second_husband", "Jupiter", "S15", "female chart"),
-    ("third_husband", "Saturn", "S15", "female chart"),
-    ("elder_sister_in_law", "Moon", "S15", ""),
-    ("father_elder_brother", "Saturn", "S15", ""),
-    ("father_younger_brother", "Mars", "S15", ""),
-    ("guru_teacher", "Jupiter", "S15", ""),
-    ("servants", "Saturn", "S15", ""),
-    ("friends", "Mercury", "S15", ""),
-    ("maternal_grandmother", "Ketu", "S15", "Kumar says grandmother; the Basic Rules list says maternal grandfather (DIFF-14)"),
     ("pilgrimage_religious_travel", "Ketu", "S1", "Rao: Jupiter's transit over the sign occupied by Ketu"),
     ("mouth_speech", "Rahu", "S1", "Rao: 'Rahu = mouth'"),
     ("tail_end_detachment", "Ketu", "S1", "Rao: 'Ketu = tail'; lineage: terminator"),
@@ -343,9 +327,6 @@ SOURCES = {
     "S16": {"tier": "C", "title": "BNN teaching summaries (Vaibhav Gupta class notes and a BNN techniques note; Scribd excerpts only)",
             "url": "https://www.scribd.com/document/385007678/BNN-Prediction-Techniques",
             "note": "Search excerpts only (the pages block automated access). Used for: nodes aspect 1-5-9-12 and not the 7th; an exchange activates when Jupiter or Saturn transits its signs; retro planets look to the sign behind."},
-    "S15": {"tier": "C", "title": "Jitender Kumar, Nadi Jyotisha Vol 1 (English edition, 2017; archive.org full text; follows Rao)",
-            "url": "https://archive.org/stream/NadiJyotishaVol1EnglishEdition/Nadi%20Jyotisha%20Vol%201%20(English%20Edition)_djvu.txt",
-            "note": "One practitioner's reading of the system. Used for: macro/micro progression, retrogression types, exchange before/after checks, a directional strength model, sign genders and extra relation karakas. Uses Lahiri, geocentric positions and mean nodes, matching this server's defaults."},
     "D": {"tier": "D", "title": "General Jyotisha convention", "url": "-", "note": "Used only to fill a gap and always labelled (for example combustion orbs)."},
     "S12": {"tier": "B", "title": "Phaladeepika/Vakri grahas (general retrograde convention)", "url": "https://en.wikipedia.org/wiki/Vakri_grahas",
             "note": "Retrograde planets give the effect of the previous sign (general Jyotisha, used for the retro option)."},
@@ -382,13 +363,8 @@ RULES = [
     ("BNN-N02", "nodes", "A lonely planet on one side of the axis with all others on the other side makes the native wander and meets impediments (Rao chart 60).", "S1x", "bnn_rahu_ketu_axis"),
     ("BNN-N03", "nodes", "Degree school: planets within about 3 degrees of Rahu or Ketu suffer in their karakatwas; planets close to Jupiter's degree prosper; a planet alone at the midpoint of the axis loses beneficence.", "S6", "bnn_rahu_ketu_axis"),
     ("BNN-N04", "nodes", "Rahu and Ketu are not good or bad by themselves; Ketu's sign is where Jupiter's transit brings religious travel; Ketu also acts as a terminator.", "S1", "bnn_read_planet"),
-    ("BNN-D05", "direction", "Retrogression has three types (inside a sign, into the next sign, into the previous sign). Natal planets lying between the degree where the planet turns retrograde and the degree where it turns direct are the ones most affected; retro action is quicker.", "S15", "bnn_retrograde_episodes"),
-    ("BNN-D06", "direction", "A stationary planet (almost no daily motion) acts with concentrated force; a planet near the Sun is combust (standard orbs, general Jyotisha).", "D", "bnn_build_chart"),
-    ("BNN-N05", "nodes", "Option: Rahu and Ketu relate to other planets by the 1st, 5th, 9th and 12th only, not the 7th (teaching summary). Off by default.", "S4", "bnn_planet_relations"),
     # --- exchange
     ("BNN-P01", "parivartana", "Exchange of signs (parivartana) is very important: analyse the planets as if each sat in its own sign.", "S2", "bnn_parivartana"),
-    ("BNN-P03", "parivartana", "Check an exchange before and after the swap: dignity of each planet, the planets conjoined with each, and whether the pair are applying or separating by degree; an exchange can also exist at the level of nakshatras.", "S15", "bnn_parivartana"),
-    ("BNN-P04", "parivartana", "An exchange is activated when Jupiter or Saturn transits a sign involved in it.", "S15", "bnn_exchange_triggers"),
     ("BNN-P02", "parivartana", "Two debilitated planets in exchange give neecha bhanga; a third planet conjoining one of the exchange pair has its karakatwas suffer.", "S2", "bnn_parivartana"),
     # --- sequences / order of contact
     ("BNN-Q01", "sequence", "Planets are met in zodiac order by a transiting planet: the planets ahead of a planet are what it will contact next; the planets behind were passed already.", "S1", "bnn_sequence"),
@@ -402,7 +378,6 @@ RULES = [
     ("BNN-T05", "timing", "Rao reads marriage when Jupiter contacts Venus, children when Jupiter contacts Venus (daughter) or returns to its natal sign (every 12 years), and a higher job when Jupiter/Saturn contact the Sun and Saturn.", "S1x", "bnn_event_windows"),
     ("BNN-T06", "timing", "Jupiter and Saturn double transit over the same natal planet or sign activates it; malefics in the 2nd and 12th from a planet cause bandhana (obstruction) until released.", "S7", "bnn_double_transit"),
     ("BNN-T07", "timing", "Progression: Jupiter moves one sign per year of age from its natal sign (12-year round); Saturn about one sign per 2.5 years (30-year round).", "S7", "bnn_progression"),
-    ("BNN-T10", "timing", "Macro/micro progression: the macro sign advances one sign per cycle (Jupiter 12 years, Saturn 30, Rahu/Ketu 18 backward) and, inside a cycle, a micro step advances one sign per 1, 2.5 and 1.5 years from the macro sign. It differs from the plain mean-motion estimate from the second cycle on.", "S15", "bnn_progression"),
     ("BNN-T08", "timing", "Bhrigu Bindu is the midpoint of Rahu to Moon; transits of benefics over it raise good results and malefics raise bad ones.", "S11", "bnn_bhrigu_bindu"),
     ("BNN-T09", "timing", "Jupiter's transit over Mercury is read for education; Saturn's transit over a planet marks change in what that planet signifies.", "S1", "bnn_education"),
     # --- marriage
@@ -487,15 +462,6 @@ SCHOOL_DIFFERENCES = [
      "views": ["Plain mean motion: the planet starts at its natal sign and advances one sign per mean sign-time (age 13: Jupiter natal + 1).",
                "S15 macro/micro: the macro sign advances every cycle and the micro sign restarts from it (age 13: Jupiter natal + 2)."],
      "server": "bnn_progression takes method = mean_motion (default) or macro_micro. Real dates always come from the ephemeris tools."},
-    {"id": "DIFF-13", "topic": "Strength model of relations",
-     "views": ["Percent hierarchy 100/75/50/25/15 (S4).", "Kumar (S15): conjunction 75-100, trine 75, 7th with 3rd and 11th 50, adjacent signs 20-90 depending on speed and direction."],
-     "server": "Weight profile kumar_directional uses 50 for 3rd/11th and the midpoint 55 for 2nd/12th; the source makes the adjacent value variable, so this is a placeholder."},
-    {"id": "DIFF-14", "topic": "Ketu's grandparent",
-     "views": ["Basic Rules list: Ketu = maternal grandfather.", "Kumar: Ketu = maternal grandmother."],
-     "server": "Both rows are in the relation table with their sources; none is preferred."},
-    {"id": "DIFF-15", "topic": "Progression",
-     "views": ["Plain mean motion from the natal sign (1 sign per year for Jupiter).", "Kumar macro/micro: macro sign advances each cycle, micro steps run inside it."],
-     "server": "bnn_progression takes method = mean_motion (default) or macro_micro; they agree in the first cycle and differ afterwards."},
     {"id": "DIFF-10", "topic": "Ayanamsa",
      "views": ["Lahiri is the working default in Indian practice; sign-based BNN makes a planet near a sign boundary ayanamsa-sensitive."],
      "server": "Default LAHIRI; bnn_sign_sensitivity shows which planets change sign under other ayanamsas."},

@@ -23,7 +23,7 @@ Config and prompt live in your existing `/agents` folder; the code is flat in `/
   tools.py          tool registry + built-ins (current_time, calculator, read_file, list_files)
   config.py session.py  config loader, saved conversations
   evals.py evals/   eval harness + sample cases  (python agent-framework/run.py --eval agent-framework/evals/sample_evals.json)
-  tests/            103 tests, all in temp folders  (python -m unittest discover -s agent-framework/tests)
+  tests/            118 tests, all in temp folders (the 3 dashboard-JS tests run in node and skip without it)  (python -m unittest discover -s agent-framework/tests)
 ```
 
 ## Quick start (from /workspaces/AI)
@@ -94,7 +94,12 @@ window, switch features off in the config.
 `agent.metrics_snapshot()`, `/metrics`, and an automatic file after every run (`[metrics]`): LLM calls, errors,
 input/output tokens (estimated when a provider reports none), latency avg/p50/p95/max, per-tool calls/errors/avg ms,
 runs, steps, failures, cost (set `price_*_per_1k`), context usage, plan progress, memory size.
-Formats: `json`, `jsonl` (append per run), `prometheus` (text exposition).
+**Exported to the project-level `/metrics` folder** (`[metrics] export_path`, default `metrics/metrics.json`) after every
+run and by `/export`. `format` takes one or more of `json` (latest snapshot), `prometheus` (text exposition) and `jsonl`
+(one line appended per run, i.e. history); the default `json, prometheus` writes `metrics/metrics.json` and
+`metrics/metrics.prom` (both overwritten each run, so they never grow). With one format the file is exactly
+`export_path`; with several the extension is swapped. A node_exporter textfile collector can scrape the `.prom` file, and
+with `--monitor` the same data is also served live at `http://127.0.0.1:8765/metrics`.
 
 ## Monitoring
 Live visibility into a running agent. Off by default; start it with `--monitor` (or `[monitor] enabled = true`):

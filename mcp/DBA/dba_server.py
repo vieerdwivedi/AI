@@ -34,6 +34,7 @@ import dba_validate as val
 import dba_vimshottari as vim
 import dba_yogas as yogas_
 import dba_ashtakavarga as ashtak_
+import dba_strength as strength_
 from dba_core import to_fraction
 from dba_time import to_utc
 
@@ -885,6 +886,26 @@ def dba_running_lord_gochara(birth: str, timezone: Optional[str] = None, longitu
                 rule_id="RUNNING-LORD-GOCHARA", school="whole-sign transit facts; graha drishti by count",
                 source="facts computed from the ephemeris and the natal chart; no interpretive rule applied",
                 context_options={"depth": depth, "variant": variant, "node": node, "node_aspects": node_aspects})}
+
+
+@tool
+def dba_partial_shadbala(birth: str, timezone: Optional[str] = None, longitude: Optional[float] = None,
+                         latitude: Optional[float] = None, geo_longitude: Optional[float] = None,
+                         ayanamsa: str = "LAHIRI", year_days: str = "julian", node: str = "mean",
+                         ambiguous: str = "earlier", nonexistent: str = "shift_forward") -> dict[str, Any]:
+    """The position-only parts of Shadbala for Sun..Saturn, in virupas: Uccha bala (distance from the deep debilitation point / 3, 0..60), Kendradi bala (60 / 30 / 15 by kendra, panapara, apoklima from the lagna), Naisargika bala (fixed 60, 51.43, 42.86, 34.29, 25.71, 17.14, 8.57) and Dig bala (distance from the powerless point / 3, 0..60; equal-house cusps from the lagna degree). Each sums only the parts built; NO total, no rupa and no 'strong' verdict is given because Saptavargaja, Ojayugma, Drekkana, the nine Kala bala parts, Cheshta bala and Drik bala are NOT built, so the 'strong (balibhiH)' condition of the Mahapurusha verse (BPHS 75.1) stays untested. Uccha, Kendradi and Naisargika equal PyJHora on 3,000 random charts; Dig bala is not differentially checked. Needs latitude and geo_longitude (east positive)."""
+    la, lo_ = _geo(latitude, geo_longitude, longitude)
+    c = _chart(birth, timezone, longitude, ayanamsa, year_days, ambiguous, nonexistent)
+    pos = natal.positions(c.utc, ayanamsa, node)
+    lag = natal.lagna(c.utc, la, lo_, ayanamsa)
+    cx = ctx.Context(pos, lag)
+    return {"lagna": {"longitude_deg": round(lag, 6), "sign": ctx.SIGNS[cx.lagna]},
+            "virupas": strength_.partial_shadbala(cx, pos, lag),
+            "not_built": ["Saptavargaja", "Ojayugma", "Drekkana", "Kala bala (nine parts)", "Cheshta bala", "Drik bala", "total / rupa / strong verdict"],
+            "provenance": c.provenance(
+                rule_id="PARTIAL-SHADBALA", school="standard Parashari / Saravali formulas; equal-house cusps for Dig bala",
+                source="formulas written from knowledge, not decoded from BPHS ch.27; Uccha, Kendradi and Naisargika equal PyJHora on 3,000 random charts",
+                context_options={"node": node})}
 
 
 # ---------- Phase 6: other dasha systems and convergence ----------

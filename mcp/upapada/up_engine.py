@@ -10,6 +10,7 @@ import up_astro as A
 import up_core as c
 import up_dasa as D
 import up_knowledge as K
+import up_narayana as NA
 import up_tables as T
 import up_timing as TM
 
@@ -242,7 +243,9 @@ def list_sources() -> dict[str, Any]:
 
 
 def list_conventions() -> dict[str, Any]:
-    return {"lordship": {"stronger_colord": "Scorpio: stronger of Mars/Ketu; Aquarius: stronger of Saturn/Rahu (Jaimini/PVR/Rath)", "classical": "Mars rules Scorpio, Saturn rules Aquarius"},
+    return {"lordship": {"stronger_colord": "Scorpio: stronger of Mars/Ketu; Aquarius: stronger of Saturn/Rahu (Jaimini/PVR/Rath)", "stronger_colord_jupiter": "as stronger_colord, plus Rath's rule: a node conjoined/aspected by Jupiter falls, so Mars/Saturn rules", "classical": "Mars rules Scorpio, Saturn rules Aquarius"},
+            "narayana_convention": {"pvr": "sub-period direction by the parity of the sign the lord of the stronger of dasa-sign/7th occupies; Saturn/Ketu tested in the stronger of dasa-sign/7th", "rath": "direction by parity of the dasa sign itself; Saturn/Ketu tested in the dasa sign"},
+            "time_basis": {"solar": "1 year = 360 degrees of the Sun's motion (PVR)", "mean": "365.25 days"},
             "exceptions": {"classical": "apply the 1st/7th arudha exception (BPHS, Jaimini, PVR, Rath)", "none": "ignore it (K.N. Rao school, as reported)"},
             "node": {"mean": "mean Rahu/Ketu (default)", "true": "true node"},
             "ayanamsa": list(A.AYANAMSA), "karaka_scheme": {"7": "7 chara karakas", "8": "8 with Rahu"}}
@@ -305,4 +308,28 @@ def chara_marriage_windows(state: A.ChartState, start: date, end: date, min_anta
     res = D.marriage_windows(ch, ul, a7, dk, state.utc_datetime(), datetime(start.year, start.month, start.day, tzinfo=_tz.utc),
                              datetime(end.year, end.month, end.day, tzinfo=_tz.utc), state.lordship, state.colord_override, exaltation_adjustment,
                              cycles, min_antardasha_score, max_rows)
+    return {**_header(state, ch), "upapada": c.sgd(ul), "darapada": c.sgd(a7), "darakaraka": dk, **res}
+
+
+def narayana_dasha(state: A.ChartState, chart: str = "rasi", convention: str = "pvr", cycles: int = 2, with_antardashas: bool = True,
+                   time_basis: str = "solar") -> dict[str, Any]:
+    """Narayana dasa (PVR/Rath). chart='navamsa' gives the Navamsa Narayana dasa used for marriage timing. Dates need birth data."""
+    ch = _chart(state)
+    birth = None if state.is_manual else state.utc_datetime()
+    res = NA.narayana_dasha(ch, birth, chart, convention, state.lordship, state.colord_override, cycles, with_antardashas, time_basis, state.ayanamsa)
+    return {**_header(state, ch), **res}
+
+
+def narayana_marriage_windows(state: A.ChartState, start: date, end: date, chart: str = "navamsa", convention: str = "pvr", min_antardasha_score: int = 2,
+                              cycles: int = 2, time_basis: str = "solar", max_rows: int = 40) -> dict[str, Any]:
+    if state.is_manual:
+        raise UpapadaError("narayana_marriage_windows needs birth data (dates), not a manual chart. Use narayana_dasha for offsets.")
+    from datetime import datetime, timezone as _tz
+    ch = _chart(state)
+    ul = c.bhava_pada(ch, 12, state.lordship, state.exceptions, _ov(state, c.sign_at(ch.lagna, 12)))["pada_index"]
+    a7 = c.bhava_pada(ch, 7, state.lordship, state.exceptions, _ov(state, c.sign_at(ch.lagna, 7)))["pada_index"]
+    dk = next(k for k in c.chara_karakas(ch, state.karaka_scheme) if k["karaka"] == "Darakaraka")["planet"]
+    res = NA.narayana_marriage_windows(ch, ul, a7, dk, state.utc_datetime(), datetime(start.year, start.month, start.day, tzinfo=_tz.utc),
+                                       datetime(end.year, end.month, end.day, tzinfo=_tz.utc), chart, convention, state.lordship, state.colord_override,
+                                       cycles, time_basis, state.ayanamsa, min_antardasha_score, max_rows)
     return {**_header(state, ch), "upapada": c.sgd(ul), "darapada": c.sgd(a7), "darakaraka": dk, **res}

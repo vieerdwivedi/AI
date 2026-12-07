@@ -8,7 +8,11 @@ Ashtottari: from Ardra, blocks of 4,3,4,3,... stars in the lord order Sun, Moon,
 (years 6,15,8,17,10,19,12,21). That is 28 stars (Abhijit counted); with the usual 27 stars (Abhijit absorbed into
 Uttarashadha / Shravana) Saturn's block has 3 stars: 20-22 in 1-based numbering, which is what PyJHora uses and what is coded.
 The 28-star variant (Abhijit as its own slot) is NOT built. Shashtihayani: from Ashwini, blocks 3,4,3,3,4,3,3,4 = 27 stars
-in the lord order Jupiter, Sun, Mars, Moon, Mercury, Venus, Saturn, Rahu (years 10,10,10,6,6,6,6,6).
+in the lord order Jupiter, Sun, Mars, Moon, Mercury, Venus, Saturn, Rahu (years 10,10,10,6,6,6,6,6). The verse says `trayam
+catushkam ca trayam ca iti punah punah` = 3, 4, 3, then again 3, 4, 3 ...: eight blocks 3,4,3,3,4,3,3,4 cover exactly 27 stars,
+which supports this reading. PyJHora (JHora) instead alternates 3,4,3,4,... over a 28-slot cycle that includes Abhijit, so its
+Moon block is 4 stars (Chitra is the Moon's) and its Mercury block 3; every other star has the same lord in both. Both are
+offered: `shashtihayani` (verse reading, default) and `shashtihayani_jhora` (differs from it only for Chitra).
 Sub-periods are proportional (parent x child years / total). Which lord opens the sub-periods is NOT verified in the
 notes, so it is the option `sub_start` ('own' = parent's lord, default; 'next' = the lord after it).
 """
@@ -32,11 +36,11 @@ def _system(pairs, anchor, direction, verses, note=None):
             "source": "BPHS ch.46 (Sanskrit numbering) " + verses, "note": note}
 
 
-def _blocks_system(pairs, blocks, verses, note=None):
+def _blocks_system(pairs, blocks, verses, note=None, balance="block", slots=None):
     """Systems in which each lord owns a block of consecutive stars: blocks = [(lord, first star 0..26, number of stars)]."""
     lords, years = _table(pairs)
     return {"lords": lords, "years": years, "total": sum(years.values()), "anchor": None, "direction": None,
-            "blocks": tuple(blocks), "source": "BPHS ch.46 (Sanskrit numbering) " + verses, "note": note}
+            "blocks": tuple(blocks), "balance": balance, "slots": slots or {}, "source": "BPHS ch.46 (Sanskrit numbering) " + verses, "note": note}
 
 
 # direction: 'from' = count from the anchor star to the birth star; 'to' = from the birth star forward to the anchor
@@ -77,6 +81,14 @@ SYSTEMS["ashtottari"] = _blocks_system(
 _SHASH_LORDS = ("Jupiter", "Sun", "Mars", "Moon", "Mercury", "Venus", "Saturn", "Rahu")
 SYSTEMS["shashtihayani"] = _blocks_system(
     list(zip(_SHASH_LORDS, (10, 10, 10, 6, 6, 6, 6, 6))), _consecutive(ASHWINI_, (3, 4, 3, 3, 4, 3, 3, 4), _SHASH_LORDS), "v.40-42")
+SYSTEMS["shashtihayani_jhora"] = _blocks_system(
+    list(zip(_SHASH_LORDS, (10, 10, 10, 6, 6, 6, 6, 6))), _consecutive(ASHWINI_, (3, 4, 3, 4, 3, 3, 3, 4), _SHASH_LORDS),
+    "v.40-42, as PyJHora / JHora count it",
+    "alternating 3,4 blocks over 28 slots with Abhijit; Abhijit holds a slot of Venus's block, so Venus has 3 real stars. BALANCE: PyJHora "
+    "takes the elapsed share as (share of the BIRTH STAR elapsed) / (slots in the block, 4 for Venus because Abhijit holds one), so a Moon late in a block gets a long balance; "
+    "this reproduces PyJHora exactly (checked on 150 charts) and disagrees with the block-proportional rule used for every other "
+    "system here incl. Ashtottari (which PyJHora also computes by block). Whether it is JHora's rule or a PyJHora quirk is NOT established.",
+    balance="star_over_block", slots={"Venus": 4})
 NOT_NATIVE = {}
 SUB_STARTS = ("own", "next")
 
@@ -103,6 +115,8 @@ def start_lord(system, moon_deg):
         for i, (_, first, size) in enumerate(s["blocks"]):
             if (nak - first) % 27 < size:
                 elapsed = (Fraction(moon_deg) - first * star) % 360
+                if s.get("balance") == "star_over_block":
+                    return nak, i, (elapsed % star) / star / s["slots"].get(s["lords"][i], size)   # PyJHora's rule, see SYSTEMS note
                 return nak, i, elapsed / (size * star)
         raise AssertionError("blocks must cover all 27 stars")
     if system == "yogini":

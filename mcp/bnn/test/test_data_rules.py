@@ -252,5 +252,18 @@ check("macro/micro Rahu goes backward: age 20 -> macro Taurus, micro Aries", mm(
 check("macro/micro Saturn: age 31 -> macro Taurus, micro Taurus (1 year into cycle 2)", mm("Saturn", 31) == ("Taurus", "Taurus"), mm("Saturn", 31))
 raises("macro/micro only for the slow planets", lambda: T.macro_micro(cg, "Mars" if cg.has("Mars") else "Sun", 5), "jupiter, saturn")
 
+# ---------------- exchange: applying / separating by real speeds (S15 check)
+from bnn_chart import Chart, Placement
+def _pl(sign, lon, speed): return Placement("x", sign, lon, speed < 0, speed)
+mk_ex = lambda moon_lon: Chart({"Mars": Placement("Mars", 1, 50.0, False, 0.6), "Venus": Placement("Venus", 0, 5.0, False, 1.2),
+                                "Moon": Placement("Moon", 0, moon_lon, False, 13.0), "Rahu": Placement("Rahu", 3, 100.0, True, -0.05),
+                                "Ketu": Placement("Ketu", 9, 280.0, True, -0.05)}, "male", "birth", {})
+m_sep = R.parivartana(mk_ex(12.0))[0]["companion_motion"]["Venus"]["Moon"]
+m_app = R.parivartana(mk_ex(2.0))[0]["companion_motion"]["Venus"]["Moon"]
+check("exchange companion ahead of Venus and faster is separating", m_sep["motion"] == "separating" and m_sep["ahead_of_partner_by_longitude"] and abs(m_sep["gap_deg"] - 7.0) < 1e-9, m_sep)
+check("exchange companion behind Venus and faster is applying", m_app["motion"] == "applying" and not m_app["ahead_of_partner_by_longitude"], m_app)
+check("exchange companion motion is 'unknown' for manual charts without speeds",
+      R.parivartana(C.build_manual({"Mars": {"sign": "Taurus", "degree": 20}, "Venus": {"sign": "Aries", "degree": 5}, "Moon": {"sign": "Aries", "degree": 12}, "Rahu": "Cancer"}, "male"))[0]["companion_motion"]["Venus"]["Moon"]["motion"].startswith("unknown"))
+
 print("ALL PASSED" if not F else "FAILED %d" % len(F))
 sys.exit(1 if F else 0)

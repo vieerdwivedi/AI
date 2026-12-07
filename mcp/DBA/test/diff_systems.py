@@ -9,7 +9,8 @@ Compared per chart and system (fixed MEAN_TROPICAL_YEAR on both sides, Moon from
   2. Maha boundaries over the first cycle         (agree to ~0.1 d = Moon-longitude noise)
   3. sub-periods of Maha 1 and Maha 2             (lord sequence and lengths; shows which `sub_start` PyJHora uses)
 Agreement shows that two implementations read the rule the same way; it does not show that the rule is right.
-Systems PyJHora does not implement natively (Ashtottari and Shashtihayani have no native DBA timeline) are not compared.
+Ashtottari (27-star form, Abhijit absorbed) and `shashtihayani_jhora` are compared with PyJHora's `ashtottari` and `shashtisama`.
+The verse-reading `shashtihayani` differs from PyJHora for Chitra only (Mercury vs Moon): test_systems.py pins that difference.
 PyJHora has no Chaturashiti-sama under that name ('karana_chaturaaseethi_sama' is another system), so it is skipped.
 """
 import os
@@ -30,7 +31,7 @@ from dba_core import render
 
 PJ_NAME = {"yogini": "yogini", "shodashottari": "shodasottari", "dwadashottari": "dwadasottari",
            "panchottari": "panchottari", "shatabdika": "satabdika", "dwisaptati_sama": "dwisatpathi",
-           "shat_trimsha_sama": "shattrimsa_sama"}
+           "shat_trimsha_sama": "shattrimsa_sama", "ashtottari": "ashtottari", "shashtihayani_jhora": "shashtisama"}
 N = int(sys.argv[1]) if len(sys.argv) > 1 else 25
 MODE = sys.argv[2] if len(sys.argv) > 2 else "fixed"
 if MODE not in ("fixed", "solararc"):

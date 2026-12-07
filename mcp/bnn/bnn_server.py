@@ -2,7 +2,7 @@
 
 Run as a script (NOT `python -m`), so the folder name `mcp` does not shadow the MCP SDK:
 
-    python mcp/bnn/main.py --http     # http://127.0.0.1:8004/mcp
+    python mcp/bnn/main.py --http     # http://127.0.0.1:8007/mcp
     python mcp/bnn/main.py            # stdio
 """
 from __future__ import annotations

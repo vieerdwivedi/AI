@@ -421,7 +421,8 @@ def get_festivals(location: Location, start_date: str, end_date: str, categories
     bad = cats - set(fe.CATEGORIES)
     if bad:
         raise PanchangError(f"Unknown categories {sorted(bad)}. Choose from {fe.CATEGORIES}")
-    rows = fe.build_calendar(E, loc, opt, a, b, cats - {"eclipse"}, search)
+    lunar_cats = cats - {"eclipse"}
+    rows = fe.build_calendar(E, loc, opt, a, b, lunar_cats, search) if lunar_cats else []
     if "eclipse" in cats:
         ja, jb = astro.local_midnight_jd(a, loc.tz), astro.local_midnight_jd(b + timedelta(days=1), loc.tz)
         for ev in ecl.eclipses(E, loc, ja, jb):

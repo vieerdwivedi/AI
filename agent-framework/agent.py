@@ -15,7 +15,7 @@ from config import Config, ConfigError
 from context import ContextManager, Message
 from llm import LLMProvider, LLMResponse, create_provider
 from memory import LongTermMemory
-from metrics import Metrics, export_snapshot
+from metrics import Metrics, export_snapshots
 from planner import Plan, PlanError, write_status
 from safety import LoopGuard, redact, run_with_timeout
 from session import SessionStore
@@ -497,9 +497,10 @@ class Agent:
             memory_items=len(self.memory.items) if self.memory is not None else None,
         )
 
-    def export_metrics(self, path: Optional[str] = None, fmt: Optional[str] = None) -> Path:
+    def export_metrics(self, path: Optional[str] = None, fmt: Optional[str] = None) -> list:
+        """Write the metrics files ([metrics] export_path/format unless overridden). Returns the paths."""
         target = self.cfg.resolve(path or self.cfg.metrics.export_path)
-        return export_snapshot(self.metrics_snapshot(), target, fmt or self.cfg.metrics.format)
+        return export_snapshots(self.metrics_snapshot(), target, fmt or self.cfg.metrics.format)
 
     # ---- persistence --------------------------------------------------------------------------------------
     def save(self) -> None:

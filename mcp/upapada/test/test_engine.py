@@ -193,6 +193,36 @@ class ChartTools(unittest.TestCase):
         self.assertIn("Darakaraka in Navamsa (DKN)", reasons)
         self.assertTrue(all("rao_dk_rule" in w for w in r["double_transit_windows"]))
 
+    def test_narayana_tools(self):
+        r = E.narayana_dasha(birth())
+        self.assertEqual(r["sequence"][0], r["seed"])
+        self.assertEqual(r["periods"][0]["start"], "1990-05-15")
+        n = E.narayana_dasha(birth(), chart="navamsa", convention="rath", cycles=1, time_basis="mean")
+        self.assertEqual(n["chart"], "navamsa")
+        self.assertEqual(len(n["periods"]), 12)
+        m = E.narayana_dasha(manual("Leo", BASE), with_antardashas=False)
+        self.assertNotIn("start", m["periods"][0])
+        for bad in ({"convention": "x"}, {"chart": "d10"}, {"time_basis": "x"}, {"cycles": 4}):
+            with self.assertRaises(c.UpapadaError):
+                E.narayana_dasha(birth(), **bad)
+
+    def test_narayana_marriage_windows(self):
+        r = E.narayana_marriage_windows(birth(), date(2005, 1, 1), date(2025, 12, 31))
+        self.assertEqual(r["chart"], "navamsa")
+        self.assertIn("Darapada (A7)", r["marriage_points"])
+        for row in r["candidates"]:
+            self.assertGreaterEqual(row["antardasha_score"], 2)
+            self.assertGreaterEqual(row["mahadasha_score"], 1)
+        with self.assertRaises(c.UpapadaError):
+            E.narayana_marriage_windows(manual("Leo", BASE), date(2005, 1, 1), date(2010, 1, 1))
+        with self.assertRaises(c.UpapadaError):
+            E.narayana_marriage_windows(birth(), date(2010, 1, 1), date(2005, 1, 1))
+
+    def test_jupiter_lordship_option_accepted(self):
+        st = manual("Sagittarius", mp(Mars="Capricorn", Rahu="Aries"), lordship="stronger_colord_jupiter")
+        self.assertIn(E.calculate_upapada(st)["upapada"]["lord"], ("Mars", "Ketu"))
+        self.assertIn("stronger_colord_jupiter", E.list_conventions()["lordship"])
+
     def test_activation_signs_include_a7_and_dkn(self):
         r = E.marriage_activation_signs(birth())
         txt = " ".join(" ".join(v) for v in r["activation_signs"].values())
@@ -432,6 +462,11 @@ class Knowledge(unittest.TestCase):
         self.assertIn("Jupiter, Mercury", body)
         self.assertIn("Ketu (Jaimini 1.1.10)", K.TOPICS["argala_ul"]["body"])
         self.assertNotIn("not modelled here", K.TOPICS["argala_ul"]["body"])
+
+    def test_narayana_topic(self):
+        self.assertIn("narayana_dasa_conventions", K.TOPICS)
+        self.assertIn("narayana_dasa_conventions", [r["id"] for r in E.search_knowledge("narayana dasa navamsa saturn ketu exception")["results"]][:3])
+        self.assertNotIn("Narayana dasa is not computed", K.TOPICS["timing_overview"]["body"])
 
     def test_documented_table_matches_engine(self):
         self.assertIn("| UL falls in house | 2 | 4 | 3 | 8 | 10 | 9 | 2 | 4 | 3 | 8 | 10 | 9 |", K.TOPICS["calculation"]["body"])

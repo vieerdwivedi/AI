@@ -1,6 +1,6 @@
 # BNN: research log and progress
 
-Status: **MCP server built and tested (39 tools). No agent yet (waiting for the go-ahead).**
+Status: **MCP server complete as scoped: 41 tools, 437 automated checks passing. No agent yet (waiting for the go-ahead).**
 
 ## Research performed (2026-12-02)
 
@@ -19,6 +19,10 @@ Searched and read the following. Tier = how much the server trusts it (see Readm
 | S10 | Scribd "Essence of Nadi" | C | Retro Jupiter, sign behind as 2nd (low confidence) |
 | S11 | Bhrigu Bindu notes | C | Rahu-to-Moon midpoint formula |
 | S12 | Vakri grahas (general) | B | Retrograde convention |
+| S13 | AstroSight profession combinations | C | Only its Saturn-pair table; the rest blends houses, D10, yogas and dasha and is not imported |
+| S14 | Zenodo paper, profession from Saturn (abstract only) | C | Confirms Saturn-based profession reading; no rule text taken |
+| S15 | Jitender Kumar, Nadi Jyotisha Vol 1 (archive.org full text) | C | Macro/micro progression, retrogression types, exchange before/after, directional strength model, sign genders, fuller relation list |
+| S16 | Scribd class notes / techniques excerpts (search excerpts only; pages block automated access) | C | Nodes aspect 1-5-9-12, exchange activated by Jupiter/Saturn transit, retro planets look behind |
 
 ### Key findings that shaped the design
 
@@ -54,29 +58,47 @@ Added `test/test_robustness.py` (seeded random charts and birth data). It found 
 
 Also cleaned up: a deprecated `datetime.utcnow()` and a convoluted younger-sibling filter (behavior unchanged; the Rao chart 1 sibling counts still pass).
 
+## Round 4: gaps closed and corpus widened
+
+Research: read Kumar's *Nadi Jyotisha Vol 1* in full text and the Vaibhav Gupta / BNN-techniques excerpts (Scribd blocks automated access, so only the search excerpts were used; no workaround attempted). Gaps found and now **implemented and tested**:
+
+1. `bnn_progression` `method = macro_micro` (Kumar). At age 13 Jupiter's macro sign is natal+1 and micro sign natal+2, unlike the plain estimate. Both kept (DIFF-15).
+2. `bnn_retrograde_episodes`: each retrograde episode of a transit planet from the ephemeris, with start/end degrees and natal planets inside the span, plus a stationary flag (BNN-D05).
+3. Exchange analysis: dignity before/after, companions before/after, closeness by degree, **applying or separating by real speeds** (added this round), nakshatra-level exchange (BNN-P03) and `bnn_exchange_triggers` (Jupiter/Saturn transit over an exchange's signs, BNN-P04).
+4. Weight profile `kumar_directional` (DIFF-13).
+5. Sign gender, extra relation karakas (first/second son, daughter, 2nd/3rd wife, 2nd/3rd husband, ...), combustion flag, stationary flag.
+6. Option `node_aspects = no_seventh_for_nodes` (BNN-N05, DIFF-5).
+7. Ketu's grandparent conflict recorded (DIFF-14).
+
+Corpus: `test/test_rao_charts.py` (79 checks, 12 charts plus the two in test_data_rules). One fixture assertion was wrong (chart 25: a planet sharing Saturn's sign correctly comes first at offset 0); fixed the test, not the engine. The rotation-invariance test found no engine issue.
+
+Incident worth recording: while closing these gaps I re-applied a patch to `bnn_data.py` that an earlier step had already applied, which duplicated rules, sources, differences and relation rows (66 rules listed, 6 duplicate rule ids, plus duplicate sources, differences and relation rows). It was caught by the uniqueness test, the duplicates were removed block by block (a backup of the pre-cleanup file was kept at /tmp during the session), and the registers were re-verified: 60 unique rule ids, 18 sources, 15 differences, every rule source resolves.
+
 ## Decisions
 
 * **Facts, not verdicts.** Each finding has `polarity` (support / damage / caution / info) saying which way the stated rule points. No probabilities, no remedies.
 * **No longevity module**, by design and by test.
-* **Rule register** (`bnn_data.RULES`, 52 rules, 15 sources, 12 documented school differences) with source id and tier; a test checks every rule points to a real tool and every rule id emitted by any tool exists in the register.
+* **Rule register** (`bnn_data.RULES`, 60 rules, 18 sources, 15 documented school differences) with source id and tier; a test checks every rule points to a real tool and every rule id emitted by any tool exists in the register.
 * **Sign-level readings never use Lagna.** Lagna is returned only as reference when latitude/longitude are given.
 * **Nodes**: always retrograde; Ketu is Rahu + 180. Mean node default (matches Drik-style ingress dates); true node optional.
 * **Degrees optional**: relations are sign-level; degrees only refine order within a sign, exact crossings, node-degree notes and the Bhrigu Bindu.
 
 ## Verification done
 
-* 281 automated checks (99 data/rules, 74 ephemeris/time, 89 server tools, 9 real-client protocol, 10 randomized robustness), all passing; run with `python mcp/bnn/test/run_all.py`.
+* 437 automated checks, all passing: 130 data/rules, 79 Rao worked charts, 96 ephemeris/time, 112 server tools, 9 real-client protocol, 11 randomized robustness. Run with `python mcp/bnn/test/run_all.py` (or suite by suite if your shell times out).
 * Rao chart 1 reproduced: Mercury-Venus exchange; Jupiter's order of contacts Mars, Rahu, Sun/Venus, Mercury/Saturn; Moon and Ketu behind Jupiter (elder sister); five younger brothers and one sister; Jupiter meets Venus at about 7, 19, 31 (marriage near 30), 43, 55. Chart 15: Mars-Saturn exchange, Saturn 7th from Jupiter, nothing behind Jupiter (eldest).
 * Ingress dates match known Lahiri ingresses (see Readme). Exact crossings round-trip to within 0.01 degree.
-* Stdio and streamable-HTTP (port 8004) verified with the MCP Python client.
+* Stdio and streamable-HTTP (port 8007) verified with the MCP Python client.
 
 ## Known limits / open items
 
-* Only two Rao charts are in the regression corpus (those whose planet positions are stated clearly in words). Adding more needs careful transcription from the book's chart diagrams.
-* The source pages for children, career and health from commercial sites were not read in full (only search excerpts); those event modules rely mostly on Rao's worked-chart comments (`S1x`) and the Basic Rules. No health module was built (BNN texts give body-part karakatwas only; they are in `bnn_karakatwas`).
-* Double transit and bandhana criteria come from course blurbs (tier C); exact teacher criteria are not published in what was read.
-* Node aspect variants (5-7-9 / 12th) are not coded (DIFF-5).
-* Planet-specific transit planet set is Jupiter, Saturn, Rahu, Ketu, Mars. Sun, Mercury, Venus, Moon transits are not offered.
+* Rao's worked charts: 14 are in the regression corpus (those whose positions the text states in words). The remaining charts need transcription from diagrams that are garbled in the scans; chart 27 Mars/Ketu is an inference (marked INFERRED).
+* Children, career and health rest mostly on Rao's worked-chart comments (`S1x`) and the Basic Rules; commercial pages on those topics were only partly read. `bnn_body_signatures` is descriptive, not medical.
+* Double transit and bandhana criteria come from course blurbs (tier C).
+* Tier C sources are one practitioner's views (Kumar) or class-note excerpts; where they disagree with Rao or each other the server shows both (see `bnn_school_differences`, 15 entries).
+* Transit planets offered: Jupiter, Saturn, Rahu, Ketu, Mars. Sun, Mercury, Venus and Moon transits are not offered (the Nadi texts time events by the slow planets).
+* Sign gender, combustion orbs and the stationary-speed thresholds are labelled tier C or D and are not Rao's figures.
+* Out of scope by design: dasha, longevity, remedies, verdicts, other Nadi systems, Bhrigu Samhita.
 
 ## For the agent (when asked to start)
 

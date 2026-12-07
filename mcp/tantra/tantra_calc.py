@@ -294,7 +294,8 @@ _CHAKRA_LETTERS = {
     "Muladhara (4 petals)": ["v", "ś", "ṣ", "s"], "Svadhisthana (6 petals)": ["b", "bh", "m", "y", "r", "l"], "Manipura (10 petals)": ["ḍ", "ḍh", "ṇ", "t", "th", "d", "dh", "n", "p", "ph"],
     "Anahata (12 petals)": ["k", "kh", "g", "gh", "ṅ", "c", "ch", "j", "jh", "ñ", "ṭ", "ṭh"], "Vishuddha (16 petals)": ["a", "ā", "i", "ī", "u", "ū", "ṛ", "ṝ", "ḷ", "ḹ", "e", "ai", "o", "au", "ṃ", "ḥ"], "Ajna (2 petals)": ["h", "kṣ"],
 }
-_TATTVA_VARGA = {
+_TATTVA_ECHO = {"a": "a", "ā": "a", "i": "i", "ī": "i", "u": "u", "ū": "u", "ṛ": "i", "e": "i", "ai": "i", "o": "u", "au": "u"}
+_VARGA = {
     "k": "Prithvi (earth)", "kh": "Jala (water)", "g": "Agni (fire)", "gh": "Vayu (air)", "ṅ": "Akasha (ether)",
     "c": "Gandha tanmatra (smell)", "ch": "Rasa tanmatra (taste)", "j": "Rupa tanmatra (form)", "jh": "Sparsha tanmatra (touch)", "ñ": "Shabda tanmatra (sound)",
     "ṭ": "Ghrana (nose)", "ṭh": "Rasana (tongue)", "ḍ": "Chakshus (eye)", "ḍh": "Tvak (skin)", "ṇ": "Shrotra (ear)",
@@ -382,3 +383,88 @@ def find_mantras_for_purpose(purpose: str) -> dict:
         out.append({"purpose": k, "label": label, "mantras": [{"id": m, "title": kb.by_id[m]["title"]} for m in mantras if m in kb.by_id],
                     "bijas": [{"id": b, "title": kb.by_id[b]["title"]} for b in bijas if b in kb.by_id], "deities_or_topics": [{"id": d, "title": kb.by_id[d]["title"]} for d in deities if d in kb.by_id]})
     return {"blocked": False, "matched_purposes": out, "disclaimer": "Traditional associations only; outcomes are not guaranteed. Tantric mantras are traditionally received from a guru. This is not medical, legal or financial advice."}
+
+
+# ----------------------------------------------------------------- pronunciation
+IPA_V = {"a": "ə", "ā": "aː", "i": "i", "ī": "iː", "u": "u", "ū": "uː", "ṛ": "r̩", "ṝ": "r̩ː", "ḷ": "l̩", "ḹ": "l̩ː", "e": "eː", "ai": "əi", "o": "oː", "au": "əu"}
+IPA_C = {"k": "k", "kh": "kʰ", "g": "ɡ", "gh": "ɡʱ", "ṅ": "ŋ", "c": "tʃ", "ch": "tʃʰ", "j": "dʒ", "jh": "dʒʱ", "ñ": "ɲ", "ṭ": "ʈ", "ṭh": "ʈʰ", "ḍ": "ɖ", "ḍh": "ɖʱ", "ṇ": "ɳ",
+         "t": "t̪", "th": "t̪ʰ", "d": "d̪", "dh": "d̪ʱ", "n": "n̪", "p": "p", "ph": "pʰ", "b": "b", "bh": "bʱ", "m": "m", "y": "j", "r": "r", "l": "l", "v": "ʋ", "ś": "ɕ", "ṣ": "ʂ", "s": "s", "h": "ɦ", "ḷ": "ɭ"}
+RE_V = {"a": "uh", "ā": "aa", "i": "ih", "ī": "ee", "u": "uu", "ū": "oo", "ṛ": "ri", "ṝ": "ree", "ḷ": "lri", "ḹ": "lree", "e": "ay", "ai": "eye", "o": "oh", "au": "ow"}
+RE_C = {"k": "k", "kh": "kh", "g": "g", "gh": "gh", "ṅ": "ng", "c": "ch", "ch": "chh", "j": "j", "jh": "jh", "ñ": "ny", "ṭ": "T", "ṭh": "Th", "ḍ": "D", "ḍh": "Dh", "ṇ": "N",
+        "t": "t", "th": "th", "d": "d", "dh": "dh", "n": "n", "p": "p", "ph": "ph", "b": "b", "bh": "bh", "m": "m", "y": "y", "r": "r", "l": "l", "v": "v", "ś": "sh", "ṣ": "sh", "s": "s", "h": "h", "ḷ": "L"}
+_NASAL_IPA = {"k": "ŋ", "ṅ": "ŋ", "c": "ɲ", "ñ": "ɲ", "ṭ": "ɳ", "ṇ": "ɳ", "t": "n̪", "n": "n̪", "p": "m", "m": "m", "b": "m"}
+_NASAL_RE = {"k": "ng", "c": "ny", "ṭ": "N", "t": "n", "p": "m"}
+_VARGA = {"k": "k", "kh": "k", "g": "k", "gh": "k", "ṅ": "k", "c": "c", "ch": "c", "j": "c", "jh": "c", "ñ": "c", "ṭ": "ṭ", "ṭh": "ṭ", "ḍ": "ṭ", "ḍh": "ṭ", "ṇ": "ṭ",
+          "t": "t", "th": "t", "d": "t", "dh": "t", "n": "t", "p": "p", "ph": "p", "b": "p", "bh": "p", "m": "p"}
+
+
+def pronunciation_guide(text: str, scheme: str = "auto") -> dict:
+    iast, detected = sk.to_iast(text, scheme)
+    words_out = []
+    for w in sk.analyze_syllables(iast):
+        raw = w["_raw"]
+        ipa_parts, re_parts = [], []
+        for i, sy in enumerate(raw):
+            nxt = raw[i + 1] if i + 1 < len(raw) else None
+            nxt_c = nxt["onset"][0] if nxt and nxt["onset"] else None
+            ipa = "".join(IPA_C.get(c, c) for c in sy["onset"]) + IPA_V[sy["vowel"]]
+            rs = "".join(RE_C.get(c, c) for c in sy["onset"]) + RE_V[sy["vowel"]]
+            for ch in sy["coda"]:
+                ipa += IPA_C.get(ch, ch)
+                rs += RE_C.get(ch, ch)
+            for mk in sy["marks"]:
+                if mk == "ṃ":
+                    if nxt_c:
+                        grp = _VARGA.get(nxt_c)
+                        ipa += _NASAL_IPA.get(grp, "̃") if grp else "̃"
+                        rs += _NASAL_RE.get(grp, "n") if grp else "n"
+                    else:
+                        ipa += "m"
+                        rs += "m"
+                elif mk == "ḥ":
+                    echo = _ECHO.get(sy["vowel"], "a")
+                    ipa += "ɦ" + IPA_V[echo]
+                    rs += "h" + echo
+                elif mk == "m̐":
+                    ipa += "̃"
+                    rs += "n"
+            ipa_parts.append(ipa)
+            re_parts.append(rs)
+        words_out.append({"word": w["word"], "syllables": w["syllables"], "ipa": "·".join(ipa_parts), "respelling": "-".join(re_parts)})
+    return {"iast": iast, "devanagari": sk.iast_to_deva(iast), "detected_scheme": detected, "words": words_out,
+            "rules": ["Respelling is approximate English-based guidance (uh = 'u' in 'but'; aa = 'a' in 'father'; ee = 'ee'; oo = 'oo' in 'moon'; T/D/N = tongue curled back; ch = 'ch' in 'church'; sh = 'sh').",
+                      "Anusvara (ṃ) before a consonant assimilates to the nasal of that consonant's class; at the end it is a closed 'm'. Visarga (ḥ) is a light 'h' with a faint echo of the vowel.",
+                      "Tibetan, Japanese and regional Indian traditions pronounce mantras differently; follow your lineage's pronunciation."]}
+
+
+# ----------------------------------------------------------------- bija decomposition
+def decompose_bija(syllable: str) -> dict:
+    iast, _ = sk.to_iast(syllable.strip(), "auto")
+    if not iast:
+        raise ValueError("empty syllable")
+    info = sk.letter_info()
+    toks = sk.tokenize_iast(iast)
+    parts = []
+    for kind, val in toks:
+        if kind in ("C", "V", "M", "H"):
+            d = info.get(val)
+            if kind == "M":
+                d = {"class": "anusvāra (bindu)", "sthana": "nasal resonance", "devanagari": "ं"}
+            if kind == "H":
+                d = {"class": "visarga", "sthana": "aspiration echo", "devanagari": "ः"}
+            parts.append({"sound": val, "kind": {"C": "consonant", "V": "vowel", "M": "bindu/anusvara", "H": "visarga"}[kind], "class": d["class"] if d else None, "place_of_articulation": d["sthana"] if d else None})
+    kb = get_kb()
+    key = fold(iast)
+    entry = None
+    for e in kb.by_cat.get("bija", []):
+        syl = e.get("syllable", "")
+        if fold(syl) == key or key in [fold(x) for x in syl.split()]:
+            entry = e
+            break
+    out = {"syllable_iast": iast, "devanagari": sk.iast_to_deva(iast), "components": parts, "entry_id": entry["id"] if entry else None,
+           "traditional_reading": entry["facts"].get("Composition (traditional analysis)") if entry else None,
+           "note": "Traditional readings assign a deity or force to each letter; they are interpretive and differ between texts (see bija-theory)."}
+    if not entry:
+        out["traditional_reading"] = None
+        out["note"] += " No documented decomposition for this syllable in the knowledge base."
+    return out

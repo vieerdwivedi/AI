@@ -2,13 +2,13 @@
 
 An MCP server that gives an agent the **facts and stated rules** of Bhrigu Nandi Nadi (BNN), computed on a chart, with the source and evidence tier of every rule. It does not predict, score probabilities, or reason about longevity. A later agent is meant to sit on top of it; **no agent exists yet** (by request).
 
-39 tools, 281 automated checks, stdio and streamable-HTTP transports.
+41 tools, 437 automated checks, stdio and streamable-HTTP transports.
 
 ## Run
 
 ```bash
 pip install -r mcp/bnn/requirements.txt        # mcp, pyswisseph, pydantic (already in this repo's venv)
-python mcp/bnn/main.py --http                   # http://127.0.0.1:8004/mcp   (port 8004; env BNN_MCP_PORT)
+python mcp/bnn/main.py --http                   # http://127.0.0.1:8007/mcp   (port 8007; env BNN_MCP_PORT)
 python mcp/bnn/main.py                          # stdio
 python mcp/bnn/test/run_all.py                  # every test suite (30-90 s; run suites one by one if your shell has a short timeout)
 ```
@@ -34,16 +34,16 @@ Birth data **or** manual sign positions (exactly one):
 * Manual positions: signs by name or 1-12, optional `degree`, `longitude`, `retro`. Works for every reading tool and for `bnn_progression`; real transit dates need birth data. Rao's worked charts are given as signs only, which is why this path exists. If one node is given the other is placed opposite.
 * `gender` is needed for the Jeeva karaka and for marriage.
 
-Options on most tools: `weights` (`rao_percent` | `check_order` | `equal`), `friendship` (`nadi_saptarishis` | `parashari_natural`), `node_dignity`, `use_parivartana` (read exchanged planets as in their own signs).
+Options on most tools: `weights` (`rao_percent` | `check_order` | `equal` | `kumar_directional`), `friendship` (`nadi_saptarishis` | `parashari_natural`), `node_dignity`, `use_parivartana` (read exchanged planets as in their own signs), `node_aspects` (`uniform` default | `no_seventh_for_nodes`: Rahu and Ketu relate by 1-5-9-12 only). `bnn_progression` takes `method` = `mean_motion` (default) or `macro_micro` (Kumar: the macro sign advances each cycle, so from the second cycle the two methods differ).
 
 ## Tools
 
 | Group | Tools |
 |---|---|
 | Reference | `bnn_overview` `bnn_reading_method` `bnn_list_rules` `bnn_explain_rule` `bnn_karakatwas` `bnn_relationship_hierarchy` `bnn_friendship_table` `bnn_sign_reference` `bnn_glossary` `bnn_school_differences` `bnn_list_events` |
-| Chart | `bnn_build_chart` `bnn_planet_relations` `bnn_read_planet` `bnn_read_relation` `bnn_sequence` `bnn_rahu_ketu_axis` `bnn_parivartana` `bnn_movement` `bnn_conjunction_themes` `bnn_sign_sensitivity` `bnn_bhrigu_bindu` |
+| Chart | `bnn_build_chart` `bnn_planet_relations` `bnn_read_planet` `bnn_read_relation` `bnn_sequence` `bnn_rahu_ketu_axis` `bnn_parivartana` (before/after dignity and companions, applying or separating by speed, nakshatra-level exchange) `bnn_movement` `bnn_conjunction_themes` `bnn_sign_sensitivity` `bnn_bhrigu_bindu` |
 | Events | `bnn_marriage` `bnn_children` `bnn_career` `bnn_education` `bnn_siblings` `bnn_parents` `bnn_pilgrimage` `bnn_wealth_property` `bnn_body_signatures` `bnn_full_report` |
-| Timing | `bnn_transit_snapshot` `bnn_transit_contacts` `bnn_slow_rounds` `bnn_double_transit` `bnn_bandhana` `bnn_event_windows` `bnn_progression` |
+| Timing | `bnn_transit_snapshot` `bnn_transit_contacts` `bnn_slow_rounds` `bnn_double_transit` `bnn_bandhana` `bnn_event_windows` `bnn_progression` `bnn_retrograde_episodes` `bnn_exchange_triggers` |
 
 Start with `bnn_overview`, then `bnn_reading_method`. Suggested agent flow: `bnn_build_chart` (+ `bnn_sign_sensitivity`) → `bnn_read_relation` / `bnn_read_planet` → the event module → `bnn_event_windows`.
 
@@ -72,6 +72,7 @@ Where sources disagree (strength order of relations, friend/enemy table, marriag
 * Transit ingress dates are checked against known sidereal ingresses (Jupiter into Gemini 14 May 2025, Cancer 18 Oct 2025, Leo 31 Oct 2026; Saturn into Pisces 29 Mar 2025; mean Rahu into Aquarius 18 May 2025 and Capricorn 5 Dec 2026), within 2-3 days. Sign boundaries are refined by bisection to about 20 minutes; scan steps are 2 days (Jupiter), 3 (Saturn), 5 (Nodes), 1 (Mars), so a sign excursion shorter than a step would be missed.
 * The container has no Swiss Ephemeris data files, so the built-in Moshier ephemeris is used (reported as `meta.ephemeris`); accuracy is far finer than BNN needs, but a planet within a few arc-minutes of a sign edge still deserves a `bnn_sign_sensitivity` check.
 * `bnn_progression` and the Nadi age estimates are mean-motion approximations from the natal sign; they can differ from real ingress dates by a year or more.
+* `bnn_build_chart` also reports sign gender (tier C), combustion and a stationary flag (this server's own thresholds, not a source figure).
 * Rules marked tier C were not checked against Rao; some of Rao's own worked charts disagree with each other (for example the sibling counts in his charts 1 and 8). Those cases are labelled heuristic in the output.
 
 ## Layout
@@ -79,7 +80,7 @@ Where sources disagree (strength order of relations, friend/enemy table, marriag
 ```
 bnn/
   main.py            entry point (stdio / --http)
-  bnn_server.py      FastMCP tools (39)
+  bnn_server.py      FastMCP tools (41)
   bnn_data.py        knowledge base: signs, karakatwas, hierarchy, friendships, sources, rule register, school differences
   bnn_astro.py       time conversion, Swiss Ephemeris positions, nakshatra
   bnn_chart.py       ChartInput model, Chart object, birth and manual builders

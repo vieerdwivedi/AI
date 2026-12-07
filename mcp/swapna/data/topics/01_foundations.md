@@ -136,6 +136,7 @@ The dream lists are not one coherent code. Examples found while reading them:
 - Death and the corpse: Agni 229 (28-29) lists one's own death and the cutting of one's head among auspicious dreams; the Brahmavaivarta says that to dream of a dead body gives long life, but that being embraced by a dead person means one's days are numbered.
 - Gold: the Brahmavaivarta and Agni Purana treat gold as auspicious; Charaka lists 'finds gold' inside a series of fatal omens for the sick, and the Brahmavaivarta says eating gold means life will last only ten months.
 - Ghee and oil: Agni 229 puts being smeared with ghee among good omens, while the Brahmavaivarta says being anointed with ghee, milk or honey means an ailment is imminent. Oil is bad in Agni, Sushruta and Brahmavaivarta.
+- Bonds: Charaka lists being bound or caught in nets of ropes among fatal dreams and Sushruta lists being bound to a sacrificial stake, but the Brahmavaivarta (26) says that being chained gives good renown.
 - Delay before the result: the Agni Purana gives the second quarter of the night as six months; the Brahmavaivarta Purana gives eight months (see prahar_timing).
 - Translators: the texts survive in several editions; list items in the English versions can be mis-ordered or doubtful (the Agni translator himself marks a term with '(?)').
 

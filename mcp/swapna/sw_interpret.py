@@ -288,7 +288,7 @@ class Swapna:
         table = {
             "vedic": ["remedies_vedic", "vedic_dream_hymns"], "puranic": ["remedies_puranic", "gajendra_remedy"],
             "ayurvedic": ["remedies_ayurvedic", "sushruta_remedy"], "islamic": ["islamic_etiquette"],
-            "popular": ["remedies_popular"], "modern": ["remedies_modern", "nightmare_help"], "rules": ["do_dont_after_dream"],
+            "popular": ["remedies_popular", "bedtime_verse_remedy"], "modern": ["remedies_modern", "nightmare_help"], "rules": ["do_dont_after_dream"],
         }
         if k == "all":
             ids = [i for v in table.values() for i in v]

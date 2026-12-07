@@ -2,7 +2,9 @@ import contextlib
 import io
 import json
 import os
+import shutil
 import socket
+import subprocess
 import sys
 import threading
 import time
@@ -517,6 +519,68 @@ class MonitorCLITests(Base):
         cfgp.write_text("[logging]\ntrace_file =\n[monitor]\nenabled = true\nport = 0\n")
         _, _, err = self.run_cli("--config", str(cfgp), "--once", "hi")
         self.assertIn("[monitor] dashboard:", err)
+
+
+# ------------------------------------------------------------------ dashboard JavaScript
+NODE = shutil.which("node")
+HARNESS = Path(__file__).resolve().parent / "dashboard_smoke.js"
+
+
+def render(url, *args):
+    """Run the dashboard's real script against the live monitor in node (stub DOM) and return what it drew."""
+    out = subprocess.run([NODE, str(HARNESS), url, *args], capture_output=True, text=True, timeout=30)
+    assert out.returncode == 0, out.stderr + out.stdout
+    return json.loads(out.stdout)
+
+
+@unittest.skipUnless(NODE, "node is not installed")
+class DashboardJSTests(MonBase):
+    def test_renders_real_data_and_keeps_hostile_text_inert(self):
+        a = self.agent([tool("plan_create", goal="Ship <b>it</b>", steps=["design", "build"]),
+                        tool("plan_update", id=1, status="done"), tool("plan_update", id=2, status="done"),
+                        "finished"])
+        mon = self.monitor(a)
+        url = mon.start()
+        a.run("hello <img src=x onerror=alert(1)> world")
+        r = render(url)
+        self.assertEqual((r["pageStatus"], r["pill"], r["pillClass"]), (200, "idle", "pill ok"))
+        self.assertIn("agentfw monitor - ", r["title"])
+        self.assertEqual(r["progressValue"], 100)
+        self.assertIn("Ship <b>it</b> - 2/2 (100%)", r["plan"])  # markup is shown as literal text
+        self.assertIn("[x] 1. design", r["plan"])
+        for tile in ("LLM calls", "tool calls", "latency p95", "context"):
+            self.assertIn(tile, r["tiles"])
+        self.assertIn("<img src=x onerror=alert(1)>", r["events"])
+        self.assertNotIn("img", r["createdTags"])  # no element was ever built from event content
+        self.assertGreater(r["eventLines"], 5)
+        self.assertIn("yes", r["runs"])
+        self.assertEqual(r["alerts"], "none")
+
+    def test_unhealthy_state_and_alerts_render(self):
+        a = self.failing_agent()
+        mon = self.monitor(a)
+        url = mon.start()
+        self.run_fails(a, 3)
+        r = render(url)
+        self.assertIn("unhealthy", r["pill"])
+        self.assertEqual(r["pillClass"], "pill bad")
+        self.assertIn("3 runs in a row", r["reasons"])
+        self.assertIn("consecutive_failures", r["alerts"])
+        self.assertIn("NO", r["runs"])
+
+    def test_token_flow_in_the_browser(self):
+        os.environ["AGENTFW_TEST_MON_TOKEN"] = "tok123"
+        self.addCleanup(os.environ.pop, "AGENTFW_TEST_MON_TOKEN", None)
+        a = self.agent(["x"])
+        mon = self.monitor(a, token_env="AGENTFW_TEST_MON_TOKEN")
+        url = mon.start()
+        a.run("hi")
+        ok = render(url, "tok123")  # page opened as /?token=tok123
+        self.assertEqual((ok["pageStatus"], ok["pill"]), (200, "idle"))
+        bad = render(url, "wrong", "tok123")  # page loads, but the token in its URL is wrong
+        self.assertEqual((bad["pill"], bad["pillClass"]), ("unreachable", "pill bad"))
+        self.assertIn("401", bad["sub"])
+        self.assertEqual(render(url)["pageStatus"], 401)  # no token at all: not even the page
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ from agent import Agent, load_prompt
 from config import DEFAULT_CONFIG, ConfigError, load_config
 from evals import format_report, load_cases, run_cases
 from llm import LLMError
-from metrics import format_metrics, to_prometheus
+from metrics import format_metrics, parse_formats, to_prometheus
 from monitor import Monitor
 
 HELP = """Commands:
@@ -159,7 +159,7 @@ def _handle_command(agent: Agent, cfg, line: str, monitor=None) -> bool:
                 print(f"  ! {reason}")
     elif cmd == "/export":
         try:
-            print(f"metrics written to {agent.export_metrics(rest or None)}")
+            print("metrics written to " + ", ".join(str(p) for p in agent.export_metrics(rest or None)))
         except OSError as e:
             print(f"could not write metrics: {e}")
     else:
@@ -179,7 +179,7 @@ def main(argv=None) -> int:
     ap.add_argument("--eval", metavar="CASES.json", help="run eval cases against the agent, print a report, exit 0 if all pass")
     ap.add_argument("--eval-report", metavar="PATH", help="also write the eval report as JSON")
     ap.add_argument("--metrics-out", metavar="PATH", help="write metrics here after each run")
-    ap.add_argument("--metrics-format", choices=["json", "jsonl", "prometheus"], help="metrics file format")
+    ap.add_argument("--metrics-format", metavar="FORMATS", help="metrics format(s), comma separated: json, jsonl, prometheus")
     args = ap.parse_args(argv)
 
     if args.eval:
@@ -202,6 +202,7 @@ def main(argv=None) -> int:
         if args.metrics_out:
             cfg.metrics.enabled, cfg.metrics.export_path = True, args.metrics_out
         if args.metrics_format:
+            parse_formats(args.metrics_format)  # raises ValueError -> clean "Config error"
             cfg.metrics.format = args.metrics_format
         logging.basicConfig(
             level=getattr(logging, cfg.logging.level.upper(), logging.WARNING),

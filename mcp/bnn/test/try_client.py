@@ -1,7 +1,7 @@
 """Smoke test with a real MCP client against the BNN server.
 
     python mcp/bnn/test/try_client.py            # stdio: the client launches the server itself
-    python mcp/bnn/test/try_client.py --http     # streamable-http: start `python mcp/bnn/main.py --http` first (port 8004)
+    python mcp/bnn/test/try_client.py --http     # streamable-http: start `python mcp/bnn/main.py --http` first (port 8007)
 
 Exits 0 when every call answers and the key facts match.
 """
@@ -15,7 +15,7 @@ from mcp.client.stdio import stdio_client
 from mcp.client.streamable_http import streamablehttp_client
 
 SERVER = str(Path(__file__).resolve().parent.parent / "main.py")
-URL = "http://127.0.0.1:8004/mcp"
+URL = "http://127.0.0.1:8007/mcp"
 BIRTH = {"birth": "1990-05-15T10:30", "timezone": "Asia/Kolkata", "gender": "male"}
 RAO1 = {"gender": "male", "positions": {"Sun": "Virgo", "Moon": "Sagittarius", "Mars": "Aries", "Mercury": "Libra", "Jupiter": "Capricorn",
                                         "Venus": "Virgo", "Saturn": "Libra", "Rahu": "Gemini", "Ketu": "Sagittarius"}}

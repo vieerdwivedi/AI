@@ -113,6 +113,7 @@ Only **Sagittarius lagna (12th = Scorpio)** and **Pisces lagna (12th = Aquarius)
 6. Still tied: the classical lord.
 If both co-lords are in the sign the count to the lord is 1 either way, so the pada is unaffected.
 
+**Rath's Jupiter rule (option `lordship='stronger_colord_jupiter'`):** a node conjoined or rasi-aspected by Jupiter 'falls', so Mars/Saturn is lord; applied before the basic rule. **Narayana-dasa context:** PVR adds the rule 'the sign giving more years is stronger' between the sign-type and advancement steps (the dasa engine applies it automatically).
 **Strict-classical:** nodes never rule signs; Mars rules Scorpio and Saturn Aquarius. Option `lordship='classical'`.
 **Caveat:** published rule lists differ slightly (e.g. one reading adds own sign next to exaltation in step 3; an earlier version of this MCP ordered dignity before the aspect test and disagreed with PyJHora in ~10% of random charts, which is why the order above was adopted). The engine returns a full `lord_selection` trace so the decision is auditable, and `colord_override` lets you force either lord. Also note that mean-vs-true node can flip a close decision.
 """, ["calculation", "school_differences"])
@@ -265,7 +266,7 @@ Rath's checklist (Crux of Vedic Astrology 10.5; Narayana Dasa notes):
 3. **Saturn transit** on/aspecting the UL or lagna lord (and Darakaraka) - Saturn gives the maturing/commitment phase.
 4. **Navamsa dasa/Narayana dasa** with Ketu, Venus, Jupiter, the lagna lord and the Upapada in view (Rath).
 5. Parashari cross-check: Vimshottari dasa of the 7th lord, Venus (men) / Jupiter (women), lords related to the UL.
-This MCP computes the *activation signs*, the Jupiter/Saturn transit timeline with double-transit windows (`upapada_timing`), the **Chara dasa** (`chara_dasha`) and Chara antardasha marriage candidates (`chara_marriage_windows`). Narayana dasa is not computed here: use the Dasha MCP for that and intersect.
+This MCP computes the *activation signs*, the Jupiter/Saturn transit timeline with double-transit windows (`upapada_timing`), the **Chara dasa** and **Narayana dasa** (`chara_dasha`, `narayana_dasha`) and antardasha marriage candidates for both (`chara_marriage_windows`, `narayana_marriage_windows`). Intersect these with the transit windows and your Vimshottari dasa.
 """, ["transit_timing", "chara_dasa_timing"])
 
 _t("chara_dasa_timing", "Chara dasa and marriage", "timing", "tradition", ["chara dasa", "jaimini dasa", "sign dasa", "antardasa", "marriage in dasa"],
@@ -316,7 +317,7 @@ Parasara's guidance as relayed by PVR/Rath: judge spouse matters from lagna, Aru
 _t("analysis_tools_guide", "How to use this MCP's tools", "method", "computational", ["tools", "usage", "guide", "state", "manual chart", "examples"],
    "Every chart tool takes a `state` with birth data (or a manual chart). Knowledge tools need no chart.",
    """
-Chart tools (send `state`): `calculate_upapada`, `all_arudha_padas`, `analyze_upapada`, `upapada_house_map`, `argala_on_upapada`, `marriage_activation_signs`, `upapada_timing`, `chara_dasha`, `chara_marriage_windows`, `navamsa_upapada`, `alternate_upapadas`, `birth_time_sensitivity`, `compare_upapadas`.
+Chart tools (send `state`): `calculate_upapada`, `all_arudha_padas`, `analyze_upapada`, `upapada_house_map`, `argala_on_upapada`, `marriage_activation_signs`, `upapada_timing`, `chara_dasha`, `chara_marriage_windows`, `narayana_dasha`, `narayana_marriage_windows`, `navamsa_upapada`, `alternate_upapadas`, `birth_time_sensitivity`, `compare_upapadas`.
 Chart-free tools: `upapada_from_signs` (pure arithmetic), `ul_in_house_from_lagna`, `list_topics`, `get_topic`, `search_knowledge`, `explain_ul_sign`, `explain_planet_in_ul`, `explain_planet_in_ul2`, `explain_ul_lord_placement`, `explain_ul_al_relation`, `sutra_catalogue`, `bphs_chapter30`, `glossary`, `list_sources`, `list_conventions`.
 Manual chart example: `{"manual_lagna":"Leo","manual_planets":{"Sun":"Aries","Moon":"Cancer","Mars":"Libra","Mercury":"Pisces","Jupiter":"Sagittarius","Venus":"Taurus","Saturn":"Capricorn","Rahu":"Gemini"}}` (Ketu derived).
 """, [])
@@ -378,6 +379,21 @@ Rath's school adds that signs which are the UL, aspect it, or are the 2nd/7th fr
 _t("karakamsa_navamsa_timing", "Karakamsa and Navamsa points in marriage timing", "timing", "popular", ["karakamsa", "atmakaraka", "navamsa lagna", "7th from karakamsa", "d9 7th"],
    "Contemporary Jaimini notes also watch the 7th from Karakamsa and the 7th from the Navamsa lagna; the latter appears in K.N. Rao's examples.",
    "The **Karakamsa** is the Navamsa sign of the Atmakaraka. Contemporary Jaimini-Navamsa timing notes count the 7th from Karakamsa as a marriage point; K.N. Rao's worked examples use the 7th house of the Navamsa lagna. Both are included in `chara_marriage_windows`, the first at 'popular' tier. The `navamsa_upapada` tool exposes the D9 lagna, UL and A7.", ["rao_marriage_checklist"])
+
+
+_t("narayana_dasa_conventions", "Narayana dasa: computation, conventions and the marriage dasa", "timing", "tradition", ["narayana dasa", "navamsa narayana", "rath", "pvr", "seed", "saturn ketu exception", "every 6th", "trines", "years", "sub-period", "solar time", "marriage dasa"],
+   "Rath/PVR's sign dasa: start from the stronger of lagna/7th, progression by sign type with Saturn/Ketu exceptions, years by count to lord, 12 equal sub-periods; the Navamsa version is the marriage dasa.",
+   """
+* **Start:** the stronger of the lagna and its 7th. Strength (PVR's list as implemented here): more planets; more of Mercury, Jupiter and the dispositor in/aspecting the sign; an exalted planet in the sign; lord in a sign of different oddity (odd/even); dual > fixed > movable; lord more advanced in longitude (Rahu/Ketu from the end of the sign).
+* **Direction:** zodiacal if the 9th from the start sign is odd-footed (Aries, Taurus, Gemini, Libra, Scorpio, Sagittarius), else anti-zodiacal.
+* **Progression by the sign type of the start:** movable - consecutive signs; fixed - every 6th sign; dual - the 5th and 9th (a trine) then the next set of trines.
+* **Exceptions:** Saturn in the start sign makes the order plain zodiacal; Ketu in it reverses the direction (Ketu takes precedence if both are there - experiment, says PVR).
+* **Years:** count from the sign to its lord (forward for odd-footed signs, backward for even-footed) minus one; the lord in the sign gives 12; +1 if the lord is exalted, -1 if debilitated (Mercury in Virgo counts as own sign); Scorpio/Aquarius use the stronger co-lord with the dasa rules. A sign can get **0 years** (a debilitated lord two signs away); the 2nd cycle gives 12 minus the first-cycle years (0 becomes 12).
+* **Sub-periods:** 12 equal parts. Start = the sign occupied by the lord of the stronger of (dasa sign, its 7th); consecutive signs; direction by odd/even *sign* (not footedness). PVR tests the exceptions in the stronger of dasa-sign/7th and takes the parity of the start sign; Rath takes the parity of the dasa sign itself and tests the dasa sign (`convention='pvr'|'rath'`).
+* **Time:** PVR measures time by the Sun: 1 year = 360 degrees of the Sun's motion, 1 month = 30 degrees (`time_basis='solar'`, default); `'mean'` uses 365.25 days. Solar dates differ from mean-year dates by days within the first decades.
+* **Varga dasa (the marriage dasa):** for the Navamsa chart the seed is the D9 sign occupied by the lord of the 9th house of the *rasi* chart (or its 7th, if stronger there); all comparisons, years and sub-periods then use D9 positions. PVR: 'Navamsa Narayana dasa is very good for timing wedding'; he stresses the DK, and lagna/upapada for pratyantardasa-level precision.
+* **Worked check built into the tests:** PVR's example (born 26 Sep 1974 07:34, married 4 Mar 1999): D9 seed Taurus, Saturn exception, Taurus 1974-81, Gemini 81-86, Cancer 86-90, Leo 90-95, Virgo 95-2005, Virgo's sub-periods starting from Pisces backward, the Scorpio sub-period (about Jan-Nov 1999) containing the wedding.
+""", ["rao_marriage_checklist", "chara_dasa_conventions", "timing_overview"])
 
 # =============================================================================================
 # SEARCH

@@ -18,7 +18,7 @@ MANUAL = {"manual_lagna": "Leo", "manual_planets": {"Sun": "Aries", "Moon": "Can
 
 EXPECTED_TOOLS = {
     "get_chart", "calculate_upapada", "all_arudha_padas", "analyze_upapada", "upapada_house_map", "argala_on_upapada", "marriage_activation_signs",
-    "upapada_timing", "chara_dasha", "chara_marriage_windows", "navamsa_upapada", "alternate_upapadas", "birth_time_sensitivity", "compare_upapadas", "upapada_from_signs", "ul_in_house_from_lagna", "explain_ul_sign",
+    "upapada_timing", "chara_dasha", "chara_marriage_windows", "narayana_dasha", "narayana_marriage_windows", "navamsa_upapada", "alternate_upapadas", "birth_time_sensitivity", "compare_upapadas", "upapada_from_signs", "ul_in_house_from_lagna", "explain_ul_sign",
     "explain_planet_in_ul", "explain_planet_in_ul2", "explain_ul_lord_placement", "explain_ul_al_relation", "list_topics", "get_topic", "search_knowledge",
     "sutra_catalogue", "bphs_chapter30", "glossary", "list_sources", "list_conventions",
 }
@@ -37,6 +37,10 @@ OK_CALLS = [
     ("navamsa_upapada", {"state": BIRTH}),
     ("alternate_upapadas", {"state": BIRTH}),
     ("chara_dasha", {"state": BIRTH}),
+    ("narayana_dasha", {"state": BIRTH}),
+    ("narayana_dasha", {"state": BIRTH, "chart": "navamsa", "convention": "rath", "time_basis": "mean", "cycles": 1}),
+    ("narayana_dasha", {"state": MANUAL, "with_antardashas": False}),
+    ("narayana_marriage_windows", {"state": BIRTH, "start": "2005-01-01", "end": "2025-12-31"}),
     ("chara_dasha", {"state": MANUAL, "cycles": 1, "with_antardashas": False}),
     ("chara_marriage_windows", {"state": BIRTH, "start": "2005-01-01", "end": "2025-12-31"}),
     ("birth_time_sensitivity", {"state": BIRTH, "window_minutes": 30}),
@@ -71,6 +75,9 @@ ERROR_CALLS = [
     ("birth_time_sensitivity", {"state": MANUAL}),
     ("chara_marriage_windows", {"state": MANUAL, "start": "2005-01-01", "end": "2010-01-01"}),
     ("chara_dasha", {"state": BIRTH, "cycles": 5}),
+    ("narayana_dasha", {"state": BIRTH, "convention": "zzz"}),
+    ("narayana_dasha", {"state": BIRTH, "chart": "d10"}),
+    ("narayana_marriage_windows", {"state": MANUAL, "start": "2005-01-01", "end": "2010-01-01"}),
 ]
 
 
@@ -124,6 +131,9 @@ async def main() -> int:
             assert r["sequence"][0] == r["lagna"] and r["periods"][0]["start"] == "1990-05-15", r["periods"][0]
             r = parse(await s.call_tool("chara_marriage_windows", {"state": BIRTH, "start": "2005-01-01", "end": "2025-12-31"}))
             assert r["candidates"] and all(x["antardasha_score"] >= 2 for x in r["candidates"])
+            r = parse(await s.call_tool("narayana_dasha", {"state": {"date_of_birth": "1974-09-26", "time_of_birth": "07:34", "latitude": 16.25,
+                                                              "longitude": 81.2, "timezone_offset_hours": 5.5}, "chart": "navamsa"}))
+            assert r["sequence"][:5] == ["Taurus", "Gemini", "Cancer", "Leo", "Virgo"], r["sequence"]  # PVR's worked marriage example
             print("semantic spot checks passed")
     print("FAILURES:", fails)
     return fails

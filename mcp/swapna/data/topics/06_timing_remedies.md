@@ -126,9 +126,9 @@ category: remedy
 stance: tradition
 tags: hanuman chalisa, vishnu sahasranama, mahamrityunjaya, durga, rama raksha, popular, devotional
 sources: sushruta
-related: remedies_puranic, remedies_modern
+related: remedies_puranic, remedies_modern, bedtime_verse_remedy
 
-Popular practice often recommends reciting a protective hymn or the name of a favourite deity on waking from a frightening dream, with common choices including the Hanuman Chalisa, the Vishnu Sahasranama, a Durga stotra or the Maha Mrityunjaya mantra. The classical dream passages read for this server name Hari, Brahma, Shiva, the Sun and Ganapati (Agni), any god (Sushruta) and the Tripada Gayatri (Sushruta), but not those specific texts, so they are marked as popular. Devotional practice can be a real source of calm and the evidence base for nightmare treatment (remedies_modern) is the more reliable guide if nightmares are frequent.
+Popular practice often recommends reciting a protective hymn or the name of a favourite deity on waking from a frightening dream, with common choices including the Hanuman Chalisa, the Vishnu Sahasranama, a Durga stotra or the Maha Mrityunjaya mantra. A very common bedtime practice, the Rama-Skanda-Hanuman-Garuda-Bhima verse, is described in bedtime_verse_remedy. The classical dream passages read for this server name Hari, Brahma, Shiva, the Sun and Ganapati (Agni), any god (Sushruta) and the Tripada Gayatri (Sushruta), but not those specific texts, so they are marked as popular. Devotional practice can be a real source of calm and the evidence base for nightmare treatment (remedies_modern) is the more reliable guide if nightmares are frequent.
 
 === remedies_modern
 title: What helps with disturbing dreams (modern evidence)

@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-FILES = ["test_core.py", "test_book_chart.py", "test_engine.py", "test_mcp_e2e.py"]
+FILES = ["test_core.py", "test_book_chart.py", "test_narayana.py", "test_engine.py", "test_mcp_e2e.py"]
 
 failed = []
 for f in FILES:

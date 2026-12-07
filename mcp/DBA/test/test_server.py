@@ -10,7 +10,7 @@ def check(n, c, d=""):
 
 B = dict(birth="1990-05-15T10:30", timezone="Asia/Kolkata")
 tools = {t.name for t in asyncio.run(s.mcp.list_tools())}
-check("32 tools registered", tools == {"dba_year_convention_table", "dba_get_ladder", "dba_get_boundaries", "dba_find_periods",
+check("33 tools registered", tools == {"dba_year_convention_table", "dba_get_ladder", "dba_get_boundaries", "dba_find_periods",
                                       "dba_resolution_report", "dba_ayanamsa_shift_table", "dba_rahu_ketu",
                                       "dba_validation_register", "dba_backtest", "dba_stack_report", "dba_chance_baseline",
                                       "dba_window_bands", "dba_intersect_windows", "dba_stability_report",
@@ -19,7 +19,7 @@ check("32 tools registered", tools == {"dba_year_convention_table", "dba_get_lad
                                       "dba_explain_rule", "dba_find_event_windows", "dba_rectify_dasha",
                                       "dba_blind_recovery_test", "dba_sandhi_windows", "dba_node_agents", "dba_yoga_activation", "dba_sade_sati_overlay",
                                       "dba_double_transit", "dba_ashtakavarga", "dba_transit_windows",
-                                      "dba_running_lord_gochara"}, tools)
+                                      "dba_running_lord_gochara", "dba_partial_shadbala"}, tools)
 
 def call(name, **kw):
     return asyncio.run(s.mcp.call_tool(name, kw))
@@ -163,7 +163,8 @@ except Exception:
 check("dossier without latitude / geo_longitude rejected", ok)
 # ---- Phase 6 tools
 ls = data(call("dba_list_systems"))
-check("list_systems: 9 native, Ashtottari not native", len(ls["native"]) == 9 and "ashtottari" in ls["not_native"])
+check("list_systems: 12 native (Vimshottari + 11, incl. Ashtottari and both Shashtihayani readings); only the rasi / Kalachakra families are not native",
+      len(ls["native"]) == 12 and "ashtottari" in ls["native"] and "ashtottari" not in ls["not_native"] and "rasi_and_kalachakra" in ls["not_native"], ls["not_native"].keys())
 yg = data(call("dba_nakshatra_dasha", **B, system="yogini", at="2000-01-01T00:00", depth=3))
 check("yogini: 8 Mahas, 3-level ladder, unverified items listed", len(yg["mahadashas"]) == 8 and len(yg["ladder"]) == 3
       and yg["provenance"]["unverified"], yg["provenance"])
@@ -172,9 +173,11 @@ check("audit: 9 conditional systems", len(aa["systems"]) == 9)
 mm = data(call("dba_multi_system_matrix", **B, **G, at="2000-01-01T00:00", houses=[7, 2, 11], karakas=["Venus"]))
 check("matrix: two systems, base rate, independence warning", mm["n_systems"] == 2 and 0 <= mm["share_of_grahas_connected"] <= 1
       and "not independent" in mm["independence"])
+ay = data(call("dba_nakshatra_dasha", **B, system="ashtottari", at="2000-01-01T00:00", depth=3))
+check("ashtottari timeline: 8 Mahas, 3-level ladder", len(ay["mahadashas"]) == 8 and len(ay["ladder"]) == 3)
 xs = data(call("dba_intersect_windows", **B, rules=[{"lords_by_level": [["Venus"]]}, {"system": "yogini", "lords_by_level": [["Venus"]]}]))
 check("intersect across systems", xs["coverage"] <= min(r["coverage"] for r in xs["rules"]) + 1e-12 and xs["rules"][1]["system"] == "yogini")
-for name, kw in (("dba_nakshatra_dasha", {"system": "ashtottari"}),
+for name, kw in (("dba_nakshatra_dasha", {"system": "kalachakra"}),
                  ("dba_intersect_windows", {"rules": [{"system": "yogini", "lords_by_level": [["Ketu"]]}]})):
     try:
         call(name, **B, **kw); ok = False
@@ -410,6 +413,16 @@ check("gochara: bindus in the transit sign equal the ashtakavarga tool's transit
       and all("bindus_in_transit_sign" not in gg["slow_planets"][p] for p in ("Rahu", "Ketu")))
 check("gochara: the retrograde flag of the node is true (the mean node always moves backward)",
       gg["slow_planets"]["Rahu"]["transit"]["retrograde"] and gg["slow_planets"]["Ketu"]["transit"]["retrograde"])
+
+
+# ---- partial Shadbala
+sb = data(call("dba_partial_shadbala", **B, **GN))
+check("partial shadbala: seven planets, parts in range, sums add up, nothing like a total or verdict",
+      set(sb["virupas"]) == {"Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"}
+      and all(0 <= v["uccha"] <= 60 and v["kendradi"] in (60, 30, 15) and 0 <= v["dig"] <= 60
+              and abs(v["sum_of_built_parts"] - (v["uccha"] + v["kendradi"] + v["naisargika"] + v["dig"])) < 0.011 for v in sb["virupas"].values())
+      and "total / rupa / strong verdict" in sb["not_built"] and "total" not in sb["virupas"]["Sun"], sb["virupas"]["Sun"])
+check("partial shadbala: lagna agrees with the yoga tool", sb["lagna"]["sign"] == data(call("dba_yoga_activation", **B, **GN))["lagna"]["sign"])
 
 print("ALL PASSED" if not F else "FAILED %d" % len(F))
 sys.exit(1 if F else 0)

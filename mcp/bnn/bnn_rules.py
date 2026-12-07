@@ -88,6 +88,25 @@ def sign_lord_attitude(planet: str, sign: int, school: str) -> str:
 
 
 # ------------------------------------------------------------------------------------------ parivartana
+def _companion_motion(chart: Chart, comps: dict) -> dict:
+    """For each exchange partner, is every planet sharing its sign applying (gap shrinking) or separating (gap growing)?
+    Needs longitudes and speeds (birth data); otherwise 'unknown'. Source S15 asks for this check (BNN-P03); tier C."""
+    out = {}
+    for partner, members in comps.items():
+        rows = {}
+        for x in members:
+            px, pp = chart.placements[x], chart.placements[partner]
+            if px.lon is None or pp.lon is None or px.speed is None or pp.speed is None:
+                rows[x] = {"motion": "unknown (needs degrees and speeds: birth data)"}
+                continue
+            gap = A.angle_diff(px.lon, pp.lon)
+            rel = px.speed - pp.speed
+            motion = "applying" if gap * rel < 0 else "separating"
+            rows[x] = {"motion": motion, "gap_deg": round(abs(gap), 3), "ahead_of_partner_by_longitude": gap > 0}
+        out[partner] = rows
+    return out
+
+
 def parivartana(chart: Chart, friendship: str = D.DEFAULT_FRIENDSHIP) -> list[dict]:
     """Exchanges of signs, analysed before and after the swap (S15): dignity, companions, and closeness by degree."""
     out = []
@@ -116,6 +135,7 @@ def parivartana(chart: Chart, friendship: str = D.DEFAULT_FRIENDSHIP) -> list[di
                     row["degrees_in_sign"] = {a: round(da, 3), b: round(db, 3)}
                     row["degree_gap_within_sign"] = round(abs(da - db), 3)
                     row["close_by_degree"] = abs(da - db) <= 3.0
+                row["companion_motion"] = _companion_motion(chart, {a: comp_now[a], b: comp_now[b]})
                 out.append(row)
     return out
 

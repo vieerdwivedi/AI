@@ -46,6 +46,7 @@ project/
 └── mcp/
     ├── dasha/              # Dasha MCP server (13 tools), engine, state, tests
     ├── DBA/                # DBA MCP server (24 tools): dasha timing; see DBA/Readme.md
+    ├── bnn/                # BNN (Bhrigu Nandi Nadi) MCP server (41 tools): planet-to-planet rules with source tiers, transit windows; see bnn/Readme.md and bnn/progress.md; port 8007
     ├── kp/                 # KP (Krishnamurti Paddhati) MCP server (50 tools): Swiss Ephemeris + local KP tables, no web APIs;
                             # progress.md in this folder has the design, research notes and known gaps
     └── karma/              # Karma MCP server (26 tools): Sanchita / Prarabdha / Kriyamana-Agami, verified scripture passages, schools, debates;
@@ -84,6 +85,10 @@ Then, in a second terminal from the project root with the venv active:
 | Dasha offline tests | `python mcp/dasha/test/test_dasha_offline.py` |
 | KP MCP server (separate terminal, HTTP, port 8002) | `python mcp/kp/main.py --http [--host H] [--port P]` (env `KP_MCP_HOST` / `KP_MCP_PORT`) |
 | KP MCP server (stdio) | `python mcp/kp/main.py` |
+| BNN MCP server (separate terminal, HTTP, port 8007) | `python mcp/bnn/main.py --http [--host H] [--port P]` (env `BNN_MCP_HOST` / `BNN_MCP_PORT`) |
+| BNN MCP server (stdio) | `python mcp/bnn/main.py` |
+| BNN tests (437 checks, real Swiss Ephemeris) | `python mcp/bnn/test/run_all.py` (or each `mcp/bnn/test/test_*.py` on its own) |
+| BNN server through a real MCP client | `python mcp/bnn/test/try_client.py` (stdio) / `--http` |
 | KP tests (566 checks, real Swiss Ephemeris) | `python mcp/kp/test/test_kp.py` |
 | KP server through a real MCP client (stdio) | `python mcp/kp/test/try_client.py` |
 | Agent <-> separate server test (no LLM) | `DASHA_MCP_URL=http://127.0.0.1:8765/mcp python -m agents.tests.test_dasha_http` (server started on that port first) |
@@ -116,6 +121,13 @@ Tools by group (all facts and classical KP rules, never predictions; `lookup_pla
 windows, rectification and rule backtesting. It states rules and facts, never predictions, and parts of its astronomy are
 not yet verified. Start it with `python mcp/DBA/main.py --http` (env `DBA_MCP_HOST` / `DBA_MCP_PORT`). It is not yet
 connected to the orchestrator. Options, limits and what it does not claim: `mcp/DBA/Readme.md`.
+
+## BNN server: Bhrigu Nandi Nadi
+`mcp/bnn/` is a local MCP server (41 tools, port 8007) for Bhrigu Nandi Nadi: planet-to-planet relations (same sign, trines, 7th, 3-11, 2-12), karakas, friend/enemy kartari,
+sign exchanges, the Rahu-Ketu axis, event modules (marriage, children, career, education, siblings, parents, pilgrimage), and Jupiter/Saturn/Rahu/Ketu transit windows from the
+Swiss Ephemeris. Every finding carries the rule id, its source and an evidence tier (A: Rao's text ... D: general Jyotisha); where schools disagree the choice is an option.
+It states rules and facts only: no dasha, no longevity, no verdicts or probabilities. Charts come from birth data or from manual sign positions. Start it with
+`python mcp/bnn/main.py --http` (env `BNN_MCP_HOST` / `BNN_MCP_PORT`). It is not connected to the orchestrator and no BNN agent exists yet. Details: `mcp/bnn/Readme.md`.
 
 ## Chakra server: chakra science knowledge base
 `mcp/chakra/` is a local MCP server (25 tools, port 8040) on chakra science: the classical Ṣaṭ-cakra-nirūpaṇa system, parallels in other traditions,

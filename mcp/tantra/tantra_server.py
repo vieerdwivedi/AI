@@ -526,6 +526,18 @@ def nitya_for_tithi(tithi: int, paksha: str = "shukla") -> dict:
 
 
 @tool
+def pronunciation_guide(text: str, scheme: str = "auto") -> dict:
+    """How to pronounce a mantra: IPA and plain-English respelling per syllable, with anusvara assimilation and visarga echo. Approximate; follow your lineage's pronunciation."""
+    return calc.pronunciation_guide(text, scheme)
+
+
+@tool
+def decompose_bija(syllable: str) -> dict:
+    """Break a seed syllable (e.g. hrīṃ) into its sounds with class and place of articulation, plus the documented traditional letter-by-letter reading if one exists."""
+    return calc.decompose_bija(syllable)
+
+
+@tool
 def get_varna(letter: str) -> dict:
     """Info on a Sanskrit letter (Devanagari, IAST, HK or Roman): class (varga), place of articulation, chakra petal, and tattva correspondence for the 25 sparsha consonants."""
     return calc.varna_info(letter)

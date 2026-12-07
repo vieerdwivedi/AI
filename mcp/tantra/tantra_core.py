@@ -1,6 +1,7 @@
 """Knowledge-base core: loading, indexing, search, rendering and validation."""
 from __future__ import annotations
 
+import math
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -9,7 +10,7 @@ import tantra_sanskrit as sk
 from tdata.base import CATEGORIES
 from tdata.sources import SOURCES
 
-_MODULES = ["traditions", "philosophy", "texts", "deities", "bijas", "mantras", "mantra_theory", "yantras", "chakras", "rituals", "mudras", "people", "glossary", "sacred_time", "ethics", "supplement"]
+_MODULES = ["traditions", "philosophy", "texts", "deities", "bijas", "mantras", "mantra_theory", "yantras", "chakras", "rituals", "mudras", "people", "glossary", "sacred_time", "ethics", "supplement", "more"]
 
 
 # ------------------------------------------------------------------ folding
@@ -42,6 +43,9 @@ def loose(s: str) -> str:
     t = re.sub(r"[^a-z0-9 ]+", " ", t)
     t = re.sub(r"\s+", " ", t).strip()
     return t
+
+
+STOP = {"a", "an", "the", "of", "and", "or", "to", "in", "on", "for", "is", "not", "what", "how", "with", "by", "from", "about", "i", "my", "me"}
 
 
 def tokens(s: str) -> list[str]:
@@ -133,8 +137,16 @@ class KB:
         if hits:
             hits.sort(key=lambda e: (e["confidence"] != "established", len(e["title"])))
             return hits[0]
-        res = self.search(n, cat=cat, limit=1)
-        return res[0][1] if res and res[0][0] >= 6 else None
+        res = self.search(n, cat=cat, limit=3)
+        toks = [t for t in tokens(n) if t not in STOP]
+        if not toks:
+            return None
+        need = max(1, math.ceil(len(toks) * 0.6))
+        for score, e in res:
+            hit = sum(1 for t in toks if re.search(rf"(?<![a-z0-9]){re.escape(t)}" + ("(?![a-z0-9])" if len(t) < 3 else ""), e["_blob_title"]))
+            if score >= 12 and hit >= need:
+                return e
+        return None
 
     def suggest(self, name: str, cat: str | None = None, n: int = 5) -> list[str]:
         return [f"{e['id']} ({e['title']})" for _, e in self.search(name, cat=cat, limit=n)]
@@ -143,6 +155,8 @@ class KB:
     def search(self, query: str, cat: str | None = None, tag: str | None = None, limit: int = 10) -> list[tuple[float, dict]]:
         q = loose(query)
         toks = [t for t in q.split(" ") if t]
+        content = [t for t in toks if t not in STOP]
+        toks = content or toks
         if not toks:
             return []
         scored: list[tuple[float, dict]] = []
@@ -155,16 +169,17 @@ class KB:
             title = e["_blob_title"]
             if q and q in self._alias and e in self._alias[q]:
                 s += 40
-            if q in title:
+            if re.search(rf"(?<![a-z0-9]){re.escape(q)}(?![a-z0-9])", title):
                 s += 14
             for t in toks:
-                if re.search(rf"(?<![a-z0-9]){re.escape(t)}", title):
+                pat = rf"(?<![a-z0-9]){re.escape(t)}" + ("(?![a-z0-9])" if len(t) < 3 else "")
+                if re.search(pat, title):
                     s += 8
-                if re.search(rf"(?<![a-z0-9]){re.escape(t)}", e["_blob_tags"]):
+                if re.search(pat, e["_blob_tags"]):
                     s += 4
-                c = len(re.findall(rf"(?<![a-z0-9]){re.escape(t)}", e["_blob_sum"]))
+                c = len(re.findall(pat, e["_blob_sum"]))
                 s += min(c, 3) * 2.5
-                c = len(re.findall(rf"(?<![a-z0-9]){re.escape(t)}", e["_blob_facts"]))
+                c = len(re.findall(pat, e["_blob_facts"]))
                 s += min(c, 4) * 1.0
             if len(toks) > 1 and q in e["_blob_sum"]:
                 s += 6

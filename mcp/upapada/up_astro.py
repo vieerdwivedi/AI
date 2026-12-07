@@ -57,7 +57,7 @@ class ChartState(BaseModel):
     timezone_offset_hours: Optional[float] = Field(None, ge=-14, le=14, description="Used only if `timezone` is absent.")
     ayanamsa: str = Field("LAHIRI", description=f"One of {list(AYANAMSA)}.")
     node: str = Field("mean", description="'mean' (default; Jagannatha Hora default) or 'true' Rahu/Ketu.")
-    lordship: str = Field("stronger_colord", description="'stronger_colord' (Jaimini/PVR/Rath: stronger of Mars/Ketu, Saturn/Rahu) or 'classical' (Mars, Saturn only).")
+    lordship: str = Field("stronger_colord", description="'stronger_colord' (Jaimini/PVR/Rath: stronger of Mars/Ketu, Saturn/Rahu), 'stronger_colord_jupiter' (same plus Rath's rule that a node aspected/conjoined by Jupiter falls) or 'classical' (Mars, Saturn only).")
     exceptions: str = Field("classical", description="'classical' applies the 1st/7th arudha exception (BPHS, Jaimini, PVR, Rath). 'none' ignores it (K.N. Rao school).")
     karaka_scheme: int = Field(7, description="7 or 8 chara karakas (8 includes Rahu).")
     colord_override: Optional[dict[str, str]] = Field(None, description="Force a co-lord, e.g. {'Scorpio':'Ketu','Aquarius':'Saturn'}.")
@@ -184,6 +184,28 @@ def sidereal_positions(jd: float, ayanamsa: str = "LAHIRI", node: str = "mean") 
     out["Rahu"] = (rahu[0] % 360.0, rahu[3])
     out["Ketu"] = ((rahu[0] + 180.0) % 360.0, rahu[3])
     return out
+
+
+def sun_sidereal_longitude(jd: float, ayanamsa: str = "LAHIRI") -> float:
+    with _LOCK:
+        swe.set_sid_mode(AYANAMSA[ayanamsa], 0, 0)
+        return swe.calc_ut(jd, swe.SUN, _FLAGS)[0][0] % 360.0
+
+
+def solar_time_jd(jd_birth: float, natal_sun_lon: float, years: float, ayanamsa: str = "LAHIRI") -> float:
+    """JD at which the Sun has advanced `years` x 360 degrees from its natal sidereal longitude (PVR: 1 year = 360 deg of Sun's motion,
+    1 month = 30 deg, 1 day = 1 deg). Newton iteration on the true Sun, so it follows the Sun's varying speed."""
+    if years == 0:
+        return jd_birth
+    adv = 360.0 * years
+    t = jd_birth + adv / 0.985647
+    for _ in range(12):
+        lon = sun_sidereal_longitude(t, ayanamsa)
+        diff = ((natal_sun_lon + adv) - lon + 180.0) % 360.0 - 180.0
+        if abs(diff) < 1e-9:
+            break
+        t += diff / 0.9856
+    return t
 
 
 def sidereal_ascendant(jd: float, lat: float, lon: float, ayanamsa: str = "LAHIRI") -> float:

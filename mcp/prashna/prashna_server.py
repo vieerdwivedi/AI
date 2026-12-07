@@ -47,6 +47,7 @@ mcp = FastMCP(
         "timing) or the individual tools. Pass the exact LOCAL date, time and place of the question in `moment` (sidereal "
         "Lahiri by default). For the querist's devices use `get_arudha` (number 1-108, cowries, direction, touched body part), "
         "`pranakshara` (first letter) and `ashtamangala` (cowrie piles). For KP use `kp_horary_analysis` with a number 1-249. "
+        "`prasna_tantra_rules` lists the classical combinations (63 rules, stanza references) that are present in the chart. "
         "Use `analyze_prashna` with `relation` for a question about another person (derived-house method). Everything is "
         "rule-based tradition: show the evidence list, state the school, and never present results as certainties; never "
         "pronounce on death. Use `get_prashna_topic` / `search_prashna_knowledge` for explanations of any topic."

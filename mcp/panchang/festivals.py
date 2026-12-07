@@ -44,7 +44,7 @@ FESTIVALS: list[dict[str, Any]] = [
     {"id": "shankaracharya_jayanti", "name": "Adi Shankaracharya Jayanti", "cat": "jayanti", "m": 1, "p": "S", "t": 5, "rule": "madhyahna", "tie": "first"},
     {"id": "narasimha_jayanti", "name": "Narasimha Jayanti", "cat": "jayanti", "m": 1, "p": "S", "t": 14, "rule": "pradosh", "tie": "first"},
     {"id": "buddha_purnima", "name": "Buddha Purnima", "cat": "major", "m": 1, "p": "S", "t": 15, "rule": "sunrise", "tie": "first"},
-    {"id": "shani_jayanti", "name": "Shani Jayanti", "cat": "jayanti", "m": 1, "p": "K", "t": 15, "rule": "aparahna", "tie": "first"},
+    {"id": "shani_jayanti", "name": "Shani Jayanti", "cat": "jayanti", "m": 1, "p": "K", "t": 15, "rule": "sunrise", "tie": "first"},
     {"id": "vat_savitri", "name": "Vat Savitri Vrat", "cat": "vrat", "m": 1, "p": "K", "t": 15, "rule": "aparahna", "tie": "first"},
     # ---- Jyeshtha ----
     {"id": "ganga_dussehra", "name": "Ganga Dussehra", "cat": "major", "m": 2, "p": "S", "t": 10, "rule": "sunrise", "tie": "first"},
@@ -93,7 +93,7 @@ FESTIVALS: list[dict[str, Any]] = [
     {"id": "bhishma_ashtami", "name": "Bhishma Ashtami", "cat": "vrat", "m": 10, "p": "S", "t": 8, "rule": "madhyahna", "tie": "first"},
     {"id": "maha_shivaratri", "name": "Maha Shivaratri", "cat": "major", "m": 10, "p": "K", "t": 14, "rule": "nishita", "tie": "first"},
     # ---- Phalguna ----
-    {"id": "holika_dahan", "name": "Holika Dahan", "cat": "major", "m": 11, "p": "S", "t": 15, "rule": "pradosh", "tie": "first", "bhadra": {"fallback": "next_day"},
+    {"id": "holika_dahan", "name": "Holika Dahan", "cat": "major", "m": 11, "p": "S", "t": 15, "rule": "pradosh", "tie": "first", "bhadra": {"fallback": "next_day", "after_bhadra_before_midnight": True},
      "note": "Holika Dahan should be done in Pradosh after Bhadra ends; check the `bhadra` windows."},
 ]
 
@@ -216,6 +216,8 @@ def observance_day(E: Ephem, loc: Location, options: PanchangOptions, ts: float,
             if ov > 0 and bh:
                 a, b = max(ts, ws), min(te, we)
                 ov = max(0.0, ov - _bhadra_overlap(bh, a, b)) if we - ws > 2e-6 else (0.0 if _bhadra_overlap(bh, ws, ws + 1e-6) > 0 else ov)
+                if we - ws > 2e-6 and ov < 5e-4:  # under ~45 s is numerical noise between karana and tithi boundaries
+                    ov = 0.0
             if ov > 1e-9:
                 res.append((ov, d, ws, we))
         return res
@@ -233,6 +235,15 @@ def observance_day(E: Ephem, loc: Location, options: PanchangOptions, ts: float,
         if raw:
             top_ov = max(o for o, *_ in raw)
             base = sorted(d for o, d, *_ in raw if o >= top_ov - 1e-6)[0]
+            if bhadra.get("after_bhadra_before_midnight"):
+                fb = astro.day_frame(base, loc, options)
+                ws0, we0 = rule_window(rule, fb, loc, options)
+                ends = [e for s_, e in saved_bh if s_ < we0 and e > ws0]
+                bh_end = max(ends) if ends else None
+                if bh_end is not None and bh_end <= fb.midnight + 1e-9 and bh_end < te:
+                    return base, {"rule_used": f"{rule} (after Bhadra ends, before midnight)", "window_start_jd": bh_end,
+                                  "window_end_jd": min(te, fb.midnight + 1.0 / 24.0), "overlap_minutes": round((min(te, fb.midnight) - bh_end) * 1440.0, 1),
+                                  "tithi_on_two_days_at_window": False}
             f = astro.day_frame(base + timedelta(days=1), loc, options)
             ws, we = rule_window(rule, f, loc, options)
             return base + timedelta(days=1), {"rule_used": f"{rule} (next day: Bhadra covers the {rule} window of the Purnima day)",
@@ -259,6 +270,18 @@ def observance_day(E: Ephem, loc: Location, options: PanchangOptions, ts: float,
     return chosen, info
 
 
+def vaishnava_janmashtami(E: Ephem, loc: Location, options: PanchangOptions, ts: float, te: float) -> date:
+    """First day on which Ashtami holds at sunrise and is not Saptami-viddha (Saptami at Arunodaya); else the next day."""
+    d0 = astro.jd_to_dt(ts, loc.tz).date() - timedelta(days=1)
+    for i in range(4):
+        d = d0 + timedelta(days=i)
+        f = astro.day_frame(d, loc, options)
+        if ts <= f.sunrise < te:
+            viddha = _tithi_at(E, f.sunrise - 96.0 / 1440.0) == 22  # Krishna Saptami
+            return d + timedelta(days=1) if viddha else d
+    return observance_day(E, loc, options, ts, te, "day", "first")[0]
+
+
 # ------------------------------------------------------------------------------------------------
 # Ekadashi
 # ------------------------------------------------------------------------------------------------
@@ -283,6 +306,10 @@ def ekadashi_record(E: Ephem, loc: Location, options: PanchangOptions, month: di
     ek_n = 11 if paksha == "S" else 26
     viddha = _tithi_at(E, f_s.sunrise - 96.0 / 1440.0) == ek_n - 1
     vaishnava = smarta + timedelta(days=1) if (viddha or len(days_at_sr) == 2) else smarta
+    if viddha and len(days_at_sr) == 2:
+        smarta = vaishnava  # a Dashami-viddha first day is rejected by all traditions when the next sunrise still has Ekadashi
+        f_s = astro.day_frame(smarta, loc, options)
+        viddha = _tithi_at(E, f_s.sunrise - 96.0 / 1440.0) == ek_n - 1
 
     def parana(fast_day: date) -> dict[str, Any]:
         pd_ = fast_day + timedelta(days=1)
@@ -341,7 +368,7 @@ def _in_range(d: date, a: date, b: date) -> bool:
 def build_calendar(E: Ephem, loc: Location, options: PanchangOptions, start: date, end: date,
                    categories: Optional[set[str]] = None, text: Optional[str] = None) -> list[dict[str, Any]]:
     """All festivals/vratas between two civil dates (inclusive)."""
-    want = (lambda c: True) if not categories else (lambda c: c in categories)
+    want = (lambda c: True) if categories is None else (lambda c: c in categories)
     q = text.lower().strip() if text else None
     jd_a = astro.local_midnight_jd(start - timedelta(days=3), loc.tz)
     jd_b = astro.local_midnight_jd(end + timedelta(days=4), loc.tz)
@@ -362,6 +389,13 @@ def build_calendar(E: Ephem, loc: Location, options: PanchangOptions, start: dat
             if _in_range(d, start, end):
                 rows.append(_row(E, loc, options, spec["name"], spec["cat"], d, month, spec["p"], spec["t"], ts, te, info, spec.get("note"),
                                  {"id": spec["id"]}))
+                if spec["id"] == "janmashtami" and want("major") and (not q or q in "janmashtami"):
+                    vd = vaishnava_janmashtami(E, loc, options, ts, te)
+                    if _in_range(vd, start, end):
+                        rows.append({"id": "janmashtami_vaishnava", "name": "Krishna Janmashtami (Vaishnava / ISKCON)", "category": "major",
+                                     "date": vd.isoformat(), "weekday": data.VARA_EN[astro.weekday_index(vd)],
+                                     "lunar": rows[-1]["lunar"], "tithi_start_jd": ts, "tithi_end_jd": te,
+                                     "notes": "Vaishnava rule: the day on which Ashtami holds at sunrise (not Saptami-viddha); fast broken after Ashtami/Rohini end."})
                 if spec["id"] == "holika_dahan":
                     h = d + timedelta(days=1)
                     if want("major") and _in_range(h, start, end) and (not q or q in "holi"):

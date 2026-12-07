@@ -34,6 +34,7 @@ ENTRIES = [
       "Savitr (the Sun as stimulator) / Gayatri", "Vedic (Rig Veda 3.62.10) with the Vyahritis", "Rig Veda 3.62.10; Yajur Veda 36.3; Taittiriya Aranyaka",
       "'We meditate on the excellent splendour of the divine Savitr; may he stimulate our thoughts.'",
       "Daily sandhya (dawn, noon, dusk); 'mother of the Vedas'; invoked for clarity of mind.",
+      extra={"Metre": "Gayatri chandas: 3 lines of 8 syllables = 24; the count reaches 24 only when 'vareṇyam' is read in Vedic prosody as 'vareṇiyam' (a plain orthographic count gives 23 for the verse itself)."},
       variants="The 'Gayatri' formulae for other deities use the same meter with 'vidmahe ... dhimahi ... pracodayat' (see deity-gayatris).",
       aliases=["Gayatri", "Savitri Mantra"], related=["gayatri-devi", "deity-gayatris", "vyahritis"], sources=["padoux-2011"], tags=["vedic"]),
 

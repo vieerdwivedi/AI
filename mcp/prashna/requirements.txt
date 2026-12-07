@@ -1,0 +1,4 @@
+mcp>=1.2
+pyswisseph>=2.10
+pydantic>=2
+pytest>=8   # tests only

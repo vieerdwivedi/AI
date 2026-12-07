@@ -403,5 +403,11 @@
   "check": "registry",
   "citation": "Domhoff, G. W. (2008). Similarities and differences in dream content at the cross-cultural, gender, and individual levels. Consciousness and Cognition 17(4): 1257-1265. doi:10.1016/j.concog.2008.08.005 (title and bibliographic data verified; findings not summarised beyond the title).",
   "url": "https://doi.org/10.1016/j.concog.2008.08.005"
+ },
+ "harekrsna-dreams": {
+  "type": "secondary",
+  "check": "web",
+  "citation": "'States of Consciousness and Dreams', Vedic encyclopedia page (veda.harekrsna.cz), abridging dream rules attributed to Parama Samhita ch. 9 and Agni Purana ch. 229.",
+  "url": "https://www.veda.harekrsna.cz/encyclopedia/dreams.htm"
  }
 }

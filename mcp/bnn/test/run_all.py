@@ -3,7 +3,7 @@ import subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SUITES = ["test_data_rules.py", "test_transit.py", "test_server.py", "try_client.py", "test_robustness.py"]
+SUITES = ["test_data_rules.py", "test_rao_charts.py", "test_transit.py", "test_server.py", "try_client.py", "test_robustness.py"]
 bad = 0
 for s in SUITES:
     p = subprocess.run([sys.executable, str(HERE / s)], capture_output=True, text=True)

@@ -80,8 +80,8 @@ class MemoryConfig:
 @dataclass
 class MetricsConfig:
     enabled: bool = True
-    export_path: str = "agent-framework/metrics/metrics.json"
-    format: str = "json"  # json | jsonl | prometheus
+    export_path: str = "metrics/metrics.json"  # project-level /metrics folder (relative to the project root)
+    format: str = "json, prometheus"  # one or more of: json | jsonl | prometheus (comma separated)
     export_every_run: bool = True
     price_input_per_1k: float = 0.0
     price_output_per_1k: float = 0.0
@@ -201,8 +201,9 @@ def _validate(cfg: Config) -> None:
         )
     if cfg.agent.max_steps < 1:
         raise ConfigError("[agent] max_steps must be >= 1")
-    if cfg.metrics.format not in {"json", "jsonl", "prometheus"}:
-        raise ConfigError("[metrics] format must be json | jsonl | prometheus")
+    fmts = [f.strip() for f in cfg.metrics.format.split(",") if f.strip()]
+    if not fmts or any(f not in {"json", "jsonl", "prometheus"} for f in fmts):
+        raise ConfigError("[metrics] format must be one or more of json | jsonl | prometheus (comma separated)")
     if cfg.memory.top_k < 0 or cfg.memory.max_items < 1:
         raise ConfigError("[memory] top_k must be >= 0 and max_items >= 1")
     s = cfg.safety

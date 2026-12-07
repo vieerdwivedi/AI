@@ -27,6 +27,7 @@ python test/diff_solararc.py 25
 python test/diff_systems.py 150            # native nakshatra dashas, fixed year
 python test/diff_systems.py 40 solararc    # same, Sun-arc year
 python test/diff_yogas.py 300              # structural yogas vs PyJHora
+python test/diff_ashtakavarga.py 3000      # both Ashtakavarga variants vs PyJHora
 ```
 
 The `diff_*` scripts need the interpreter that has PyJHora (`/workspaces/AI/.venv/bin/python` here; the default `python` may be another venv).
@@ -51,6 +52,7 @@ Everything passed when each loop line says `PASS` and each `diff_*` script exits
 | `test_solararc.py` | pyswisseph | `true_solar_arc` and `true_solar_arc_sidereal` year modes: Sun-arc accuracy, monotone and contiguous periods, six levels, `find_periods`, fixed modes unaffected. |
 | `test_validate.py` | pyswisseph | Validation harness: case store, pre-registration by hash, held-out refusal, hit rate / coverage / lift, controls, stacking guard, probability scoring, chart-matching test. |
 | `test_nodes.py`, `test_sandhi.py`, `test_yogas.py` | none | Rahu/Ketu candidate lists, sandhi windows, and yogas (hand-worked charts: Gaja Kesari under the three readings, Khadga, Mahapurusha, kendra-trikona links, activation). |
+| `test_ashtakavarga.py` | none | Ashtakavarga table totals for both variants, the four variant differences, a hand-worked chart, 500 random layouts. |
 | `test_tables_bphs.py` | none | Dignity and friendship tables pinned to BPHS ch.3 v.49-55 (values typed from the Devanagari; friendships re-derived from the v.55 rule). |
 | `test_transit.py` | pyswisseph (pure part needs none) | Sign-visit search on synthetic motions against a brute-force scan (retrograde loops, a 0.005-degree excursion, wrap at 360), hand-worked influence signs, Sade Sati phases and double-transit windows, then real Saturn / Jupiter: ingress dates 2020-2025 within a day of published tables and the sign on 14,610 days of 2000-2040. |
 | `test_server.py` | pyswisseph | The MCP tools called in-process: tool list (29), ladder, boundaries, `find_periods`, resolution, ayanamsa table, validation tools, and the Phase 5 tools (`dba_intersect_windows`, `dba_stability_report`, `dba_lord_dossier`). |
@@ -58,7 +60,7 @@ Everything passed when each loop line says `PASS` and each `diff_*` script exits
 | `diff_historical.py` | pyswisseph, PyJHora, `mcp/dasha` | 10 historical and non-India charts (war-time India, pre-1906, London, New York, Sydney, Tokyo, Los Angeles, Nairobi, Kathmandu): same UTC offset and same dasha boundaries as PyJHora. |
 | `diff_solararc.py [N]` | pyswisseph, PyJHora, `mcp/dasha` | N random charts (default 25) x 2 modes: DBA `true_solar_arc` modes against PyJHora's true tropical and true sidereal year (boundaries within about 0.2 d). |
 
-| `diff_systems.py [N] [fixed\|solararc]` | pyswisseph, PyJHora, `mcp/dasha` | Yogini, Shodashottari, Dwadashottari, Panchottari, Shatabdika, Dwisaptati-sama, Shat-trimsha-sama vs PyJHora: first lord, Maha boundaries, sub-period order (`own` vs `next`) and lengths. |
+| `diff_systems.py [N] [fixed\|solararc]` | pyswisseph, PyJHora, `mcp/dasha` | Yogini, Shodashottari, Dwadashottari, Panchottari, Shatabdika, Dwisaptati-sama, Shat-trimsha-sama, Ashtottari and the PyJHora reading of Shashtihayani vs PyJHora: first lord, Maha boundaries, sub-period order (`own` vs `next`) and lengths. |
 | `diff_yogas.py [N]` | pyswisseph, PyJHora, `mcp/dasha` | Ruchaka, Bhadra, Hamsa, Malavya, Shasha, Chandra-Mangala, Khadga on real charts and 20,000 random sign layouts (Khadga may differ only for Scorpio / Aquarius dual lordship); Gaja Kesari differences are listed with their cause, not failed. |
 
 ## Reading the results

@@ -170,6 +170,38 @@ def to_prometheus(s: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+EXTENSIONS = {"json": ".json", "jsonl": ".jsonl", "prometheus": ".prom"}
+
+
+def parse_formats(fmt: str) -> list:
+    """'json, prometheus' -> ['json', 'prometheus'] (validated, de-duplicated, order kept)."""
+    out: list = []
+    for f in str(fmt).split(","):
+        f = f.strip().lower()
+        if not f:
+            continue
+        if f not in EXTENSIONS:
+            raise ValueError(f"unknown metrics format {f!r} (use json, jsonl, prometheus)")
+        if f not in out:
+            out.append(f)
+    if not out:
+        raise ValueError("no metrics format given")
+    return out
+
+
+def export_snapshots(snapshot: dict, path: Path, fmt: str = "json") -> list:
+    """Write the snapshot in every requested format and return the files written.
+
+    One format -> exactly `path`. Several -> `path` with the extension swapped per format,
+    e.g. metrics/metrics.json + metrics/metrics.prom (+ metrics/metrics.jsonl).
+    """
+    formats = parse_formats(fmt)
+    path = Path(path)
+    if len(formats) == 1:
+        return [export_snapshot(snapshot, path, formats[0])]
+    return [export_snapshot(snapshot, path.with_suffix(EXTENSIONS[f]), f) for f in formats]
+
+
 def export_snapshot(snapshot: dict, path: Path, fmt: str = "json") -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

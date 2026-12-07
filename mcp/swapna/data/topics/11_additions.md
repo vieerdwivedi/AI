@@ -73,3 +73,23 @@ sources: tendulkar2010, vasn-sushruta, purana-index
 related: guru_and_lineage_note, sources_map, text_disagreements
 
 Several things get called 'the Swapna Shastra': the sixty-eighth Atharvaveda Parishishta, a Harita Samhita chapter (29 verses), the dream chapters of the Agni, Matsya, Brahmavaivarta and Padma Puranas, the Ayurvedic chapters of Charaka, Sushruta and Vagbhata, the Tajika section of the Hayanaratna, and later popular dictionaries (sometimes attributed to Brihaspati). They overlap but were composed in different periods for different audiences (rulers, physicians, astrologers, householders). A reading that says 'the Swapna Shastra says X' without naming the text should be treated with caution; this server always names it.
+
+=== parama_samhita_dreams
+title: Pancharatra (Parama Samhita) and Vaishnava dream rules
+category: purana
+stance: claim
+tags: pancharatra, parama samhita, vaishnava, chapter 9, dream rules, time of night
+sources: harekrsna-dreams, purana-index
+related: agni_229, matsya_242, prahar_timing
+
+Two secondary sources point to a Vaishnava (Pancharatra) dream chapter: the Wisdomlib 'svapna' definition page says that, in a Pancharatra text, when a dream comes true depends largely on the time of night, and that the bulk of the chapter classifies dream subjects as auspicious or inauspicious (verses 1-33); a Vaishnava encyclopedia page names it as Parama Samhita chapter 9 and gives an abridgement parallel to the Agni Purana: first-quarter dreams come true within a year, second-quarter within six months, third-quarter within three months; if one has a good dream one should not sleep again but rise at once; good dreams include mountains, palaces, snakes, and riding a horse or a bull. The text itself was not read here, so these points are reported as secondary.
+
+=== bedtime_verse_remedy
+title: The bedtime verse against bad dreams (Rama, Skanda, Hanuman, Garuda, Bhima)
+category: remedy
+stance: tradition
+tags: shayana shloka, bedtime verse, hanuman, garuda, bhima, skanda, rama, duhsvapna nashana, remembering before sleep
+sources: study-notes
+related: remedies_popular, remedies_puranic
+
+A widely taught bedtime practice is to recall, before sleeping, a set of heroic protectors so that bad dreams are destroyed. The common Sanskrit verse (quoted from background knowledge; the wording and its source text should be checked) names Rama, Skanda (Kartikeya), Hanuman, Vainateya (Garuda) and Vrikodara (Bhima): 'ramam skandam hanumantam vainateyam vrikodaram | shayane yah smaren nityam duhsvapnam tasya nashyati', 'whoever always remembers them at bedtime, his bad dream is destroyed.' A study-notes source corroborates the practice in short form ('before you sleep think of Hanuman, Garuda and Bhima'). It is a devotional habit, not a clinical treatment; for frequent nightmares see remedies_modern and nightmare_help.

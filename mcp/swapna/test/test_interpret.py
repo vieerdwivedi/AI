@@ -86,6 +86,16 @@ class TestInterpret(unittest.TestCase):
     def test_output_is_json_serialisable(self):
         json.dumps(APP.interpret("हाथी पर चढ़ा और साँप ने काटा", time_of_night="4:30 am"), ensure_ascii=False)
 
+
+    def test_hindi_roman_dream_with_kinship_and_blessing(self):
+        r = APP.interpret("Mere sapne mein mere dada ji aaye, woh muskura rahe the aur unhone mujhe phool diye")
+        self.assertIn("ancestor", [x["id"] for x in r["symbols_found"]])
+        self.assertIn("ancestor_kind", [c["id"] for c in r["combinations"]])
+        self.assertEqual(r["lean_key"], "auspicious")
+
+    def test_common_anxiety_dreams_do_not_raise_death_omen_note(self):
+        self.assertNotIn("death_omen_note", APP.interpret("I was naked in the classroom during my exam"))
+
     def test_every_symbol_alone_interprets(self):
         for sid, s in APP.index.symbols.items():
             r = APP.interpret(s.aliases[0])
