@@ -1,0 +1,119 @@
+# Face and head. One variant per line:
+# id | part | sex | variant | descriptors (;) | verdict | themes (;) | what the text says (paraphrase) | cite (source:locator[,..])
+# Locators for bs_iyer are Iyer's chapter.verse numbers (ch. 68 men, 69 five great men, 70 women). Readings are paraphrases of what the
+# text SAYS, never findings. Sexual-morality judgments and harm-to-relatives claims are deliberately left out (see topic bias_in_the_texts).
+
+forehead-high | forehead | m | high | high; lofty; tall; prominent | shubha | kingship | will be a king | bs_iyer:68.72
+forehead-low | forehead | m | low | low; short; shallow | ashubha | violent-death; bad-character | will meet violence (assassination or prison) and incline to cruel deeds | bs_iyer:68.72
+forehead-narrow | forehead | m | narrow | narrow; small; cramped | ashubha | poverty | will be poor | bs_iyer:68.72
+forehead-uneven | forehead | m | uneven | uneven; irregular; bumpy; lopsided | ashubha | poverty | will be poor | bs_iyer:68.70
+forehead-halfmoon | forehead | m | like a half moon | half moon; half-moon; crescent; semicircle | shubha | wealth | will be rich | bs_iyer:68.70
+forehead-oyster | forehead | m | broad and shell-like (pearl-oyster) | oyster; pearl oyster; shell; shell-like | shubha | learning | will be a preceptor (a teacher) | bs_iyer:68.71
+forehead-muscled | forehead | m | covered with muscles | muscles; muscular; bulging; knotted | ashubha | bad-character | will be wicked | bs_iyer:68.71
+forehead-triangle | forehead | m | with raised triangular muscle | triangular; triangle | shubha | wealth | will be rich | bs_iyer:68.71
+
+flines-three-long | forehead_lines | m | three long lines | three; 3; three long | shubha | longevity | will live 100 years | bs_iyer:68.75
+flines-three-gp | forehead_lines | m | three lines (Garuda Purana version) | three; 3 | shubha | longevity; children; comfort | will be happy, have sons and live sixty years | gp_dutt:63
+flines-two-gp | forehead_lines | m | two parallel lines (Garuda Purana abridged) | two; 2; parallel | mixed | longevity | will live to forty | gp_abridged:forehead
+flines-four | forehead_lines | m | four lines | four; 4 | shubha | kingship; longevity | will be a king and live 95 years | bs_iyer:68.75
+flines-broken | forehead_lines | m | broken lines | broken; interrupted; fragmented; discontinuous | ashubha | bad-character | moral lapse (the text says adultery); Garuda Purana: accidental death | bs_iyer:68.76, gp_dutt:63
+flines-none | forehead_lines | m | no lines | none; no lines; smooth; unlined; without lines | mixed | longevity | will live 90 years | bs_iyer:68.76
+flines-near-hair | forehead_lines | m | lines near the hairline | hairline; near hair; close to hair | mixed | longevity | will live 80 years | bs_iyer:68.76
+flines-five | forehead_lines | m | five lines | five; 5 | mixed | longevity | will live 70 years | bs_iyer:68.77
+flines-equal | forehead_lines | m | lines of equal length | equal; same length; even length | mixed | longevity | will live 60 years | bs_iyer:68.77
+flines-many | forehead_lines | m | many lines | many; numerous; several; lots; deep wrinkles | mixed | longevity | will live 50 years | bs_iyer:68.77
+flines-bent | forehead_lines | m | bent lines | bent; curved; curving; wavy | mixed | longevity | will live 40 years | bs_iyer:68.77
+flines-touch-brows | forehead_lines | m | lines touching the brows | touching brows; touch the brows; brows; eyebrows | ashubha | longevity | will live 30 years | bs_iyer:68.78
+flines-left-bent | forehead_lines | m | lines bent to the left | left; bent left | ashubha | short-life | will live 20 years | bs_iyer:68.78
+flines-short | forehead_lines | m | short lines | short; stubby; brief | ashubha | short-life | will die early | bs_iyer:68.78
+flines-trident | head | m | trident-shaped mark on the head | trident; trishula; pattisha | shubha | wealth; children; longevity | will have riches and children and live 100 years | gp_dutt:63
+
+brows-high-narrow | brows | m | high but not broad | high narrow; high and thin; raised thin | ashubha | short-life | will die early | bs_iyer:68.68
+brows-high-broad | brows | m | high and broad | high broad; high and broad; raised broad | shubha | comfort | will live in comfort | bs_iyer:68.68
+brows-unequal | brows | m | unequal | unequal; uneven; asymmetrical; asymmetric; mismatched | ashubha | poverty | will be poor | bs_iyer:68.68
+brows-moon | brows | m | bent like the young moon | crescent; curved; arched; arch; moon; bow; bow-shaped | shubha | wealth | will be rich | bs_iyer:68.68
+brows-long-apart | brows | m | long and not meeting | long; do not meet; not meeting; apart; separate; gap | shubha | wealth | will be rich | bs_iyer:68.69
+brows-broken | brows | m | broken or gapped | broken; gapped; patchy; interrupted | ashubha | poverty | will be poor | bs_iyer:68.69
+temples-high | temples | m | high and broad | high; broad; full; wide | shubha | wealth | will be rich | bs_iyer:68.70
+temples-sunk | temples | m | sunken | sunk; sunken; hollow; concave | ashubha | childlessness; poverty | will have neither sons nor money | bs_iyer:68.70
+
+eyes-lotus | eyes | m | like lotus petals | lotus; lotus petal; petal; almond | shubha | wealth | will be rich | bs_iyer:68.64
+eyes-red-corners | eyes | m | red at the corners | red corners; reddish corners; red | shubha | wealth | will be wealthy and prosperous | bs_iyer:68.64
+eyes-honey | eyes | m | honey-coloured | honey; amber; golden brown; light brown | shubha | wealth | will be exceedingly rich | bs_iyer:68.64
+eyes-cat | eyes | m | like a cat's | cat; catlike; cat-like; feline | ashubha | bad-character | will be wicked | bs_iyer:68.64
+eyes-deer-round-squint | eyes | m | deer-like, round or squinting | deer; round; squint; squinting; cross-eyed; wide-set | ashubha | theft | will be a thief | bs_iyer:68.65
+eyes-oblique | eyes | m | looking sideways (oblique glance) | oblique; sideways; sidelong; askance | ashubha | bad-character | will be wicked | bs_iyer:68.65
+eyes-elephant | eyes | m | like an elephant's | elephant; elephant-like; small and deep | shubha | kingship | will be a king | bs_iyer:68.65
+eyes-courage | eyes | m | showing courage | courageous; courage; fearless; bold; confident look | shubha | wealth; valour | will be rich | bs_iyer:68.66
+eyes-blue-lotus | eyes | m | blue-lotus coloured | blue; blue lotus; blue-lotus; dark blue | shubha | learning | will be learned | bs_iyer:68.66
+eyes-very-black | eyes | m | exceedingly black | very black; exceedingly black; jet black; pitch black | ashubha | health | will become blind (as the text puts it) | bs_iyer:68.66
+eyes-large | eyes | m | large | large; big; wide | shubha | office | will be a minister | bs_iyer:68.67
+eyes-red-black | eyes | m | red-black | red-black; reddish black; reddish-black | shubha | wealth | will be wealthy | bs_iyer:68.67
+eyes-meek | eyes | m | meek and imploring | meek; imploring; pleading; begging; timid | ashubha | poverty | will be poor | bs_iyer:68.67
+eyes-glossy | eyes | m | glossy (lustrous) | glossy; lustrous; shiny; bright; moist | shubha | wealth; comfort | will be very rich and live in comfort | bs_iyer:68.67
+
+nose-parrot | nose | m | like a parrot's beak | parrot; parrot beak; beaked; hooked | shubha | comfort | will live in comfort | bs_iyer:68.60
+nose-dry | nose | m | dry | dry; thin; lean | shubha | longevity | will live long | bs_iyer:68.60
+nose-long | nose | m | long | long; lengthy | shubha | wealth | will be wealthy | bs_iyer:68.61
+nose-bent | nose | m | bent (crooked) | bent; crooked; deviated; twisted | ashubha | theft | will be a thief | bs_iyer:68.61
+nose-flat | nose | m | flat | flat; flattened; snub; pushed in; depressed | ashubha | violent-death | will be killed by a woman (the text's words) | bs_iyer:68.61
+nose-tip-bent | nose | m | tip bent | tip bent; bent tip; tip; drooping; downturned | shubha | wealth | will be rich | bs_iyer:68.62
+nose-bent-right | nose | m | bent to the right | right; bent right; leaning right | ashubha | bad-character; gluttony | will be wicked and gluttonous | bs_iyer:68.62
+nose-straight-fine | nose | m | straight, beautiful, with small nostrils | straight; small nostrils; fine; beautiful; neat | shubha | wealth | will be wealthy | bs_iyer:68.62
+
+cheeks-not-sunk | cheeks | m | not sunken | not sunk; plump; full; filled | shubha | comfort | will live in comfort | bs_iyer:68.60
+cheeks-fleshy | cheeks | m | fleshy | fleshy; chubby; rounded; padded | shubha | office | will become a minister | bs_iyer:68.60
+
+ears-fleshless | ears | m | without flesh | fleshless; thin; no flesh; bony; without flesh | ashubha | unnatural-death | will die an unnatural death | bs_iyer:68.58
+ears-cup | ears | m | cup-shaped | cup; cup-shaped; cupped | shubha | comfort | will live in comfort | bs_iyer:68.58
+ears-small | ears | m | small | small; tiny; short | ashubha | miserliness | will be a miser | bs_iyer:68.58
+ears-cone | ears | m | tapering to a point like a cone | cone; conical; pointed; pointy; tapering | shubha | kingship | will be a king | bs_iyer:68.58
+ears-hairy | ears | m | covered with hair | hairy; hair; hair-covered | shubha | longevity | will live long | bs_iyer:68.59
+ears-broad | ears | m | broad | broad; wide; large; big | shubha | wealth | will be rich | bs_iyer:68.59
+ears-muscled | ears | m | covered with muscles | muscles; muscular; bulging | ashubha | bad-character | will be wicked | bs_iyer:68.59
+ears-hanging | ears | m | hanging and fleshy | hanging; long lobes; fleshy; lobes; pendulous | shubha | comfort | will live well | bs_iyer:68.59
+
+lips-lower-red | lips | m | lower lip red and straight | red lower lip; red; straight; well-formed | shubha | kingship | will be a king | bs_iyer:68.51
+lips-lower-small | lips | m | lower lip small | small lower lip; small; thin; tiny | ashubha | poverty | will be poor | bs_iyer:68.51
+lips-split-dry | lips | m | split, cut-looking, dry or badly coloured | split; cracked; dry; pale; discoloured; dark | ashubha | poverty | will be poor | bs_iyer:68.52
+chin-small-long | chin | m | very small and long | small; long; narrow; receding | ashubha | poverty | will be poor | bs_iyer:68.51
+chin-fleshy | chin | m | covered with flesh | fleshy; full; round; padded | shubha | wealth | will be rich | bs_iyer:68.51
+teeth-even | teeth | m | glossy, close, sharp and regular | even; regular; glossy; close; straight; white; shiny | shubha | comfort | will be happy | bs_iyer:68.52
+tongue-red | tongue | m | red, long, smooth and even | red; long; smooth; even; pink | shubha | comfort | will live in comfort | bs_iyer:68.53
+tongue-dry-dark | tongue | m | white, black or dry | white; black; dry; coated; dark | ashubha | poverty | will be poor | bs_iyer:68.53
+
+face-beautiful | face_shape | m | beautiful, clear, smooth and even, slightly open-mouthed | beautiful; clear; smooth; even; handsome; open-mouthed | shubha | kingship | will be a king | bs_iyer:68.54
+face-large | face_shape | m | large | large; big; broad; wide | shubha | comfort | will be happy | bs_iyer:68.54
+face-womanlike | face_shape | m | like a woman's | womanlike; woman-like; feminine; delicate | ashubha | childlessness | will have no sons | bs_iyer:68.55
+face-round | face_shape | m | round | round; circular; moon-faced | ashubha | deceit | will be a cheat | bs_iyer:68.55
+face-long | face_shape | m | long | long; narrow; lengthy | ashubha | poverty | will be poor | bs_iyer:68.55
+face-oblong | face_shape | m | oblong | oblong; elongated; rectangular | ashubha | deceit | will be a cheat | bs_iyer:68.56
+face-sunk | face_shape | m | depressed or sunken | sunken; sunk; hollow; depressed; gaunt | ashubha | childlessness | will have no sons | bs_iyer:68.56
+face-very-small | face_shape | m | very small | very small; tiny; small | ashubha | miserliness | will be a miser | bs_iyer:68.56
+face-full-beautiful | face_shape | m | full and beautiful | full; beautiful; pleasing; plump | shubha | comfort | will be happy | bs_iyer:68.56
+face-timid | face_shape | m | timid-looking | timid; fearful; nervous | ashubha | bad-character | will be wicked | bs_iyer:68.55
+facelike-bovine-tiger-lion-eagle | face_likeness | m | face like a cow, ox, tiger, lion or eagle | cow; ox; bull; tiger; lion; eagle; leonine | shubha | kingship; valour | will defeat enemies, succeed in fights and become a king | bs_iyer:68.103
+facelike-monkey-buffalo-hog-goat | face_likeness | m | face like a monkey, buffalo, hog or goat | monkey; buffalo; hog; pig; goat | shubha | wealth; children; comfort | will have sons, be rich and live in comfort | bs_iyer:68.104
+facelike-ass-camel | face_likeness | m | face like an ass or a camel | ass; donkey; camel | ashubha | poverty; hardship | will be poor and unhappy | bs_iyer:68.104
+facialhair-soft | facial_hair | m | soft, unsplit, bent | soft; unsplit; silky; fine; smooth | shubha | comfort | will be happy | bs_iyer:68.57
+facialhair-red-scanty | facial_hair | m | red, dull and scanty | red; dull; scanty; sparse; thin | ashubha | theft | will be a thief | bs_iyer:68.57
+
+head-round | head | m | round | round; globular | shubha | wealth | will have many cows (wealth) | bs_iyer:68.79
+head-umbrella | head | m | broad and round like an umbrella | umbrella; broad round; dome; domed | shubha | kingship | will be a king | bs_iyer:68.79
+head-flat | head | m | flat | flat; flattened | ashubha | family-loss | will lose a parent when young | bs_iyer:68.79
+head-long | head | m | long | long; elongated; oval | shubha | longevity | will live long | bs_iyer:68.79
+head-pot | head | m | like a pot | pot; pot-shaped; pitcher | shubha | meditation | will be fond of meditation | bs_iyer:68.80
+head-double | head | m | looks like two heads joined | double; two heads; lumpy; two lumps | ashubha | poverty; bad-character | will be poor and wicked | bs_iyer:68.80
+head-sunk | head | m | sunk (dented) | sunk; dented; hollow; indented | mixed | good-character | will be a great man | bs_iyer:68.80
+head-very-sunk | head | m | exceedingly sunk | very sunk; deeply sunk; deeply dented | ashubha | hardship | will meet with ruin | bs_iyer:68.80
+
+hair-good | hair | m | single, glossy, black, curling, soft, moderate in quantity | glossy; black; soft; curly; curling; single; moderate; shiny; silky | shubha | kingship; comfort | will live in great comfort or be a king | bs_iyer:68.81
+hair-bad | hair | m | clustered, unequal, brown, thick, split-ended, dull, short or excessive | brown; thick; split ends; dull; short; excessive; coarse; frizzy; unequal; clustered | ashubha | poverty | will be poor | bs_iyer:68.82
+bodyhair-one | body_hair | m | one hair from each pore | one hair; single hair; single; one | shubha | kingship | will be a king (the same applies to hair of the head) | bs_iyer:68.5
+bodyhair-two | body_hair | m | two hairs from each pore | two hairs; two; pair | shubha | learning | will be learned and keep the Vedic duties | bs_iyer:68.5
+bodyhair-three | body_hair | m | three or more hairs from each pore | three; three hairs; many hairs; thick | ashubha | poverty; hardship | will be poor and in grief | bs_iyer:68.5
+weeping-quiet | weeping | m | weeping without tears, pleasant to hear, not imploring | quiet; without tears; pleasant; not imploring | shubha | comfort | will be happy | bs_iyer:68.73
+laughter-still | laughter | m | laughter without body movement | still; without movement; quiet; calm; restrained | shubha | comfort | will be happy | bs_iyer:68.74
+laughter-eyes-close | laughter | m | laughter with the eyes closing | eyes close; eyes closing; closing eyes; squint | ashubha | bad-character | will be wicked | bs_iyer:68.74
+sneeze-twice | sneeze | m | two or three sneezes in a row, pleasant sound | twice; thrice; two; three; pleasant; repeated | shubha | wealth | will be rich | bs_iyer:68.63
+sneeze-long | sneeze | m | long, one continuous sound | long; continuous; same sound; even | shubha | longevity | will live long | bs_iyer:68.63

@@ -1,0 +1,361 @@
+{
+ "life_periods": {
+  "source": "bs_iyer",
+  "verses": "70.24-26",
+  "years_per_period": 12,
+  "max_life_years": 120,
+  "note": "Stated for the women's chapter, but the passage speaks of 'a person' and Iyer's note applies it to anyone. A defect in the named limbs is said to bring misery in that 12-year period; perfect, beautiful limbs bring happiness. Intimate-body entries of the source are not reproduced: the thighs period is named only as 'thighs'.",
+  "periods": [
+   {
+    "n": 1,
+    "ages": "0-12",
+    "parts": "feet and ankles"
+   },
+   {
+    "n": 2,
+    "ages": "12-24",
+    "parts": "shanks and knees"
+   },
+   {
+    "n": 3,
+    "ages": "24-36",
+    "parts": "thighs"
+   },
+   {
+    "n": 4,
+    "ages": "36-48",
+    "parts": "loins and navel"
+   },
+   {
+    "n": 5,
+    "ages": "48-60",
+    "parts": "belly"
+   },
+   {
+    "n": 6,
+    "ages": "60-72",
+    "parts": "breast and bosoms"
+   },
+   {
+    "n": 7,
+    "ages": "72-84",
+    "parts": "shoulders"
+   },
+   {
+    "n": 8,
+    "ages": "84-96",
+    "parts": "neck and lips"
+   },
+   {
+    "n": 9,
+    "ages": "96-108",
+    "parts": "eyes and brows"
+   },
+   {
+    "n": 10,
+    "ages": "108-120",
+    "parts": "forehead and head"
+   }
+  ]
+ },
+ "twelve_aspects": {
+  "source": "bs_iyer",
+  "verse": "68.1",
+  "aspects": [
+   {
+    "id": "kshetra",
+    "meaning": "the body (the physical features, verses 2-88)"
+   },
+   {
+    "id": "mrja",
+    "meaning": "complexion or lustre, tied to the five elements (89-94)"
+   },
+   {
+    "id": "svara",
+    "meaning": "voice (95)"
+   },
+   {
+    "id": "sara",
+    "meaning": "strength, in seven constituents: serum, marrow, skin, bones, semen, blood, flesh (96-99)"
+   },
+   {
+    "id": "samhati",
+    "meaning": "joints and build (100)"
+   },
+   {
+    "id": "sneha",
+    "meaning": "gloss of mouth, tongue, teeth, eyes and nails (101)"
+   },
+   {
+    "id": "varna",
+    "meaning": "colour (102)"
+   },
+   {
+    "id": "anuka",
+    "meaning": "the face and what it resembles (103-104)"
+   },
+   {
+    "id": "unmana",
+    "meaning": "height, in the person's own finger-breadths: 108 superior, 96 average, 84 inferior (105)"
+   },
+   {
+    "id": "mana",
+    "meaning": "weight (106-107; measured at 25 for men, 20 for women, or in the last quarter of life)"
+   },
+   {
+    "id": "prakriti",
+    "meaning": "innate disposition (sattva): earth, water, fire, wind, ether, deva, human, demonic, devilish, bestial types (108-114)"
+   },
+   {
+    "id": "gati",
+    "meaning": "gait (115)"
+   }
+  ]
+ },
+ "kings_marks": {
+  "brihat_samhita_68": {
+   "source": "bs_iyer",
+   "verses": "68.84-88",
+   "lists": [
+    {
+     "count": 3,
+     "quality": "broad",
+     "parts": [
+      "breast",
+      "forehead",
+      "face"
+     ]
+    },
+    {
+     "count": 3,
+     "quality": "deep or high",
+     "parts": [
+      "navel",
+      "voice",
+      "strength"
+     ]
+    },
+    {
+     "count": 6,
+     "quality": "high",
+     "parts": [
+      "breast",
+      "armpit",
+      "nails",
+      "nose",
+      "face",
+      "nape of the neck"
+     ]
+    },
+    {
+     "count": 4,
+     "quality": "short",
+     "parts": [
+      "an intimate organ",
+      "back",
+      "neck",
+      "shanks"
+     ]
+    },
+    {
+     "count": 7,
+     "quality": "red",
+     "parts": [
+      "corners of the eyes",
+      "soles of the feet",
+      "palm of the hand",
+      "corners of the mouth",
+      "lower lip",
+      "upper lip",
+      "tongue"
+     ]
+    },
+    {
+     "count": 5,
+     "quality": "soft or smooth",
+     "parts": [
+      "teeth",
+      "fingers",
+      "hair of the head",
+      "skin",
+      "nails"
+     ]
+    },
+    {
+     "count": 5,
+     "quality": "long",
+     "parts": [
+      "mouth",
+      "eyes",
+      "arms",
+      "nose",
+      "the part between the nipples"
+     ]
+    }
+   ]
+  },
+  "agni_243": {
+   "source": "agni",
+   "verses": "243.2-26",
+   "lists": [
+    {
+     "count": 3,
+     "quality": "deep (trigambhira)",
+     "parts": [
+      "ear",
+      "navel"
+     ],
+     "note": "the translation names only these two"
+    },
+    {
+     "count": 3,
+     "quality": "three bends (trivinata)",
+     "parts": [
+      "bows to gods, brahmins and preceptors"
+     ]
+    },
+    {
+     "count": 4,
+     "quality": "black",
+     "parts": [
+      "pupils of the eyes",
+      "eyebrows",
+      "beard",
+      "hair"
+     ]
+    },
+    {
+     "count": 4,
+     "quality": "short",
+     "parts": [
+      "an intimate organ",
+      "neck",
+      "the two shanks"
+     ]
+    },
+    {
+     "count": 5,
+     "quality": "minute",
+     "parts": [
+      "finger-joints",
+      "nails",
+      "hair of the head",
+      "teeth",
+      "skin"
+     ]
+    },
+    {
+     "count": 5,
+     "quality": "long",
+     "parts": [
+      "the two cheeks",
+      "two eyes",
+      "forehead",
+      "nose",
+      "space between the breasts"
+     ]
+    },
+    {
+     "count": 6,
+     "quality": "raised",
+     "parts": [
+      "chest",
+      "shoulders",
+      "nails",
+      "nose",
+      "face",
+      "back of the neck"
+     ],
+     "note": "the translation marks this list with a query ('? raised ?')"
+    },
+    {
+     "count": 7,
+     "quality": "glossy",
+     "parts": [
+      "skin",
+      "hair of the head",
+      "teeth",
+      "hair of the body",
+      "sight",
+      "nails",
+      "speech"
+     ]
+    },
+    {
+     "count": 8,
+     "quality": "strong bones",
+     "parts": [
+      "two knees",
+      "two thighs",
+      "back",
+      "bones of the hand",
+      "nose"
+     ]
+    },
+    {
+     "count": 9,
+     "quality": "clean",
+     "parts": [
+      "two eyes",
+      "two nostrils",
+      "two ears",
+      "two openings of the lower body",
+      "face"
+     ]
+    },
+    {
+     "count": 10,
+     "quality": "lotus-lustre",
+     "parts": [
+      "tongue",
+      "two lips",
+      "palate",
+      "eyes",
+      "hands",
+      "feet",
+      "nails",
+      "an intimate organ",
+      "face"
+     ]
+    },
+    {
+     "count": 10,
+     "quality": "broad",
+     "parts": [
+      "hand",
+      "foot",
+      "face",
+      "neck",
+      "two ears",
+      "heart",
+      "head",
+      "forehead",
+      "belly",
+      "back"
+     ]
+    },
+    {
+     "count": 14,
+     "quality": "equal pairs",
+     "parts": [
+      "two feet",
+      "ankles",
+      "buttocks",
+      "sides",
+      "an intimate organ",
+      "an intimate organ",
+      "breasts",
+      "ears",
+      "lips",
+      "thighs",
+      "shanks",
+      "hands",
+      "forearms",
+      "eyes"
+     ]
+    }
+   ],
+   "note": "Counts and part names are as the Gangadharan translation gives them; its own text is partly doubtful (a bracketed query marks one list). Where the two texts name different numbers for the same quality (both give six raised parts and five long parts, with different members), the difference is shown, not smoothed over."
+  }
+ }
+}

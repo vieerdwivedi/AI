@@ -52,7 +52,7 @@ Everything passed when each loop line says `PASS` and each `diff_*` script exits
 | `test_astro.py` | pyswisseph | Ayanamsa options (Lahiri, KP, Raman, Fagan-Bradley, True Citra), Moon, mean / true node, ayanamsa shift table. |
 | `test_solararc.py` | pyswisseph | `true_solar_arc` and `true_solar_arc_sidereal` year modes: Sun-arc accuracy, monotone and contiguous periods, six levels, `find_periods`, fixed modes unaffected. |
 | `test_validate.py` | pyswisseph | Validation harness: case store, pre-registration by hash, held-out refusal, hit rate / coverage / lift, controls, stacking guard, probability scoring, chart-matching test. |
-| `test_nodes.py`, `test_sandhi.py`, `test_yogas.py` | none | Rahu/Ketu candidate lists, sandhi windows, and yogas (hand-worked charts: Gaja Kesari under the three readings, Khadga, Mahapurusha, kendra-trikona links, activation). |
+| `test_nodes.py`, `test_sandhi.py`, `test_yogas.py` | none | Rahu/Ketu candidate lists, sandhi windows, and yogas (hand-worked charts: Gaja Kesari under the three readings, Khadga, Mahapurusha, kendra-trikona links, Dhana, the ch.36 yogas, lunar yogas, every Nabhasa family, activation). |
 | `test_ashtakavarga.py` | none | Ashtakavarga table totals for both variants, the four variant differences, a hand-worked chart, 500 random layouts. |
 | `test_strength.py` | none | Uccha, Kendradi, Naisargika and Dig bala by hand, deep-debilitation points tied to the BPHS 3.49-50 tables, no total produced. |
 | `test_tables_bphs.py` | none | Dignity and friendship tables pinned to BPHS ch.3 v.49-55 (values typed from the Devanagari; friendships re-derived from the v.55 rule). |

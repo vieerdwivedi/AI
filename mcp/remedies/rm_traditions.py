@@ -1,0 +1,110 @@
+"""Traditions of remedy and the passages they rest on (paraphrased, with verification status). No verse is reproduced from sites that forbid it."""
+
+TRADITIONS = [
+    {"id": "parashari", "name": "Parāśarī Jyotiṣa (BPHS and the classical Horā literature)",
+     "summary": "Worship of the graha's deity (each graha is tied to an avatāra of Viṣṇu in BPHS ch. 2), mantra, dāna, homa and śānti rites for inauspicious births. BPHS's own remedial vocabulary is mostly worship, mantra, dāna and homa; gemstone prescriptions rest on the separate ratna-śāstra literature, though modern Parāśarī practice includes them.",
+     "key_texts": ["bphs", "bphs_sanskrit", "bphs_sharma", "bphs_santhanam"], "approach": "planet- and chart-based; look at the bhukti lord and its affliction",
+     "caveats": ["BPHS is a composite text of uncertain date (some time after 600 CE for its older core, per Gonda) and chapter numbers vary by edition.", "The remedial chapters were not readable online in full while building this server."],
+     "verification": "secondary_online"},
+    {"id": "purana-smriti", "name": "Purāṇa and Smṛti graha-śānti",
+     "summary": "The fullest surviving ritual prescriptions: Yājñavalkya Smṛti (graha-śānti), Matsya Purāṇa (forms, vedī, naivedya, samidhās, Vedic mantras, dāna), Agni Purāṇa and Garuḍa Purāṇa (graha-homa and samidhā order).",
+     "key_texts": ["yajnavalkya", "matsya_93", "agni_graha_homa", "garuda_101", "agni_300"], "approach": "a priest-led rite (graha-yajña) with prescribed offerings and gifts",
+     "caveats": ["Agni Purāṇa ch. 300 treats 'grahas' partly as seizing spirits and gives medicinal recipes: it is not a general planetary remedy chapter.", "The Matsya chapter is read here in a condensed translation."],
+     "verification": "verified_online"},
+    {"id": "ratna-shastra", "name": "Ratna-śāstra (gem lore)",
+     "summary": "An independent literature on gems: Bṛhat Saṃhitā (Varāhamihira), Garuḍa and Agni Purāṇas, later manuals. It describes origin, quality, flaws, tests of genuineness and the planetary gem scheme.",
+     "key_texts": ["garuda_ratna", "brihat_samhita", "navratan_blog"], "approach": "stone quality and planetary assignment; the tradition says natural flawless stones help and flawed ones harm",
+     "caveats": ["Almost all rubies and sapphires in the modern market are treated, which sits uneasily with the classical premise (see get_gem_debates).", "Seller pages are the main online source for wearing rules."],
+     "verification": "secondary_online"},
+    {"id": "tantric-manual", "name": "Tantric japa manuals (bīja mantras and counts)",
+     "summary": "The bīja-syllable mantras ('Om hrāṃ hrīṃ hrauṃ saḥ sūryāya namaḥ' and its analogues) and the large japa counts. Agni Purāṇa 300.17 already says a graha's bīja is the first letter of its name, but the full three-seed form is described by one site as coming from manuals with no certain scriptural source.",
+     "key_texts": ["agni_300", "vedicmarga", "puranokta_japa", "kamalkapoor"], "approach": "japa vows of counted repetitions",
+     "caveats": ["Counts and the exact bīja forms vary between manuals."], "verification": "secondary_online"},
+    {"id": "tamil-navagraha-temples", "name": "Navagraha temples (Tamil Nadu)",
+     "summary": "A circuit of nine temples near Kumbakonam, each dedicated to a graha, plus the navagraha shrine found in most South Indian temples where devotees circumambulate the nine.",
+     "key_texts": ["hindutone"], "approach": "pilgrimage and temple worship", "caveats": ["Only a secondary page was used; temple details were not otherwise verified."], "verification": "secondary_online"},
+    {"id": "lal-kitab", "name": "Lal Kitab",
+     "summary": "A separate, 20th-century system (Urdu) attributed to Pt. Roop Chand Joshi, with house-based chart reading and simple practical 'upay'. See get_lal_kitab.",
+     "key_texts": ["lal_kitab_wiki", "ishvaram", "panchangbodh", "astrobix"], "approach": "house-based reading; small everyday acts",
+     "caveats": ["Its origins are disputed in popular sources; whether its remedies suit a Parāśarī chart is itself disputed."], "verification": "secondary_online"},
+    {"id": "online-remedy-industry", "name": "The modern online remedy market",
+     "summary": "Websites and apps selling puja bookings, 'daan' bundles, gems and yantras. They draw on all the above, usually without distinguishing classical rules from popular conventions. One practitioner essay calls the gap between the classics and this market a major source of misinformation.",
+     "key_texts": ["jagannathhora", "rudraksha_ratna", "navratan_blog"], "approach": "product- and booking-based",
+     "caveats": ["Commercial interest colours the advice; see get_red_flags and get_legal_context."], "verification": "secondary_online"},
+]
+TRADITION_BY_ID = {t["id"]: t for t in TRADITIONS}
+
+# Paraphrased passages (not quotations). 'verification' follows the vocabulary in rm_grahas.VERIFICATION_LEVELS.
+TEXT_PASSAGES = [
+    {"id": "matsya-forms", "work": "matsya_93", "ref": "Matsya Purāṇa, graha-śānti chapter: forms of the nine grahas", "verification": "verified_online",
+     "paraphrase": "Each graha is to be made as an image with a crown, 108 aṅgula (about 108 finger-widths) tall in the condensed translation; Sun seated on a lotus, Moon white, Mars red with spear, trident and mace, Mercury yellow on a lion, Jupiter and Venus four-armed with staff, rosary and water-pot, Saturn blue on a vulture, Rahu fierce on a blue throne, Ketu grey on a vulture.", "topics": ["form", "image", "graha"]},
+    {"id": "matsya-vedi", "work": "matsya_93", "ref": "Matsya Purāṇa: layout of the vedī and deities", "verification": "verified_online",
+     "paraphrase": "A platform of white rice grains: Sun in the middle; Mars south; Jupiter north; Mercury north-east; Venus east; Moon south-east; Saturn west; Rahu south-west; Ketu north-west. Presiding deities: Śiva, Umā, Skanda, Viṣṇu, Brahmā, Indra, Yama, Kāla, Citragupta; paired deities: Agni, Varuṇa, Pṛthivī, Viṣṇu, Indra, Aindrī, Prajāpati, Sarpa, Brahmā.", "topics": ["homa", "vedi", "devata"]},
+    {"id": "matsya-naivedya", "work": "matsya_93", "ref": "Matsya Purāṇa: food offerings", "verification": "verified_online",
+     "paraphrase": "Sun: sweet rice-milk pudding; Moon: ghee and milk preparation; Mars: cow products; Mercury: cooked rice with milk; Jupiter: curd rice; Venus: ghee with rice; Saturn: rice with lentils and ghee (khichdi); Rahu: a cooked grain; Ketu: variegated rice. The English is condensed and some items are uncertain.", "topics": ["homa", "naivedya", "food"]},
+    {"id": "matsya-mantras", "work": "matsya_93", "ref": "Matsya Purāṇa: Vedic mantras for the havan", "verification": "verified_online",
+     "paraphrase": "Each graha has a Vedic verse used in the havan, given by its opening words: ākṛṣṇena rajasā (Sun), āpyāyasva sametu te (Moon), agnir mūrdhā divaḥ kakut (Mars), udbudhyasva agne (Mercury), bṛhaspate ati yad aryo (Jupiter), śukraṃ te anyad yajataṃ (Venus), śaṃ no devīr (Saturn), kayā naś citra (Rahu), ketuṃ kṛṇvann aketave (Ketu). Many further deities are invoked with their own verses.", "topics": ["mantra", "vedic", "homa"]},
+    {"id": "matsya-dana", "work": "matsya_93", "ref": "Matsya Purāṇa: dāna to the brāhmaṇas after the rite", "verification": "verified_online",
+     "paraphrase": "A tawny cow for the Sun, a conch for the Moon, a bull for Mars, gold for Mercury, yellow cloth for Jupiter, a white horse for Venus, a black cow for Saturn, a metal object for Rahu and a goat for Ketu.", "topics": ["dana"]},
+    {"id": "matsya-oblations", "work": "matsya_93", "ref": "Matsya Purāṇa: count of oblations", "verification": "verified_online",
+     "paraphrase": "To each graha a hundred oblations, or at least twenty-eight, with honey, ghee and curd; samidhā sticks of the named trees are offered ten times with ghee; the rite ends with pūrṇāhuti, a bath (abhiṣeka) for the performer and his wife and then dāna.", "topics": ["homa", "count"]},
+    {"id": "agni-300-scope", "work": "agni_300", "ref": "Agni Purāṇa ch. 300: scope", "verification": "verified_online",
+     "paraphrase": "The 'planets' (graha) in this chapter are partly beings that 'seize' people, and the chapter links their influence to five kinds of insanity and to epilepsy, fever, hiccup and cough. It prescribes Sudarśana, Narasiṃha and Caṇḍī mantras, visualisation of each graha (colour and posture) and medicinal recipes.", "topics": ["agni purana", "graha", "medicine"]},
+    {"id": "agni-300-bija", "work": "agni_300", "ref": "Agni Purāṇa 300.17: bīja", "verification": "verified_online",
+     "paraphrase": "The first letter of each graha's name is its bīja (seed syllable); the practitioner purifies the hands, assigns the letters on the fingers and body, and sanctifies a water vessel with the root mantra.", "topics": ["bija", "mantra", "nyasa"]},
+    {"id": "agni-samidha", "work": "agni_graha_homa", "ref": "Agni Purāṇa, graha-homa: twigs", "verification": "verified_online",
+     "paraphrase": "Twigs of arka, palāśa, khadira, apāmārga, pippala, udumbara, śamī, dūrvā and kuśa are offered in the fire, mixed with honey, ghee and curd, 108 times (Sanskrit verse 95.52 lists the same sequence and the number 108).", "topics": ["homa", "samidha", "count"]},
+    {"id": "garuda-101", "work": "garuda_101", "ref": "Garuḍa Purāṇa, graha-yajña chapter", "verification": "verified_online",
+     "paraphrase": "Yājñavalkya teaches a graha-yajña for someone seeking peace, prosperity or relief from planetary affliction and hostile rites; he gives the nine samidhās in order and cooked offerings (honey-ghee, curd, jaggery-rice, milk-rice, cakes and others).", "topics": ["homa", "graha-yajna"]},
+    {"id": "yajnavalkya-graha", "work": "yajnavalkya", "ref": "Yājñavalkya Smṛti, Ācāra-kāṇḍa, Graha-śānti (vv. 295-308)", "verification": "verified_online",
+     "paraphrase": "The smṛti's graha-śānti section sits after the worship of Gaṇeśa and before the duties of kings; it prescribes a graha-yajña with samidhās in fixed order. (Only the structure and samidhā sequence were checked; verse-level wording was not.)", "topics": ["homa", "smriti"]},
+    {"id": "bphs-84-opening", "work": "bphs_sanskrit", "ref": "BPHS ch. 84 verse 1 (Santhanam numbering)", "verification": "verified_online",
+     "paraphrase": "The disciple asks the sage to explain, briefly and for the good of people, the method of worship of the grahas for pacifying their faults (graha-doṣa-śānti).", "topics": ["bphs", "graha-shanti"]},
+    {"id": "bphs-2-avataras", "work": "bphs_sanskrit", "ref": "BPHS ch. 2: avatāras of the grahas", "verification": "verified_online",
+     "paraphrase": "From the Sun came Rāma, from the Moon Kṛṣṇa, from Mars Nṛsiṃha, from Mercury Buddha, from Jupiter Vāmana, from Venus Paraśurāma, from Saturn Kūrma, from Rahu Varāha and from Ketu Matsya. This ties each graha to a form of Viṣṇu and is the basis for the view that worshipping the graha's avatāra is the Parāśara remedy.", "topics": ["avatara", "bphs", "worship"]},
+    {"id": "bphs-86-sharma", "work": "bphs_sharma", "ref": "BPHS (Sharma ed.) ch. 86: propitiation of planets", "verification": "verified_online",
+     "paraphrase": "Summary on the wisdomlib page: propitiatory measures through yajñas and worship of deities for peace, prosperity, knowledge and long life; the idols to be worshipped; the method of worship; the number of mantra recitations; the method of homa.", "topics": ["bphs", "graha-shanti", "homa"]},
+    {"id": "bphs-bhukti-upaya", "work": "jyotish_ws", "ref": "BPHS upāyas for an afflicted bhukti lord (as summarised by jyotish.ws)", "verification": "secondary_online",
+     "paraphrase": "The summary says Parāśara asks first which bhukti (sub-period) lord is running and whether it is afflicted in the natal chart, then prescribes accordingly: for example Mṛtyuñjaya for some Sun-Venus or Moon-Ketu combinations, a goat in dāna for Rahu-Ketu, Durgā or Lakṣmī worship for Rahu-Venus.", "topics": ["bphs", "dasha", "bhukti", "upaya"]},
+    {"id": "puranokta-counts", "work": "puranokta_japa", "ref": "Purāṇokta Navagraha Mantra Japa Prayogaḥ: counts", "verification": "verified_online",
+     "paraphrase": "The text gives a short verse for each graha asking him to remove the distress arising from a bad placement, and a closing verse with japa counts: Sun 7,000; Moon 11,000; Mars 10,000; Mercury 4,000; Jupiter 19,000; Venus 16,000; Saturn 23,000; Rahu 18,000; Ketu 7,000. (Verses are not reproduced; the site disallows bulk ingestion.)", "topics": ["japa", "count", "mantra"]},
+    {"id": "garuda-68-gems", "work": "garuda_ratna", "ref": "Garuḍa Purāṇa Ācāra-kāṇḍa ch. 68: gems", "verification": "secondary_online",
+     "paraphrase": "The chapter on gems describes their origin, characteristics and tests of genuineness; a verse quoted online names diamond, pearl, ruby, emerald, sapphire, cat's-eye and topaz-type stones, and another says flawless gems bring good fortune and flawed gems the opposite.", "topics": ["gems", "ratna", "garuda"]},
+    {"id": "brihat-samhita-gems", "work": "brihat_samhita", "ref": "Bṛhat Saṃhitā, gem chapters", "verification": "secondary_online",
+     "paraphrase": "Described by secondary sources as setting out gem qualities, origins and auspicious or harmful features, including the idea that a natural gem brings prosperity while a used or treated one brings misfortune.", "topics": ["gems", "ratna"]},
+]
+TEXT_BY_ID = {t["id"]: t for t in TEXT_PASSAGES}
+
+LAL_KITAB = {
+    "overview": ("Lal Kitab ('Red Book') is a set of Urdu books attributed to Pt. Roop Chand Joshi and published between 1939 and 1952. It reads the same planetary positions as Parāśarī astrology "
+                 "but by HOUSE rather than sign, and its remedies (upay) are deliberately small, practical acts."),
+    "verification": "secondary_online",
+    "principles": [
+        {"point": "Houses, not signs: the chart is laid out with Aries as the first house, so a planet's house number decides its results. The same person can have different 'strengths' in Parāśarī and Lal Kitab terms.", "sources": ["ishvaram", "lal_kitab_wiki"]},
+        {"point": "Rin (karmic debts): the system speaks of ancestral and relational debts that show up as patterns in particular houses.", "sources": ["ishvaram"]},
+        {"point": "Sleeping planets: a planet may be 'sleeping' and not give results until a remedy 'wakes' it (one practitioner site).", "sources": ["panchangbodh"]},
+        {"point": "Remedies are practical and low-cost: feeding animals or birds, donating certain foods, floating or burying coins, avoiding certain materials. One example found: floating a gold-coloured coin in running water for Rahu.", "sources": ["ishvaram", "panchangbodh"]},
+        {"point": "The system says it does not rewrite destiny; the remedies are framed as reducing friction.", "sources": ["panchangbodh"]},
+    ],
+    "disputes": [
+        {"question": "Can Lal Kitab remedies be used on a Parāśarī chart?", "positions": [
+            {"view": "No: use the Lal Kitab (varṣa) chart; mixing systems can give the opposite of the intended effect.", "sources": ["astrobix"]},
+            {"view": "Yes: they work on different principles and can be combined with Parāśarī gems or mantras.", "sources": ["panchangbodh"]}],
+         "assessment": "The sources contradict each other; no source seen settles it. A reader should treat any claim of harm or guaranteed benefit from mixing as unproven."},
+        {"question": "Where does Lal Kitab come from?", "positions": [{"view": "Popular sources note 'many different views' about its origin and claim later astrologers have altered its principles.", "sources": ["astrobix"]}],
+         "assessment": "Authorship and transmission are contested in the sources seen. This server records what is commonly taught, not a historical judgement."},
+    ],
+    "safety": ["Do not throw non-biodegradable items or food into rivers, lakes or the sea; use a harmless alternative such as donating the item or placing food where it will not pollute.",
+               "Do not feed animals foods that harm them; some remedies in circulation involve foods unsuitable for dogs, birds or fish.",
+               "Do not bury money or valuables in places you do not own."],
+    "sources": ["lal_kitab_wiki", "ishvaram", "panchangbodh", "astrobix", "onlinejyotish"],
+}
+
+# Sibling MCP servers in the same repository that can supply inputs for evaluate_dosha or background; this server never calls them.
+RELATED_SERVERS = [
+    {"server": "dasha (mcp/dasha)", "use": "Find the running mahādaśā / antardaśā (bhukti) lord; BPHS-style remedy choice starts from the bhukti lord's affliction."},
+    {"server": "transit (mcp/transit)", "use": "Find where Saturn is now relative to the natal Moon sign, then pass the two signs to evaluate_dosha('sade-sati')."},
+    {"server": "panchang (mcp/panchang)", "use": "Weekday, tithi, Amāvasyā and Pitṛ-pakṣa dates for dāna, vrata and śrāddha timing."},
+    {"server": "karma (mcp/karma)", "use": "Background on why 'remedies' are discussed in the karma doctrine (prārabdha, kriyamāṇa), including caution against assigning a karmic cause to anyone's suffering."},
+    {"server": "kp, prashna, upapada, shodasha (mcp/...)", "use": "Chart computations the remedies server deliberately does not do."},
+]

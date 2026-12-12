@@ -4,6 +4,7 @@ from __future__ import annotations
 import ast
 import datetime as dt
 import importlib.util
+import inspect
 import math
 import operator
 from dataclasses import dataclass
@@ -129,12 +130,24 @@ def build_registry(cfg: ToolsConfig, root: Path) -> ToolRegistry:
     if cfg.custom_module:
         mod_path = Path(cfg.custom_module)
         mod_path = mod_path if mod_path.is_absolute() else root / mod_path
+        if not mod_path.is_file():
+            raise ImportError(f"[tools] custom_module not found: {mod_path}")
         spec = importlib.util.spec_from_file_location("agentfw_custom_tools", mod_path)
         if spec is None or spec.loader is None:
             raise ImportError(f"Cannot load custom tools from {mod_path}")
         mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
-        mod.register(full)
+        try:
+            spec.loader.exec_module(mod)
+        except Exception as e:  # report broken tool files as a clean config problem, not a traceback
+            raise ImportError(f"could not load custom tools from {mod_path}: {type(e).__name__}: {e}") from e
+        register = getattr(mod, "register", None)
+        if not callable(register):
+            raise ImportError(f"{mod_path} must define register(registry) or register(registry, workspace)")
+        # register(registry, workspace) gets the sandbox folder ([tools] workspace); register(registry) still works
+        if len(inspect.signature(register).parameters) >= 2:
+            register(full, workspace)
+        else:
+            register(full)
     enabled = set(cfg.enabled_list)
     unknown = enabled - set(full.names)
     if unknown:

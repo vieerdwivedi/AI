@@ -1,0 +1,56 @@
+# Body parts the detector recognises.  id | aspect (of the 12 in Brihat Samhita 68.1) | label | synonyms (;)
+# A synonym with '+' means all its words must appear close together (in any order), e.g. forehead+lines.
+# aspects: kshetra (body), mrja (complexion/lustre), svara (voice), sara (strength), samhati (joints), sneha (gloss), varna (colour),
+#          anuka (face shape), unmana (height), mana (weight), prakriti (disposition), gati (gait)
+feet | kshetra | Feet | foot; feet; sole; soles; heel; heels; toe; toes; ankle; ankles
+shanks | kshetra | Shanks and calves | shank; shanks; calf; calves; leg; legs; shin; shins; thigh; thighs
+knees | kshetra | Knees | knee; knees
+rump | kshetra | Rump | rump; buttocks; buttock; hips; hip
+loins | kshetra | Loins | loin; loins; waist
+abdomen | kshetra | Abdomen | abdomen; stomach; tummy
+sides | kshetra | Sides | sides; flanks; flank
+belly | kshetra | Belly | belly
+navel | kshetra | Navel | navel; belly button
+belly_folds | kshetra | Belly folds | folds+belly; folds+stomach; fold+belly; creases+belly; folds+abdomen; skin folds
+chest | kshetra | Chest | chest; bosom; breast; breasts
+collarbones | kshetra | Collarbones | collarbone; collarbones; collar bone; collar bones
+neck | kshetra | Neck | neck
+back | kshetra | Back | back
+armpits | kshetra | Armpits | armpit; armpits
+shoulders | kshetra | Shoulders | shoulder; shoulders
+arms | kshetra | Arms | arm; arms
+fingers | kshetra | Fingers | finger; fingers; knuckles
+wrists | kshetra | Wrists | wrist; wrists
+palm | kshetra | Palm and hand | palm; palms; hand; hands
+nails | kshetra | Nails | nail; nails; fingernail; fingernails; toenails
+thumb | kshetra | Thumb | thumb; thumbs
+palm_lines | kshetra | Palm lines | palm+lines; palm+line; hand+lines; hand+line; life line; line of life; lines of the hand; lines on the hand
+palm_marks | kshetra | Palm marks and symbols | palm+marks; palm+mark; palm+symbol; palm+symbols; palm+sign; palm+shape; palm+shapes; hand+symbol; hand+marks
+chin | kshetra | Chin | chin
+lips | kshetra | Lips | lip; lips
+teeth | kshetra | Teeth | tooth; teeth
+tongue | kshetra | Tongue | tongue
+face_shape | anuka | Face shape | face; face shape
+face_likeness | anuka | Face resembling an animal | face; face like; face resembles
+facial_hair | kshetra | Facial hair | beard; moustache; mustache; facial hair
+ears | kshetra | Ears | ear; ears; earlobe; earlobes
+cheeks | kshetra | Cheeks | cheek; cheeks
+nose | kshetra | Nose | nose; nostril; nostrils
+sneeze | kshetra | Sneeze | sneeze; sneezes; sneezing
+eyes | kshetra | Eyes | eye; eyes; eyelash; eyelashes; gaze; glance
+brows | kshetra | Eyebrows | eyebrow; eyebrows; brow; brows
+temples | kshetra | Temples | temple; temples
+forehead | kshetra | Forehead | forehead
+forehead_lines | kshetra | Forehead lines | forehead+lines; forehead+line; forehead+wrinkles; forehead+wrinkle; forehead+creases; forehead+crease; lines on forehead
+weeping | kshetra | Weeping | weeping; cry; crying; tears
+laughter | kshetra | Laughter | laughter; laugh; laughing
+head | kshetra | Head | head; skull; scalp; crown
+hair | kshetra | Hair of the head | hair; hairs; locks
+body_hair | kshetra | Body hair | body hair; hair+pore; hair+pores; hair+root
+skin | mrja | Skin and lustre | skin
+limbs | kshetra | Limbs | limbs; limb
+overall_gloss | sneha | Overall gloss | overall gloss; gloss of the body; lustre; luster
+complexion | varna | Complexion and colour | complexion; skin colour; skin color; skin tone
+voice | svara | Voice | voice; speech; tone of voice
+gait | gati | Gait | gait; walk; walking; stride
+height | unmana | Height | height; tall; stature

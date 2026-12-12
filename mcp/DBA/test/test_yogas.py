@@ -154,14 +154,14 @@ except ValueError:
     check("rejects unknown gajakesari reading", True)
 
 act = yg.activation(ys, [("Maha", "Jupiter"), ("Antar", "Venus")])
-check("activation: only yogas with a running participant (Gaja Kesari, Jupiter-Mars), counts reported",
-      sorted(ids(act["yogas"])) == ["GAJA-KESARI", "KENDRA-TRIKONA"] and act["n_in_chart"] == len(ys) == 7
-      and act["n_with_running_participant"] == 2, (ids(act["yogas"]), act["n_in_chart"]))
+check("activation: only yogas with a running participant (Gaja Kesari, Jupiter-Mars, Mala with Jupiter, Pasha with all seven), counts reported",
+      sorted(ids(act["yogas"])) == ["GAJA-KESARI", "KENDRA-TRIKONA", "NABHASA", "NABHASA"] and act["n_in_chart"] == len(ys) == 11
+      and act["n_with_running_participant"] == 4, (ids(act["yogas"]), act["n_in_chart"]))
 check("running participant carries the level and lord",
       act["yogas"][0]["running_participants"] == [{"level": "Maha", "lord": "Jupiter"}])
 full = yg.activation(ys, [("Maha", "Jupiter")], only_running=False)
 check("only_running=False returns every yoga, with empty running lists where none applies",
-      len(full["yogas"]) == 7 and sum(1 for z in full["yogas"] if z["running_participants"]) == 2)
+      len(full["yogas"]) == 11 and sum(1 for z in full["yogas"] if z["running_participants"]) == 4)
 check("no running participant: nothing returned, count zero", yg.activation(ys, [("Maha", "Rahu")])["yogas"] == []
       and yg.activation(ys, [("Maha", "Rahu")])["n_with_running_participant"] == 0)
 
@@ -290,6 +290,98 @@ for _ in range(20000):
         if y["rule_id"] == "SRINATHA":
             hits[lag] = hits.get(lag, 0) + 1
 check("Srinatha occurs only for a Sagittarius lagna (sign 8) in 20,000 random layouts, as worked out by hand", set(hits) == {8} and hits[8] > 0, hits)
+
+
+# ---- lunar yogas, BPHS ch.37 (hand-worked). BASE: Moon in Cancer (sign 3); 2nd from it = Leo, 12th = Gemini; both empty
+bk = one(mk(), "KEMADRUMA")
+check("Kemadruma 37.11-12: nobody but the Sun's absence matters: Leo and Gemini are empty in the base chart",
+      len(bk) == 1 and bk[0]["participants"] == ["Moon"] and "second clause" in bk[0]["status"] and "BPHS 37.11-12" in bk[0]["status"], bk)
+check("Kemadruma detail reports (does not apply) the kendra clause: Mars (1st), Saturn (4th), Jupiter (7th), Mercury and the Sun (10th) are in kendras",
+      set(bk[0]["detail"]["planet_other_than_moon_in_kendra_from_lagna"]) == {"Mars", "Saturn", "Jupiter", "Mercury", "Sun"}, bk[0]["detail"])
+su = one(mk(Venus=130), "SUNAPHA")
+check("Sunapha 37.7: Venus in Leo (2nd from the Moon in Cancer), nothing in Gemini; Kemadruma is gone",
+      len(su) == 1 and su[0]["participants"] == ["Moon", "Venus"] and not one(mk(Venus=130), "KEMADRUMA") and not one(mk(Venus=130), "ANAPHA"), su)
+check("Sunapha: the Sun in Leo does not count (the verse excludes it) and leaves Kemadruma in place",
+      not one(mk(Sun=130), "SUNAPHA") and one(mk(Sun=130), "KEMADRUMA"))
+an = one(mk(Mars=70), "ANAPHA")
+check("Anapha 37.7: Mars in Gemini (12th from the Moon)", len(an) == 1 and an[0]["participants"] == ["Moon", "Mars"], an)
+dd = one(mk(Venus=130, Mars=70), "DURUDHARA")
+check("Duradhara 37.7: planets on both sides; then neither Sunapha nor Anapha is listed (the three classes are exclusive)",
+      len(dd) == 1 and dd[0]["participants"] == ["Moon", "Mars", "Venus"] and not one(mk(Venus=130, Mars=70), "SUNAPHA") and not one(mk(Venus=130, Mars=70), "ANAPHA"), dd)
+check("the nodes are not counted: Rahu in Leo gives neither Sunapha nor removes Kemadruma", not one(mk(Rahu=130), "SUNAPHA") and one(mk(Rahu=130), "KEMADRUMA"))
+# Adhiyoga 37.5: benefics in the 6th (Sagittarius), 7th (Capricorn), 8th (Aquarius) from the Moon in Cancer
+ad = one(mk(Jupiter=250, Mercury=290, Venus=310), "ADHIYOGA")
+check("Adhiyoga 37.5: Jupiter 6th, Mercury 7th, Venus 8th from the Moon",
+      len(ad) == 1 and ad[0]["detail"]["benefics_by_house_from_moon"] == {"6": ["Jupiter"], "7": ["Mercury"], "8": ["Venus"]}
+      and ad[0]["participants"] == ["Moon", "Jupiter", "Mercury", "Venus"], ad)
+check("Adhiyoga needs all three houses: Venus out of the 8th removes it", not one(mk(Jupiter=250, Mercury=290, Venus=50), "ADHIYOGA"))
+check("Adhiyoga: a malefic in one of the houses does not matter, only the benefics are required (the verse says nothing else)",
+      one(mk(Jupiter=250, Mercury=290, Venus=310, Mars=255), "ADHIYOGA"))
+cnt = {}
+rng3 = random.Random(21)
+for _ in range(5000):
+    cx_ = c.Context({p: {"lon": rng3.randrange(12) * 30 + 10.0, "speed": 1.0} for p in BASE}, rng3.randrange(12) * 30 + 5.0)
+    k = sum(1 for y in yg.find_yogas(cx_) if y["rule_id"] in ("SUNAPHA", "ANAPHA", "DURUDHARA", "KEMADRUMA"))
+    cnt[k] = cnt.get(k, 0) + 1
+check("exactly one of Sunapha / Anapha / Duradhara / Kemadruma holds in every chart (the four cases partition the possibilities)", set(cnt) == {1}, cnt)
+
+
+# ---- Nabhasa yogas, BPHS ch.35 (hand-worked). Helper: seven planets placed by HOUSE from an Aries lagna (house h = sign h-1)
+def hs(**houses):
+    spec = {p: {"lon": (houses[p] - 1) * 30 + 10.0, "speed": 1.0} for p in houses}
+    spec["Rahu"], spec["Ketu"] = {"lon": 100.0, "speed": -1.0}, {"lon": 280.0, "speed": -1.0}
+    return c.Context(spec, 5.0)
+def nab(cx):
+    return [y["name"] for y in yg.find_yogas(cx) if y["rule_id"] == "NABHASA"]
+P7 = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")
+def put(*hh):
+    return hs(**dict(zip(P7, hh)))
+# Ashraya
+n = nab(put(1, 4, 7, 10, 1, 4, 7))
+check("Rajju 35.7: every planet in a movable sign (Aries, Cancer, Libra, Capricorn)", "Rajju" in n and "Musala" not in n and "Nala" not in n, n)
+check("Musala 35.7: every planet in a fixed sign", "Musala" in nab(put(2, 5, 8, 11, 2, 5, 8)))
+check("Nala 35.7: every planet in a dual sign", "Nala" in nab(put(3, 6, 9, 12, 3, 6, 9)))
+check("one planet in another sign type removes the Ashraya yoga", not {"Rajju", "Musala", "Nala"} & set(nab(put(1, 4, 7, 10, 1, 4, 2))))
+# Akriti exact-set readings
+check("Gada 35.9: planets only in the 1st and 4th (two adjacent kendras)", "Gada" in nab(put(1, 4, 1, 4, 1, 4, 1)) and "Gada" not in nab(put(1, 7, 1, 7, 1, 7, 1)))
+check("Shakata 35.9: planets only in the 1st and 7th", "Shakata" in nab(put(1, 7, 1, 7, 1, 7, 1)))
+check("Vihaga 35.9: planets only in the 4th and 10th", "Vihaga" in nab(put(4, 10, 4, 10, 4, 10, 4)))
+check("Shringataka 35.10: planets in the 1st, 5th and 9th, all three occupied", "Shringataka" in nab(put(1, 5, 9, 1, 5, 9, 1)) and "Shringataka" not in nab(put(1, 5, 5, 1, 5, 5, 1)))
+check("Hala 35.10: planets in one of 2-6-10, 3-7-11, 4-8-12", "Hala" in nab(put(2, 6, 10, 2, 6, 10, 2)) and "Hala" in nab(put(3, 7, 11, 3, 7, 11, 3)) and "Hala" in nab(put(4, 8, 12, 4, 8, 12, 4)) and "Hala" not in nab(put(1, 5, 9, 1, 5, 9, 1)))
+check("Kamala 35.12: all four kendras occupied and both benefic and malefic planets (Jupiter/Mercury/Venus benefic, Sun/Mars/Saturn malefic)", "Kamala" in nab(put(1, 4, 7, 10, 1, 4, 7)))
+check("Vapi 35.12: no planet in a kendra", "Vapi" in nab(put(2, 3, 5, 6, 8, 9, 11)) and "Vapi" not in nab(put(2, 3, 5, 6, 8, 9, 1)))
+check("Yupa 35.13: occupied houses exactly 1-4; Shara 4-7; Shakti 7-10; Danda 10-1",
+      "Yupa" in nab(put(1, 2, 3, 4, 1, 2, 3)) and "Shara" in nab(put(4, 5, 6, 7, 4, 5, 6)) and "Shakti" in nab(put(7, 8, 9, 10, 7, 8, 9))
+      and "Danda" in nab(put(10, 11, 12, 1, 10, 11, 12)) and "Yupa" not in nab(put(1, 2, 3, 3, 1, 2, 3)))
+check("Nauka 35.14: planets in the 7 houses from the lagna, one each; Kuta 4-10; Chhatra 7-1; Chapa 10-4",
+      "Nauka" in nab(put(1, 2, 3, 4, 5, 6, 7)) and "Kuta" in nab(put(4, 5, 6, 7, 8, 9, 10)) and "Chhatra" in nab(put(7, 8, 9, 10, 11, 12, 1))
+      and "Chapa" in nab(put(10, 11, 12, 1, 2, 3, 4)))
+check("Chakra 35.15: six alternate houses from the lagna; Samudra from the 2nd",
+      "Chakra" in nab(put(1, 3, 5, 7, 9, 11, 1)) and "Samudra" in nab(put(2, 4, 6, 8, 10, 12, 2)))
+# Sankhya and the superseded_by note
+sk = [y for y in yg.find_yogas(put(1, 2, 3, 4, 5, 6, 7)) if y["rule_id"] == "NABHASA" and y["detail"]["rule"].startswith("Sankhya")]
+check("Veena 35.16-17: seven signs occupied; Nauka is present, so Veena carries superseded_by = ['Nauka']",
+      len(sk) == 1 and sk[0]["name"] == "Veena" and sk[0]["detail"]["superseded_by"] == ["Nauka"], sk)
+check("Gola, Yuga, Shula, Kedara, Pasha, Dama by number of signs occupied",
+      [[y["name"] for y in yg.find_yogas(put(*hh)) if y["rule_id"] == "NABHASA" and y["detail"]["rule"].startswith("Sankhya")][0]
+       for hh in ((1, 1, 1, 1, 1, 1, 1), (1, 1, 1, 2, 2, 2, 2), (1, 1, 1, 2, 2, 3, 3), (1, 1, 2, 2, 3, 3, 4), (1, 2, 3, 4, 5, 5, 5), (1, 2, 3, 4, 5, 6, 6))]
+      == ["Gola", "Yuga", "Shula", "Kedara", "Pasha", "Dama"])
+check("every chart has exactly one Sankhya yoga", all(sum(1 for y in yg.find_yogas(hs(**{p: rng3.randrange(1, 13) for p in P7})) if y["rule_id"] == "NABHASA" and y["detail"]["rule"].startswith("Sankhya")) == 1 for _ in range(300)))
+# Mala / Bhujanga: benefics in three kendras (Moon waxing here: Sun at lon 10 in the 1st, Moon in the 4th at lon 100 = 90 ahead)
+ml = [y for y in yg.find_yogas(put(1, 4, 1, 7, 10, 1, 1)) if y["name"] in ("Mala", "Bhujanga")]
+check("Mala 35.8: benefics Moon (4th, waxing), Mercury (7th), Jupiter (10th), Venus (1st) in four kendras; the malefics Sun, Mars, Saturn all stand in the 1st, "
+      "one kendra, so no Bhujanga",
+      [y["name"] for y in ml] == ["Mala"] and ml[0]["participants"] == ["Moon", "Mercury", "Jupiter", "Venus"], [(y["name"], y["participants"]) for y in ml])
+bj = [y for y in yg.find_yogas(put(1, 2, 4, 3, 3, 3, 7)) if y["name"] in ("Mala", "Bhujanga")]
+check("Bhujanga 35.8: malefics Sun (1st), Mars (4th), Saturn (7th) in three kendras, no benefic in a kendra",
+      [y["name"] for y in bj] == ["Bhujanga"] and bj[0]["participants"] == ["Sun", "Mars", "Saturn"], [(y["name"], y["participants"]) for y in bj])
+# Vajra / Yava (strict reading): benefics Moon(waxing) Mercury Jupiter Venus in 1/7, malefics Sun Mars Saturn in 4/10
+vj = nab(put(4, 7, 10, 1, 7, 1, 4))
+check("Vajra 35.11 (strict reading): every benefic in the 1st or 7th, every malefic in the 4th or 10th", "Vajra" in vj, vj)
+yv = nab(put(1, 4, 7, 10, 4, 10, 1))
+check("Yava 35.11 (strict reading): the reverse, benefics in the 4th or 10th and malefics in the 1st or 7th", "Yava" in yv and "Vajra" not in yv, yv)
+check("Nabhasa participants are the seven planets, except Mala / Bhujanga (the planets in the kendras)",
+      all(set(y["participants"]) == set(P7) for y in yg.find_yogas(put(1, 2, 3, 4, 5, 6, 7)) if y["rule_id"] == "NABHASA"))
 
 print("\nALL PASSED" if not F else "\nFAILED: %s" % F)
 sys.exit(1 if F else 0)

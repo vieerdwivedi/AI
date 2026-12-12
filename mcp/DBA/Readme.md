@@ -44,7 +44,7 @@ Old time-zone records (pre-1906 India, war time) should be checked against a sou
 | Reference (no birth data) | `dba_year_convention_table`, `dba_list_systems`, `dba_list_event_rules`, `dba_explain_rule` |
 | Vimshottari periods | `dba_get_ladder`, `dba_get_boundaries`, `dba_find_periods`, `dba_intersect_windows`, `dba_window_bands` |
 | Uncertainty and input checks | `dba_resolution_report`, `dba_stability_report`, `dba_ayanamsa_shift_table`, `dba_rahu_ketu` |
-| Chart context | `dba_lord_dossier`, `dba_sandhi_windows`, `dba_node_agents`, `dba_yoga_activation` |
+| Chart context | `dba_lord_dossier`, `dba_sandhi_windows`, `dba_node_agents`, `dba_yoga_activation` (about 80 structural yogas, each with its BPHS verse or a "from memory" status) |
 | Transit | `dba_sade_sati_overlay` (Saturn from the natal Moon, optional dasha overlay and Saturn's Ashtakavarga bindus), `dba_double_transit` (Jupiter and Saturn on a house, from Moon / lagna, optional lord and dasha overlay), `dba_transit_windows` (Jupiter / Saturn / Rahu / Ketu in chosen signs or houses), `dba_running_lord_gochara` (running lords and slow planets against the natal chart) |
 | Ashtakavarga | `dba_ashtakavarga` (BAV, SAV, prastara, gochara bindus at a date; two table variants) |
 | Strength | `dba_partial_shadbala` (Uccha, Kendradi, Naisargika, Dig bala in virupas; no total, no verdict) |
@@ -112,6 +112,6 @@ more than 600,000 periods are refused (`dba_find_periods`, `dba_intersect_window
 `dba_chance_baseline`). These are guards on size, not a promise about run time.
 
 ## Not built
-Shadbala, Kakshya, Ashtakavarga reductions; Kalachakra and Jaimini dashas; most other yogas (Dhana of BPHS 41.2-15 is built), Shadbala, Ashtakavarga and avasthas; Kalachakra,
+Shadbala, Kakshya, Ashtakavarga reductions; Kalachakra and Jaimini dashas; Viparita Raja, Neecha Bhanga, Kalasarpa and the BPHS ch.36 yogas that need strength or vargas (the Dhana, ch.35 Nabhasa, ch.36 structural and ch.37 lunar yogas are built), Shadbala, Ashtakavarga and avasthas; Kalachakra,
 rasi and annual dashas; Ashtottari and Shashtihayani timelines; dasha pairing; longevity module; more event rules;
 orchestrator agent plugin.

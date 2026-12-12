@@ -1,0 +1,80 @@
+# Torso, limbs, skin, voice, gait, build. Same line format as face_head.txt. Genital, semen and intimate-body readings in the sources are left out on purpose.
+
+feet-royal | feet | m | dry, soft-soled, lotus-coloured, close-toed, red-nailed, with hidden ankles, raised like a turtle | lotus; soft soles; close toes; red nails; turtle; arched; high arch; beautiful; warm | shubha | kingship | will be a king | bs_iyer:68.2
+feet-poor | feet | m | like winnowing baskets, crooked, sinewy, toes apart, white dull nails | winnow; winnowing; crooked; bent; sinewy; veiny; toes apart; white nails; dull nails; splayed | ashubha | poverty | will be poor | bs_iyer:68.3, gp_dutt:63
+feet-large | feet | m | large | large; big; long; huge | mixed | fortune-neutral | will walk much (travel a great deal) | bs_iyer:68.3
+feet-brown | feet | m | brown | brown; dark brown | ashubha | family-loss | the family will perish | bs_iyer:68.3
+shanks-good | shanks | m | thin, round, scattered hair; thighs like an elephant's trunk; large equal knees | round; thin; scattered hair; elephant trunk; trunk-like; large knees | shubha | kingship | will be a king | bs_iyer:68.4, gp_dutt:63
+shanks-dog | shanks | m | like a dog's or jackal's | dog; jackal; thin; spindly | ashubha | poverty | will be poor | bs_iyer:68.4
+knees-fleshless | knees | m | without flesh | fleshless; bony; sharp; no flesh; without flesh | ashubha | unlucky | will die while travelling (Garuda Purana: sickly) | bs_iyer:68.6, gp_dutt:63
+knees-small | knees | m | small | small; tiny; little | shubha | popularity | will become popular | bs_iyer:68.6
+knees-broad | knees | m | broad | broad; wide; big | ashubha | poverty | will become poor | bs_iyer:68.6
+knees-sunk | knees | m | sunk | sunk; sunken; hollow; deep set | ashubha | hardship | will be subject to women (the text's phrasing) | bs_iyer:68.6
+knees-fleshy | knees | m | covered with flesh | fleshy; padded; covered; plump | shubha | kingship | will be a king | bs_iyer:68.6
+knees-large | knees | m | large | large; big; prominent | shubha | longevity | will live long | bs_iyer:68.6
+rump-large | rump | m | large | large; big; wide; heavy | ashubha | poverty | will be poor | bs_iyer:68.17
+rump-fleshy | rump | m | full of flesh | fleshy; full; plump; rounded | shubha | comfort | will live in comfort | bs_iyer:68.17
+rump-half | rump | m | half the usual size | half; small; flat; slight; thin | ashubha | health | will be sickly | bs_iyer:68.17
+rump-frog | rump | m | like a frog's | frog; frog-like | shubha | kingship | will be a king | bs_iyer:68.17
+loins-lion | loins | m | like a lion's | lion; leonine; narrow; slim; lean | shubha | kingship | will be a king | bs_iyer:68.18
+loins-monkey-camel | loins | m | like a monkey's or camel's | monkey; camel | ashubha | poverty | will be poor | bs_iyer:68.18
+abdomen-even | abdomen | m | even | even; flat; level; smooth | shubha | comfort | will live in comfort | bs_iyer:68.18
+abdomen-pot | abdomen | m | like a pot | pot; pot-bellied; potbelly; round; protruding; big belly; paunch | ashubha | poverty | will be poor | bs_iyer:68.18, gp_dutt:63
+sides-good | sides | m | not defective | not defective; full; even; well-formed; fleshy | shubha | wealth | will be rich | bs_iyer:68.19
+sides-bent | sides | m | depressed and bent | depressed; bent; sunken; curved; hollow | ashubha | hardship | will have no enjoyment | bs_iyer:68.19
+belly-even | belly | m | even | even; flat; level; smooth | shubha | comfort | will live well | bs_iyer:68.19
+belly-depressed | belly | m | depressed | depressed; sunken; concave; hollow | ashubha | hardship | will have no enjoyment | bs_iyer:68.19
+belly-high | belly | m | high (raised) | high; raised; prominent; full | shubha | kingship | will be a king | bs_iyer:68.20
+belly-uneven | belly | m | uneven | uneven; lumpy; irregular; lopsided | ashubha | bad-character | will have a perverted understanding | bs_iyer:68.20
+belly-serpent | belly | m | like a serpent's | serpent; snake; snake-like; long and thin | ashubha | poverty; gluttony | will be poor and gluttonous | bs_iyer:68.20, gp_dutt:63
+navel-broad-high | navel | m | broad and high all round | broad; high; raised; wide; prominent | shubha | comfort | will live in comfort | bs_iyer:68.21
+navel-small | navel | m | small, with the pit not visible | small; shallow; flat; invisible pit; not visible; tiny | ashubha | hardship | will be afflicted with miseries | bs_iyer:68.21
+navel-depressed | navel | m | in the middle of a skin fold or depressed | skin fold; fold; depressed; sunk; sunken | ashubha | poverty; health | will suffer belly-ache and be poor | bs_iyer:68.22
+navel-right-to-left | navel | m | turning from right to left | right to left; counter-clockwise; anticlockwise; counterclockwise | ashubha | deceit | will be a cheat | bs_iyer:68.22
+navel-left-to-right | navel | m | turning from left to right | left to right; clockwise | shubha | learning | will have good perception and a strong memory | bs_iyer:68.22
+navel-horizontal | navel | m | extending sideways (horizontally) | horizontal; horizontally; sideways; wide sideways | shubha | longevity | will live long | bs_iyer:68.23
+navel-up | navel | m | extending upwards | upward; upwards; vertical up; vertically up | shubha | wealth | will be rich | bs_iyer:68.23
+navel-down | navel | m | extending downwards | downward; downwards; vertical down; vertically down | shubha | wealth | will have cows (wealth) | bs_iyer:68.23
+navel-lotus | navel | m | lotus-coloured | lotus; lotus-coloured; pink | shubha | kingship | will be a king | bs_iyer:68.23
+folds-none | belly_folds | m | no skin folds on the belly | no folds; none; without folds; smooth | shubha | kingship | will be a king | bs_iyer:68.24
+folds-one | belly_folds | m | one fold | one; 1; single | ashubha | violent-death | will die wounded by a weapon | bs_iyer:68.24
+folds-two | belly_folds | m | two folds | two; 2; pair | mixed | marriage | will enjoy women (the text's phrasing) | bs_iyer:68.24
+folds-three | belly_folds | m | three folds | three; 3 | shubha | learning | will become a teacher | bs_iyer:68.24
+folds-four | belly_folds | m | four folds | four; 4 | shubha | learning | will be vastly learned | bs_iyer:68.24
+chest-high-firm | chest | m | high, broad, fleshy and firm | high; broad; fleshy; firm; muscular; wide; barrel | shubha | kingship | will be a king | bs_iyer:68.28
+chest-hairy-muscled | chest | m | covered with stiff hair and muscles | stiff hair; hairy; muscled; bony | ashubha | bad-character | will be the meanest of mankind (the text's phrase) | bs_iyer:68.28
+chest-even | chest | m | even | even; level; flat | shubha | wealth | will be rich | bs_iyer:68.29
+chest-large | chest | m | large | large; big; deep; wide | shubha | valour | will be a hero | bs_iyer:68.29
+chest-small | chest | m | small | small; narrow; slight; shallow | ashubha | poverty | will be poor | bs_iyer:68.29
+chest-uneven | chest | m | uneven | uneven; lopsided; irregular | ashubha | poverty; violent-death | will be poor and die by a weapon | bs_iyer:68.29
+collarbones-unequal | collarbones | m | not alike | unequal; uneven; asymmetrical; not alike | ashubha | bad-character | will be wicked | bs_iyer:68.30
+neck-flat-dry | neck | m | flat, dry or covered with muscles | flat; dry; muscular; muscled; sinewy | ashubha | poverty | will become poor | bs_iyer:68.31
+neck-buffalo | neck | m | like a buffalo's | buffalo; thick; bull-necked | shubha | valour | will be a valiant soldier | bs_iyer:68.31
+neck-ox | neck | m | like an ox's | ox; bull | ashubha | violent-death | will die by a weapon | bs_iyer:68.31
+neck-conch | neck | m | like a conch shell | conch; shell; smooth; three folds; graceful | shubha | kingship | will be a king | bs_iyer:68.32
+neck-hanging | neck | m | hanging | hanging; drooping; dewlap; loose | ashubha | gluttony | will be a glutton | bs_iyer:68.32
+back-even | back | m | even and hairless | even; hairless; smooth; flat; straight | shubha | wealth | will be rich | bs_iyer:68.32
+armpits-good | armpits | m | dry, large, high, sweet-smelling, alike, hairy | dry; large; high; good smell; alike; hairy; fragrant | shubha | wealth | will be rich | bs_iyer:68.33
+shoulders-poor | shoulders | m | fleshless, hairy, sunk or small | fleshless; hairy; sunk; small; narrow; sloping | ashubha | poverty | will be poor | bs_iyer:68.34
+shoulders-good | shoulders | m | broad, high and close | broad; high; close; square; wide | shubha | comfort; power | will live in comfort and be powerful | bs_iyer:68.34
+arms-elephant-trunk | arms | m | round, equal, long (reaching the knees) | round; equal; long; reaching knees; down to knees; trunk; elephant trunk | shubha | kingship | will be a king | bs_iyer:68.35
+arms-short-hairy | arms | m | short and hairy | short; hairy | ashubha | bad-character | will be the meanest of mankind (the text's phrase) | bs_iyer:68.35
+limbs-bad | limbs | m | disagreeable, fleshless and covered with muscles | disagreeable; fleshless; stringy; muscle-bound | ashubha | hardship | will be unhappy | bs_iyer:68.83
+skin-glossy | skin | m | glossy | glossy; shiny; lustrous; oily | shubha | wealth | will be rich | bs_iyer:68.98
+skin-soft | skin | m | soft | soft; supple; smooth | shubha | comfort | will be happy and prosperous | bs_iyer:68.98
+skin-thin | skin | m | thin | thin; fine | shubha | learning | will be intelligent | bs_iyer:68.98
+skin-dry-exposed-veins | skin | m | extremely dry, veins exposed, emaciated | dry; veiny; exposed veins; emaciated; gaunt | ashubha | unlucky | unfortunate (Agni Purana) | agni:243.16-26
+gloss-five | overall_gloss | m | mouth, tongue, teeth, eyes and nails all glossy | gloss; glossy; lustrous; moist | shubha | wealth; children | will have sons and be rich and prosperous | bs_iyer:68.101
+colour-bright | complexion | m | very bright and glossy colour | bright; radiant; glowing; luminous | shubha | kingship | will be a king (moderately so: wealthy with sons) | bs_iyer:68.102
+colour-single | complexion | m | a single, uniform colour | single colour; uniform; even; one colour | shubha | comfort | will be happy | bs_iyer:68.102
+colour-mixed | complexion | m | mixed colours | mixed; patchy; blotchy | ashubha | hardship | will be miserable | bs_iyer:68.102
+voice-royal | voice | m | like an elephant, bull, chariot, drum, lion or cloud | deep; resonant; booming; thunder; drum; lion; elephant; bull; chariot; cloud | shubha | kingship | will be a king | bs_iyer:68.95
+voice-ass | voice | m | hoarse and rough like a donkey's | hoarse; rough; harsh; braying; donkey; raspy | ashubha | poverty; hardship | will be poor and unhappy | bs_iyer:68.95
+voice-sweet-agni | voice | m | sweet | sweet; melodious; pleasant | shubha | lucky | the voice of a lucky man is sweet | agni:243.16-26
+gait-royal | gait | m | like a lion, swan, intoxicated elephant, bull or peacock | lion; swan; elephant; bull; peacock; stately; majestic | shubha | kingship | will be a king | bs_iyer:68.115
+gait-slow-silent | gait | m | slow and without sound | slow; silent; soundless; quiet; unhurried | shubha | wealth | will be rich | bs_iyer:68.115
+gait-brisk | gait | m | brisk and leaping | brisk; leaping; bouncing; hurried; jumpy | ashubha | poverty | will be indigent | bs_iyer:68.115
+gait-elephant-agni | gait | m | like an elephant in rut | rutting elephant; elephant; swaying | shubha | lucky | a lucky man's gait (Agni Purana) | agni:243.16-26
+height-108 | height | m | 108 of his own finger-breadths | 108; tall; very tall | shubha | great-man | a superior man | bs_iyer:68.105
+height-96 | height | m | 96 of his own finger-breadths | 96; average; medium | mixed | great-man | an average man | bs_iyer:68.105
+height-84 | height | m | 84 of his own finger-breadths | 84; short; small | ashubha | fortune-neutral | an inferior man | bs_iyer:68.105

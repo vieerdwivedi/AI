@@ -20,8 +20,8 @@ from panchang_server import mcp
 def main() -> None:
     parser = argparse.ArgumentParser(description="Panchang MCP server (pyswisseph, fully offline)")
     parser.add_argument("--http", action="store_true", help="serve over streamable-http (separate server) instead of stdio")
-    parser.add_argument("--host", default=os.getenv("PANCHANG_MCP_HOST", "127.0.0.1"), help="bind address (http only)")
-    parser.add_argument("--port", type=int, default=int(os.getenv("PANCHANG_MCP_PORT", "8003")), help="port (http only)")
+    parser.add_argument("--host", default=os.getenv("PANCHANG_MCP_HOST", "127.0.0.1"), help="bind address (http only, default %(default)s)")
+    parser.add_argument("--port", type=int, default=int(os.getenv("PANCHANG_MCP_PORT", "8003")), help="port (http only, default %(default)s)")
     args = parser.parse_args()
 
     if args.http:

@@ -294,8 +294,7 @@ _CHAKRA_LETTERS = {
     "Muladhara (4 petals)": ["v", "ś", "ṣ", "s"], "Svadhisthana (6 petals)": ["b", "bh", "m", "y", "r", "l"], "Manipura (10 petals)": ["ḍ", "ḍh", "ṇ", "t", "th", "d", "dh", "n", "p", "ph"],
     "Anahata (12 petals)": ["k", "kh", "g", "gh", "ṅ", "c", "ch", "j", "jh", "ñ", "ṭ", "ṭh"], "Vishuddha (16 petals)": ["a", "ā", "i", "ī", "u", "ū", "ṛ", "ṝ", "ḷ", "ḹ", "e", "ai", "o", "au", "ṃ", "ḥ"], "Ajna (2 petals)": ["h", "kṣ"],
 }
-_TATTVA_ECHO = {"a": "a", "ā": "a", "i": "i", "ī": "i", "u": "u", "ū": "u", "ṛ": "i", "e": "i", "ai": "i", "o": "u", "au": "u"}
-_VARGA = {
+_TATTVA_VARGA = {
     "k": "Prithvi (earth)", "kh": "Jala (water)", "g": "Agni (fire)", "gh": "Vayu (air)", "ṅ": "Akasha (ether)",
     "c": "Gandha tanmatra (smell)", "ch": "Rasa tanmatra (taste)", "j": "Rupa tanmatra (form)", "jh": "Sparsha tanmatra (touch)", "ñ": "Shabda tanmatra (sound)",
     "ṭ": "Ghrana (nose)", "ṭh": "Rasana (tongue)", "ḍ": "Chakshus (eye)", "ḍh": "Tvak (skin)", "ṇ": "Shrotra (ear)",

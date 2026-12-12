@@ -1,0 +1,260 @@
+{
+ "_checks": {
+  "registry": "bibliographic record (DOI or catalogue entry) seen in a registry or publisher/library page",
+  "web": "a web page with the text or the summary was opened while building this server",
+  "reference": "standard reference or background knowledge that was NOT re-checked while building"
+ },
+ "bs_iyer": {
+  "short": "Brihat Samhita (Iyer tr.)",
+  "citation": "Varahamihira, Brihat Samhita, English translation by N. Chidambaram Iyer (1884), chapters 68 (men), 69 (the five great men) and 70 (women), as hosted on wisdomlib.org",
+  "url": "https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc229330.html",
+  "check": "web",
+  "note": "Chapters 68, 69 and 70 were read in full on the page. Verse numbers in this server are Iyer's. Other editions number these chapters one lower (see topic bs_numbering)."
+ },
+ "bs_bhat": {
+  "short": "Brihat Samhita (Bhat ed.)",
+  "citation": "M. Ramakrishna Bhat (ed. and tr.), Brhat Samhita of Varahamihira, 2nd ed., Motilal Banarsidass, 1996 (ISBN 9788120810600)",
+  "check": "reference",
+  "note": "Cited only through Wikipedia's reference list; not opened."
+ },
+ "bs_sanskrit": {
+  "short": "Brihat Samhita (Sanskrit, wisdomlib)",
+  "citation": "Brihat-samhita, Sanskrit text with word analysis, wisdomlib.org (chapters 67-70)",
+  "url": "https://de.wisdomlib.org/hinduism/book/brihat-samhita-sanskrit/d/doc1218100.html",
+  "check": "web",
+  "note": "Only snippets were seen; the translation above was not compared verse by verse with the Sanskrit."
+ },
+ "agni": {
+  "short": "Agni Purana 243",
+  "citation": "Agni Purana, chapter 243 'Physiognomy of men and their indications', English translation by N. Gangadharan (1954)",
+  "url": "https://www.wisdomlib.org/hinduism/book/the-agni-purana/d/doc1083472.html",
+  "check": "web",
+  "note": "Chapter 243 read in full. It opens by saying Samudra taught these marks to the sage Garga. Chapter 244 (women) was not read."
+ },
+ "gp_dutt": {
+  "short": "Garuda Purana (Dutt)",
+  "citation": "Garuda Purana, translated by Manmatha Nath Dutt (1908), chapters LXIII (marks of men), LXIV (marks of women) and LXV (marks of men and women by Samudrika)",
+  "url": "https://www.wisdomlib.org/hinduism/book/the-garuda-purana-dutt/d/doc122544.html",
+  "check": "web",
+  "note": "Chapter LXIV was read in full and chapter LXIII in extracts shown in search results. Chapter LXV was seen only in snippets and through verse pages on vedapath.app (verses 1.65.79, 107, 108)."
+ },
+ "gp_abridged": {
+  "short": "Garuda Purana (abridged)",
+  "citation": "The Garuda Purana (abridged), wisdomlib.org, 'Predictions based on physical traits' and the pages on forehead lines and palmistry",
+  "url": "https://www.wisdomlib.org/hinduism/book/the-garuda-purana/d/doc59310.html",
+  "check": "web",
+  "note": "Only search snippets were seen: life line long, clear and uncrossed gives 100 years; two forehead lines give 40 years."
+ },
+ "gp_zysk": {
+  "short": "Garuda Purana 1.63-65 vs Brihat Samhita (HSSA 2019)",
+  "citation": "Article in History of Science in South Asia, vol. 7 (2019), comparing Garudapurana 1.63-65 with Brhat Samhita chapters on the marks of men and women (Erudit, 1116092ar). Author and exact title not confirmed: the PDF could not be opened.",
+  "url": "https://erudit.org/fr/revues/hssa/2019-v7-hssa09837/1116092ar.pdf",
+  "check": "web",
+  "note": "Search snippets only. They state that Garuda 1.63 and 1.64 are truncated, corrupt redactions, that 1.65 is entirely based on two chapters of the Brihat Samhita, and that the part of 1.63 from verse 10 on is on rekha-shastra (lines of forehead and hand)."
+ },
+ "zysk2016": {
+  "short": "Zysk 2016, The Indian System of Human Marks",
+  "citation": "Kenneth G. Zysk, The Indian System of Human Marks, 2 vols., Sir Henry Wellcome Asian Series, Brill, 2016 (ISBN 978-90-04-29982-5)",
+  "check": "reference",
+  "note": "The standard modern study. Its findings are used here only as relayed by the Wikipedia article 'Samudrika Shastra' (about 600 manuscripts, Samudrika-tilaka c. 1160-1175, and so on); the book itself was not opened."
+ },
+ "wiki_samudrika": {
+  "short": "Wikipedia: Samudrika Shastra",
+  "citation": "'Samudrika Shastra', Wikipedia (page read on 26 Oct 2026 by the search tool's stored copy)",
+  "url": "https://en.wikipedia.org/wiki/Samudrika_Shastra",
+  "check": "web",
+  "note": "A secondary summary. It cites Zysk 2016 by page for the manuscript counts and dates used in this server."
+ },
+ "modi1947": {
+  "short": "Modi 1947, Karlakkhan Samudrik Shastra",
+  "citation": "Prafullakumar Modi, Karlakkhan Samudrik Shastra, Bharatiya Gyanpith, 1947 (Jain Samudrika text with introduction; seen on jainqq.org)",
+  "url": "https://jainqq.org/explore/020437/13",
+  "check": "web",
+  "note": "Introduction seen only as a search snippet: the Agni Purana (p. 243) says Samudra taught the marks to Garga; Varahamihira treats them in chapters 67-69 and Utpala quotes verses ascribed to Samudra; Jinasena's Harivamsa Purana names Sagara as author of a nara-lakshana text."
+ },
+ "tamil_samudrika": {
+  "short": "Samudrika Lakshanam (Tamil Digital Library)",
+  "citation": "Samudrika Lakshanam, Tamil Digital Library item TVA_BOK_0000168, with appendices from the Kasi-khandam (ch. 37) and the Brihat Samhita (chapters 68 and 70)",
+  "url": "https://www.tamildigitallibrary.in/admin/assets/book/TVA_BOK_0000168_சாமுத்திரிகா_லட்சணம்.pdf",
+  "check": "web",
+  "note": "Only the contents page was seen. It confirms that Tamil Samudrika books reproduce the Brihat Samhita chapters on men and women."
+ },
+ "dn30": {
+  "short": "Lakkhana Sutta (DN 30)",
+  "citation": "Lakkhana Sutta, Digha Nikaya 30, 'The Marks of a Great Man', translated in M. Walshe, The Long Discourses of the Buddha (Wisdom, 1995); online text with Walshe's notes",
+  "url": "https://suttas.neocities.org/dn/dn_e_30",
+  "check": "web",
+  "note": "Opening and the first marks seen. States that a Great Man with the 32 marks has only two courses: a wheel-turning king, or, if he goes forth, a fully enlightened Buddha."
+ },
+ "dn3": {
+  "short": "Ambattha Sutta (DN 3)",
+  "citation": "Ambattha Sutta, Digha Nikaya 3, translated by T. W. Rhys Davids (Dialogues of the Buddha); Brahmin mantras are said to hand down 32 bodily signs of a great man",
+  "url": "https://sacred-texts.com/bud/dob/dob-03tx.htm",
+  "check": "web",
+  "note": "Seen as a snippet."
+ },
+ "piyatan_dn30": {
+  "short": "Piya Tan on DN 30",
+  "citation": "Piya Tan, 'Lakkhana Sutta: The Discourse on the Marks', SD 36.9 (2007, 2011), dharmafarer.org",
+  "url": "https://dharmafarer.org/wordpress/wp-content/uploads/2010/02/36.9-Lakkhana-S-d30-piya.pdf",
+  "check": "web",
+  "note": "Seen as a search snippet only. A forum summary reports that Tan argues the 32 marks are neither distinctly Buddhist nor distinctly Brahmanical in origin; not verified against the PDF."
+ },
+ "mahabuddhavamsa": {
+  "short": "Maha Buddhavamsa",
+  "citation": "The Great Chronicle of Buddhas (Maha Buddhavamsa), 'The Treatise on the Marks of a Great Man', wisdomlib.org",
+  "url": "https://www.wisdomlib.org/buddhism/book/the-great-chronicle-of-buddhas/d/doc364431.html",
+  "check": "web",
+  "note": "States that Brahmins could read the marks because Brahmas had put them into astrological works before a Buddha's appearance. Extracted from DN 14, DN 30 and MN 91."
+ },
+ "degruyter_great_man": {
+  "short": "De Gruyter chapter on the Great Man",
+  "citation": "Book chapter, De Gruyter Brill, doi 10.1515/9783111254081-002 (title and author not captured), quoting DN 3 and describing the 32 major marks (ushnisha, urna, wheels on the soles)",
+  "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783111254081-002/pdf",
+  "check": "web",
+  "note": "Snippet only."
+ },
+ "pseudo_aristotle": {
+  "short": "Physiognomonica (pseudo-Aristotle)",
+  "citation": "[Aristotle], Physiognomonica, a Peripatetic treatise of the 4th/3rd century BC, translated by T. Loveday and E. S. Forster in W. D. Ross (ed.), The Works of Aristotle, vol. 6, Oxford, 1913",
+  "check": "web",
+  "note": "Known through the Wikipedia article 'Physiognomonics' and a Sydney journal article; the treatise itself was not opened."
+ },
+ "wiki_physiognomy": {
+  "short": "Wikipedia: Physiognomy",
+  "citation": "'Physiognomy', Wikipedia: ancient Greek works (pseudo-Aristotle, Polemon of Laodicea, Adamantius), Lavater (1772), and the later fall from favour",
+  "url": "https://en.wikipedia.org/wiki/Physiognomy",
+  "check": "web",
+  "note": "Secondary summary, read."
+ },
+ "nlm_physiognomy": {
+  "short": "NLM exhibition: AI and Physiognomy",
+  "citation": "U.S. National Library of Medicine, online exhibition 'Artificial Intelligence and Physiognomy' (history from Greek physiognomy through Lavater and Lombroso to modern AI)",
+  "url": "https://www.nlm.nih.gov/exhibition/artificial-intelligence-and-physiognomy/index.html",
+  "check": "web",
+  "note": "Page read. It describes physiognomy as now debunked as a pseudoscience."
+ },
+ "jewish_enc_adamantius": {
+  "short": "Jewish Encyclopedia: Adamantius",
+  "citation": "'Adamantius', Jewish Encyclopedia (1901-06): physician of Alexandria, 4th century, who abridged Polemon's Physiognomica in two books",
+  "url": "https://www.jewishencyclopedia.com/articles/764",
+  "check": "web",
+  "note": "Read."
+ },
+ "todorov2015": {
+  "short": "Todorov et al. 2015",
+  "citation": "A. Todorov, C. Y. Olivola, R. Dotsch and P. Mende-Siedlecki, 'Social attributions from faces: determinants, consequences, accuracy, and functional significance', Annual Review of Psychology 66 (2015) 519-545, doi:10.1146/annurev-psych-113011-143831",
+  "url": "https://doi.org/10.1146/annurev-psych-113011-143831",
+  "check": "registry",
+  "note": "Record seen on several library and publisher pages (journal, volume, pages, DOI). The abstract says attributions from faces are built from adaptive cues that can help in the moment but are poor indicators of stable personality traits."
+ },
+ "olivola2014": {
+  "short": "Olivola, Funk, Todorov 2014",
+  "citation": "C. Y. Olivola, F. Funk and A. Todorov, 'Social attributions from faces bias human choices', Trends in Cognitive Sciences 18(11) (2014), doi:10.1016/j.tics.2014.09.007",
+  "url": "https://doi.org/10.1016/j.tics.2014.09.007",
+  "check": "registry",
+  "note": "Record seen. Face-based attributions predict real outcomes such as election results, which shows their influence on choices, not their accuracy."
+ },
+ "forer1949": {
+  "short": "Forer 1949",
+  "citation": "B. R. Forer, 'The fallacy of personal validation: a classroom demonstration of gullibility', Journal of Abnormal and Social Psychology 44 (1949) 118-123, doi:10.1037/h0059240",
+  "check": "registry",
+  "note": "Record and DOI seen. 39 students rated one identical vague profile as accurate for themselves."
+ },
+ "dutton1988": {
+  "short": "Dutton 1988",
+  "citation": "D. Dutton, 'The cold reading technique', Experientia 44(4) (1988) 326-332, doi:10.1007/BF01961271",
+  "check": "reference",
+  "note": "Seen in Wikipedia's reference list for the Barnum effect."
+ },
+ "lucas2019": {
+  "short": "Lucas et al. 2019",
+  "citation": "Predicting longevity from the line of life: is it accurate? Anthropological Review (Lodz), 2019, pp. 155-162, doi:10.2478/anre-2019-0011 (Flinders University)",
+  "url": "https://doi.org/10.2478/anre-2019-0011",
+  "check": "registry",
+  "note": "Abstract read: 60 cadavers, hand length and life-line length against age at death; no significant correlation, no difference by sex or hand."
+ },
+ "wilson_mather1974": {
+  "short": "Wilson and Mather 1974",
+  "citation": "M. E. Wilson and L. E. Mather, 'Life expectancy', JAMA 229 (1974) 1421-1422",
+  "check": "reference",
+  "note": "Seen as cited in Lucas et al. 2019: 51 cadavers, no significant correlation between life-line length and life expectancy."
+ },
+ "newrick1990": {
+  "short": "Newrick et al. 1990",
+  "citation": "P. G. Newrick and colleagues (1990), a study that reported a relationship between life-line length and longevity, as described in Lucas et al. 2019",
+  "check": "reference",
+  "note": "Seen only through Lucas et al. 2019, which calls the two earlier studies conflicting and its own result a rebuttal of Newrick et al. The original was not opened."
+ },
+ "penrose1973": {
+  "short": "Penrose 1973",
+  "citation": "L. S. Penrose, 'Fingerprints and palmistry', The Lancet 301 (1973) 1239-1242",
+  "check": "reference",
+  "note": "Seen in the reference list of Lucas et al. 2019."
+ },
+ "aeon_palmistry": {
+  "short": "Aeon essay on palmistry and medicine",
+  "citation": "Aeon essay 'What palmistry and medicine have always had in common' (on the 'simian' crease, where the head and heart lines fuse into one palm crease)",
+  "url": "https://aeon.co/essays/what-palmistry-and-medicine-have-always-had-in-common",
+  "check": "web",
+  "note": "Read as a snippet: the single crease is seen in up to about 5 per cent of people; not everyone with it has Down syndrome and not everyone with Down syndrome has it."
+ },
+ "wiki_barnum": {
+  "short": "Wikipedia: Barnum effect",
+  "citation": "'Barnum effect', Wikipedia, with the reference list (Forer 1949; Meehl 1956 coined 'Barnum effect'; Dutton 1988 on cold reading)",
+  "url": "https://en.wikipedia.org/wiki/Barnum_effect",
+  "check": "web",
+  "note": "Read."
+ },
+ "faceshastra_pr": {
+  "short": "FaceShastra press release (Oct 2026)",
+  "citation": "'FaceShastra launches free AI face reading based on Samudrika Shastra texts', press release distributed by EIN Presswire, 21 Oct 2026 (via MENAFN)",
+  "url": "https://menafn.com/1111842799/Faceshastra-Launches-Free-AI-Face-Reading-Based-On-Samudrika-Shastra-Texts",
+  "check": "web",
+  "note": "A marketing statement. It says the service measures 478 facial landmarks and maps them to Brihat Samhita chapters 68-70; its claims were not tested."
+ },
+ "wang_kosinski2018": {
+  "short": "Wang and Kosinski 2018",
+  "citation": "Y. Wang and M. Kosinski, 'Deep neural networks are more accurate than humans at detecting sexual orientation from facial images', Journal of Personality and Social Psychology 114(2) (2018) 246-257",
+  "check": "reference",
+  "note": "Well-known and much-criticised example of 'AI physiognomy'. Cited from general knowledge; not re-checked."
+ },
+ "lavater1772": {
+  "short": "Lavater 1772",
+  "citation": "J. C. Lavater, Physiognomische Fragmente (1775-78; first essays 1772), English Essays on Physiognomy",
+  "check": "reference",
+  "note": "The NLM exhibition and Wikipedia confirm Lavater's role; edition details not checked."
+ },
+ "lombroso": {
+  "short": "Lombroso",
+  "citation": "Cesare Lombroso, L'uomo delinquente (1876), and Cesare and Gina Lombroso, Criminal Man (1911)",
+  "check": "reference",
+  "note": "The NLM exhibition shows a 1911 plate; claims here are the standard textbook verdict, not re-checked."
+ },
+ "sheldon": {
+  "short": "Sheldon somatotypes",
+  "citation": "William H. Sheldon, The Varieties of Human Physique (1940) and The Varieties of Temperament (1942)",
+  "check": "reference",
+  "note": "Wikipedia's Samudrika article compares Sheldon's three body types to Samudrika; not re-checked."
+ },
+ "cheiro": {
+  "short": "Cheiro",
+  "citation": "Cheiro (William John Warner, 'Count Louis Hamon'), Cheiro's Language of the Hand (1894) and later books",
+  "check": "reference",
+  "note": "The best-known source of the modern Western popular palmistry layer."
+ },
+ "scribd_history": {
+  "short": "History of Palmistry (Scribd)",
+  "citation": "Anonymous essay 'History of Palmistry' on Scribd: origin legends (Samudra; Skanda and Ganapati; Vishnu as the Brahmin Samudra; Samudrika Tilaka) and the claim that Meghavijayagani's Hastasanjivani credits sage Samudra",
+  "url": "https://www.scribd.com/document/323590724/History-Palmistry-pdf",
+  "check": "web",
+  "note": "A weak, unsigned secondary source: used only for the legends, which are labelled legend."
+ },
+ "hindu_blog": {
+  "short": "hindu-blog on Hasta Samudrika",
+  "citation": "'Hasta Samudrika Shastra: Palmistry in Hinduism', hindu-blog.com (Feb 2025): popular overview naming three branches (hasta, anga, stri) and listing texts such as Gargasamhita, Samudrikabhoja, Parasara Samudrikashastra and Hastasanjivani",
+  "url": "https://www.hindu-blog.com/2025/02/hasta-samudrika-shastra-palmistry-in.html",
+  "check": "web",
+  "note": "A popular, unsigned blog post. Used only for the modern three-way division of the subject; its list of ancient treatises was not checked."
+ }
+}

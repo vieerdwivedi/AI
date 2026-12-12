@@ -49,6 +49,7 @@ project/
     ├── bnn/                # BNN (Bhrigu Nandi Nadi) MCP server (41 tools): planet-to-planet rules with source tiers, transit windows; see bnn/Readme.md and bnn/progress.md; port 8007
     ├── kp/                 # KP (Krishnamurti Paddhati) MCP server (50 tools): Swiss Ephemeris + local KP tables, no web APIs;
                             # progress.md in this folder has the design, research notes and known gaps
+    ├── yoga_catalogue/     # Yoga Catalogue MCP server (8 tools): 48 poses, 8 sequences, practice builder; see yoga_catalogue/Readme.md; port 8090
     └── karma/              # Karma MCP server (26 tools): Sanchita / Prarabdha / Kriyamana-Agami, verified scripture passages, schools, debates;
                             # README.md and progress.md in this folder; default port 8060
 ```
@@ -134,6 +135,13 @@ It states rules and facts only: no dasha, no longevity, no verdicts or probabili
 the modern Western layer (kept separate and labelled), nāḍīs/prāṇa/kuṇḍalinī, practices, history, myth checks and a graded evidence map. Its bibliography
 DOIs are checked against Crossref. It gives no medical advice and does not "read" a user's chakras. Start it with `python mcp/chakra/main.py --http`
 (env `CHAKRA_MCP_HOST` / `CHAKRA_MCP_PORT`); tests: `python mcp/chakra/test/run_all.py [--online]`. It is not connected to the orchestrator. Details: `mcp/chakra/Readme.md`.
+
+## Yoga Catalogue server: poses and sequences
+`mcp/yoga_catalogue/` is a local, offline MCP server (8 tools, 4 resources, 1 prompt, port 8090) with a catalogue of 48 yoga poses (English and Sanskrit names, steps, benefits, cautions,
+counterposes) and 8 curated sequences, plus `build_practice`, which composes a warm-up / main / cool-down / Savasana practice for a goal, level and duration (5-90 min).
+General wellness information, not medical advice. Start it with `python mcp/yoga_catalogue/main.py --http` (env `YOGA_MCP_HOST` / `YOGA_MCP_PORT`); tests:
+`python mcp/yoga_catalogue/test/test_yoga.py`, and through a real MCP client: `python mcp/yoga_catalogue/test/try_client.py [--http]`. It is not connected to the orchestrator.
+Details: `mcp/yoga_catalogue/Readme.md`.
 
 ## Adding a new agent
 

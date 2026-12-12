@@ -1,0 +1,33 @@
+# Women's marks (Stri-lakshana): Brihat Samhita ch. 70 (Iyer numbering), Garuda Purana ch. 64 (Dutt) and Agni Purana ch. 244 (not read).
+# These texts are written from a male viewpoint (a man choosing a wife; the woman's worth is measured by her husband's or sons' rank) and
+# attach moral, sexual and in-law-death judgments to the body. Those judgments are not reproduced here: see topic bias_in_the_texts.
+# Same line format as face_head.txt.
+
+fem-feet-royal | feet | f | toenails glossy, high, thin and red; ankles large and alike; toes close; soles lotus-coloured | glossy nails; red nails; close toes; lotus; ankles alike; beautiful ankles | shubha | kingship; marriage | a man who wishes to rule should marry such a woman | bs_iyer:70.1
+fem-feet-lines | feet | f | feet marked with fish, goad, lotus, barley, plough or sword lines; dry, soft feet | fish; goad; lotus; barley; plough; sword; soft feet; dry feet | shubha | comfort | will be happy | bs_iyer:70.2
+fem-shanks-round | shanks | f | round, hairless, with fleshy equal knees | round; hairless; fleshy knees; equal knees; smooth | shubha | comfort | will be happy | bs_iyer:70.2
+fem-navel-deep | navel | f | broad, deep, turning from left to right | broad; deep; left to right; clockwise | shubha | comfort | will be happy | bs_iyer:70.4
+fem-abdomen-three-folds | abdomen | f | hairless with three skin folds; round, firm, equal bosoms; conch-like neck | three folds; hairless; round; firm; conch; conch-like | shubha | wealth; comfort | will be wealthy and happy | bs_iyer:70.5
+fem-lips-teeth | lips | f | lower lip red and fleshy; teeth even like jasmine buds | red lip; fleshy lip; even teeth; jasmine; cherry | shubha | marriage; comfort | will enjoy married life and be happy | bs_iyer:70.6
+fem-voice-eyes-nose | voice | f | sweet, simple voice like a cuckoo or swan; smooth nose; eyes the colour of blue-lotus leaves | sweet; cuckoo; swan; melodious; simple | shubha | comfort | will be happy | bs_iyer:70.7
+fem-brows-forehead | brows | f | brows not meeting or hanging, bent like the young moon; half-moon forehead, hairless and even | moon; arched; crescent; not meeting; apart | shubha | comfort | will be happy | bs_iyer:70.8
+fem-ears-hair-head | ears | f | ears not very long, fleshy, soft and alike; glossy black soft hair; even head | fleshy; soft; alike; glossy hair; black hair; even head | shubha | comfort | will be happy | bs_iyer:70.9
+fem-palm-marks-queen | palm_marks | f | pitcher, seat, horse, elephant, chariot, bilva tree, arrow, wreath, flagstaff, archway, fish, altar, fan, conch, umbrella or lotus lines on hands and feet | pitcher; seat; horse; elephant; chariot; bilva; arrow; wreath; flagstaff; archway; fish; altar; fan; conch; umbrella; lotus | shubha | kingship | will become a queen | bs_iyer:70.10
+fem-wrist-hand-lotus | wrists | f | invisible wrists, soft lotus-like hands, long finger joints | invisible; soft; lotus; long joints; long finger joints; slender | shubha | kingship | will become a queen | bs_iyer:70.11
+fem-palm-shallow | palm | f | palm neither deep nor high, covered with auspicious lines | not deep; not high; flat; auspicious lines; level | shubha | longevity; children; wealth | will live long in married life, have sons and live in comfort | bs_iyer:70.11
+fem-line-wrist-middle | palm_lines | f | a line from the wrist to the middle finger, or vertical lines in the palm | wrist; middle finger; vertical; vertical lines | shubha | kingship; marriage | she will be a queen or her husband will be a king | bs_iyer:70.12
+fem-line-little-finger | palm_lines | f | a line from below the little finger to between the forefinger and middle finger | little finger; between fore and middle; forefinger; index | shubha | longevity | will live long; a shorter line means a proportionally shorter life | bs_iyer:70.13
+fem-neck-short | neck | f | short | short; stubby | ashubha | poverty | will be poor | bs_iyer:70.18
+fem-neck-long | neck | f | very long | long; very long; elongated; swan-like | ashubha | family-loss | her family will perish (the text's claim) | bs_iyer:70.18
+fem-neck-large | neck | f | large | large; thick; big | ashubha | bad-character | will be of angry temper | bs_iyer:70.18
+fem-lip-upper-high | lips | f | high upper lip | high upper lip; upper lip; raised; prominent | ashubha | bad-character | will be quarrelsome | bs_iyer:70.23
+fem-teeth-bad | teeth | f | large, uneven teeth, black gums | large; uneven; black gums; dark gums; crooked | ashubha | hardship | will suffer miseries | bs_iyer:70.21
+fem-ears-unequal | ears | f | ears not alike | unequal; uneven; not alike; asymmetrical | ashubha | hardship | will suffer grief | bs_iyer:70.21
+fem-hands-dry | palm | f | dried up, muscular, both hands unlike | dry; dried up; muscular; unlike; unequal | ashubha | poverty; hardship | will be poor and miserable | bs_iyer:70.22
+gpf-curly-round-navel | face_shape | f | curling locks, round face, deep navel | curly; curling locks; round face; deep navel | shubha | family-loss | increases her family (Garuda Purana) | gp_dutt:64
+gpf-padmini | skin | f | gold-coloured with red hands (the "Padmini") | gold; golden; red hands; padmini | shubha | good-character | called Padmini, said to be one in a thousand (Garuda Purana) | gp_dutt:64
+gpf-moon-face | face_shape | f | face like the full moon, bimba-fruit lips | full moon; moon face; bimba; lustrous; radiant | shubha | comfort | enjoys happiness (Garuda Purana) | gp_dutt:64
+gpf-lines-many | palm_lines | f | many lines (Garuda Purana) | many lines; numerous; cobweb | ashubha | hardship | indicate misery; few lines mean poverty | gp_dutt:64, gp_abridged:palm
+gpf-lines-crimson | palm_lines | f | crimson or pink lines | crimson; pink; red; rosy | shubha | comfort; health | enjoys happiness, prosperity and good health | gp_dutt:64, gp_abridged:palm
+gpf-oily | skin | f | oily eyes, teeth, skin or feet | oily eyes; oily teeth; oily skin; oily feet; glossy | shubha | lucky | oily eyes mean good luck, oily teeth good food, oily skin a good bed, oily feet conveyances | gp_dutt:64
+gpf-uneven-hair-round-eyes | hair | f | uneven hair and round eyes | uneven hair; round eyes | ashubha | widowhood | said to be widowed and unfortunate (Garuda Purana) | gp_dutt:64

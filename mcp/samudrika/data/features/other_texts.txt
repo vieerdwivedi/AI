@@ -1,0 +1,10 @@
+# Marks of the Great Man (mahapurisa-lakkhana) from Buddhist sources, and a few Agni Purana items. Same line format as face_head.txt.
+# Only marks that were actually seen in a page read while building are listed; the full list of 32 is in DN 30 (see topic buddhist_32_marks).
+
+dn30-level-soles | feet | any | level soles (feet that touch the ground fully and squarely) | level; flat; flat feet; even tread; level tread | shubha | great-man | the first of the 32 marks; its owner becomes a universal king or a Buddha | dn30, mahabuddhavamsa
+dn30-wheels | feet | any | a thousand-spoked wheel on each sole | wheel; wheels; thousand-spoked; spokes; chakra | shubha | great-man | one of the 32 marks | dn30
+dn30-urna | brows | any | a soft white tuft of hair between the brows (urna) | tuft; urna; white hair; between the eyebrows; between the brows | shubha | great-man | one of the 32 marks (later the urna of Buddha images) | dn30, degruyter_great_man
+dn30-ushnisha | head | any | a protuberance on top of the head (ushnisha) | ushnisha; protuberance; bump; crown; top of head | shubha | great-man | a mark of a Great Man, visible on every Buddha image | degruyter_great_man
+dn30-eyelashes-ox | eyes | any | eyelashes like an ox | ox; eyelashes; lashes; long lashes; cow | shubha | great-man | one of the 32 marks | dn30
+dn30-voice-brahma | voice | any | a voice like Brahma | brahma; divine voice; resonant | shubha | great-man | one of the 32 marks | dn30
+agni-two-hairs-root | body_hair | m | two hairs from the same root | two hairs; same root; paired hairs; double | shubha | lucky | gives protection from fear at once (Agni Purana) | agni:243.16-26

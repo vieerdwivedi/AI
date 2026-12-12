@@ -123,7 +123,9 @@ class TestOutputsConsistent(unittest.TestCase):
 
     def test_festivals_vs_calendar(self):
         f = S.get_festivals({"place_name": "New Delhi"}, "2026-11-08", "2026-11-08", ["major"], "diwali")
-        self.assertEqual([e["date"] for e in f["events"]], ["2026-11-08"])
+        lakshmi = [e for e in f["events"] if e["name"].startswith("Diwali (Lakshmi")]
+        self.assertEqual([e["date"] for e in lakshmi], ["2026-11-08"])
+        self.assertTrue(all(e["date"] == "2026-11-08" for e in f["events"]))  # Choti Diwali coincides in 2026 (as on Drik)
 
     def test_sankrantis_tool(self):
         r = S.get_sankrantis({"place_name": "New Delhi"}, "2026-04-01", "2026-04-30")
@@ -136,7 +138,7 @@ class TestOutputsConsistent(unittest.TestCase):
     def test_new_full_moons_tool(self):
         r = S.get_new_full_moons({"place_name": "New Delhi"}, "2026-05-01", "2026-06-30")
         kinds = [e["kind"] for e in r["events"]]
-        self.assertEqual(len(kinds), 4)
+        self.assertEqual(kinds, ["Purnima (full moon)", "Amavasya (new moon)", "Purnima (full moon)", "Amavasya (new moon)", "Purnima (full moon)"])
         labels = {(e["kind"][:4], e["amanta_month"]) for e in r["events"]}
         self.assertTrue(any("Adhika" in m for _, m in labels))
 

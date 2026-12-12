@@ -1,0 +1,55 @@
+# Hands, palm lines and palm marks (Hasta Samudrika). Same line format as face_head.txt.
+# Men's examination uses the right hand and women's the left (Iyer's note to BS 70.10). Modern popular palmistry (heart/head/life/fate lines,
+# mounts) is a separate, largely European layer; it is in topic popular_palmistry_layer and is NOT in this dictionary.
+
+fingers-long | fingers | m | long | long; lengthy; slender; tapering | shubha | comfort | will live in comfort | bs_iyer:68.36
+fingers-no-folds | fingers | m | without skin folds | no folds; smooth; without folds; unwrinkled | shubha | popularity | will be popular | bs_iyer:68.36
+fingers-small | fingers | m | small | small; short; tiny | shubha | learning | will be intelligent | bs_iyer:68.36
+fingers-flat | fingers | m | flat | flat; flattened; spatulate | ashubha | office | will serve under others | bs_iyer:68.36
+fingers-large | fingers | m | large (thick) | large; thick; big; stubby | ashubha | poverty | will be poor | bs_iyer:68.37
+fingers-bent-up | fingers | m | bent upwards | bent up; upward; curved up; hyperextended | ashubha | violent-death | will die by weapons | bs_iyer:68.37
+fingers-close | fingers | m | close together | close; together; no gaps; tight | shubha | wealth | will earn much money | bs_iyer:68.43
+fingers-apart | fingers | m | not close (gaps between them) | apart; gaps; spread; not close; wide apart | ashubha | poverty | will be poor | bs_iyer:68.43
+fingers-joints-long | fingers | m | long finger joints | long joints; joints long; long knuckles | shubha | popularity; longevity | will be popular and live long | bs_iyer:68.42
+hands-monkey | palm | m | hands like a monkey's | monkey; monkey-like; simian | shubha | wealth | will be rich | bs_iyer:68.37
+hands-tiger | palm | m | hands like a tiger's | tiger; tiger-like; paw; heavy; broad paw | ashubha | bad-character | will be wicked | bs_iyer:68.37
+wrist-firm | wrists | m | invisible (no visible bones), firm and close | firm; invisible; hidden; compact; close | shubha | kingship | will be a king | bs_iyer:68.38
+wrist-loose | wrists | m | loose-jointed | loose; loose-jointed; slack; cracking; crack; cracks | ashubha | poverty | will be poor; the text adds that the hands will suffer sword-cuts | bs_iyer:68.38
+palm-hollow | palm | m | hollow | hollow; cupped; deep; concave | ashubha | inheritance | will not inherit his father's property | bs_iyer:68.39
+palm-round-hollow | palm | m | round and hollow | round hollow; round and hollow; round | shubha | wealth | will be rich | bs_iyer:68.39
+palm-high | palm | m | high (raised) | high; raised; full; fleshy | shubha | generosity | will be generous | bs_iyer:68.39
+palm-red | palm | m | red | red; reddish; pink; ruddy | shubha | wealth | will be rich | bs_iyer:68.40
+palm-dry | palm | m | dry | dry; rough; harsh; scaly | ashubha | poverty | will be poor | bs_iyer:68.40
+palm-alike | palm | m | both palms alike | both alike; alike; identical; same | ashubha | poverty; bad-character | will be poor and wicked (for women, BS 70.22 reads unequal hands as the bad sign) | bs_iyer:68.40
+nails-red | nails | m | red | red; reddish; pink; rosy; copper; copper-coloured | shubha | kingship | will be a king | bs_iyer:68.41
+nails-flat-split | nails | m | flat and split | flat; split; cracked; brittle; ridged | ashubha | poverty | will be poor | bs_iyer:68.41
+nails-bad-colour | nails | m | of bad colour | bad colour; discoloured; dull; pale; yellow; yellowish | ashubha | bad-character | will hold wrong views | bs_iyer:68.41
+nails-yellow-gp | nails | m | yellow nails (Garuda Purana) | yellow; yellowish | ashubha | hardship; poverty | a mark of sorrow and poverty | gp_dutt:63
+thumb-barley-middle | thumb | m | barley-grain lines in the middle of the thumb | barley; barley grain; yava; grain; middle | shubha | wealth | will be rich | bs_iyer:68.42
+thumb-barley-root | thumb | m | barley-grain lines at the root of the thumb | root; base; barley root | shubha | children | will have sons | bs_iyer:68.42
+thumb-lines-big | thumb | any | big lines below the thumb | big lines; large lines; long lines; deep lines | mixed | children | stand for sons (big lines) and daughters (small lines) | bs_iyer:68.49, bs_iyer:70.14
+
+plines-glossy-deep | palm_lines | m | glossy and deep | glossy; deep; clear; well-marked; distinct | shubha | wealth | will be rich | bs_iyer:68.43
+plines-dull | palm_lines | m | not glossy or deep | faint; shallow; dull; pale; indistinct | ashubha | poverty | will be poor | bs_iyer:68.43
+plines-three-wrist | palm_lines | m | three lines from the wrist reaching the middle of the palm | three; wrist; wrist lines; from the wrist | shubha | kingship | will be a king | bs_iyer:68.44
+plines-forefinger | palm_lines | m | lines reaching the root of the forefinger | forefinger; index; index finger; first finger | shubha | longevity | the age will be 100 (a shorter line, a proportionally shorter age) | bs_iyer:68.50
+plines-broken | palm_lines | m | broken lines | broken; interrupted; fragmented; chained | ashubha | violent-death | will fall from a tree (the text's example) | bs_iyer:68.50
+plines-many-none | palm_lines | m | many lines or no lines | many; none; no lines; web; net; cobweb; crisscross | ashubha | poverty | will be poor | bs_iyer:68.50
+plines-life-gp | palm_lines | m | life line clear and unbroken, knowledge line reaching the thumb | life line; unbroken; clear; undivided; long | shubha | longevity | will live 100 years (Garuda Purana) | gp_dutt:63
+plines-life-gp-80 | palm_lines | m | life line running from the little finger to the middle finger | little finger; youngest; middle finger | mixed | longevity | will live 80 years (Garuda Purana) | gp_dutt:63
+plines-life-abridged | palm_lines | m | life line long, clear and uncrossed | long; clear; uncrossed; without intersections; unbroken | shubha | longevity | will live 100 years (abridged Garuda Purana) | gp_abridged:palm
+
+pmarks-fish-pair | palm_marks | m | two fish marks in the middle of the palm | fish; two fish; pair of fish; fishes | shubha | generosity | will feed many people every day | bs_iyer:68.44
+pmarks-vajra | palm_marks | m | thunderbolt (vajra) shape | vajra; thunderbolt; diamond | shubha | wealth | will be rich | bs_iyer:68.45
+pmarks-fishtail | palm_marks | m | tail of a fish | fish tail; fishtail; tail | shubha | learning | will be learned | bs_iyer:68.45
+pmarks-royal | palm_marks | m | conch, umbrella, palanquin, elephant, horse or lotus | conch; shell; umbrella; palanquin; elephant; horse; lotus | shubha | kingship | will be a king | bs_iyer:68.45
+pmarks-treasure | palm_marks | m | pot, lotus stem, flag or elephant goad | pot; pitcher; lotus stem; flag; goad; hook; ankusha | shubha | wealth | will be a guardian of treasure | bs_iyer:68.46
+pmarks-rope-triangle | palm_marks | m | twisted like a rope, or triangular | rope; twisted; triangle; triangular | shubha | wealth | will be rich | bs_iyer:68.46
+pmarks-arms | palm_marks | m | discus, sword, axe, club, spear or bow | discus; chakra; wheel; sword; axe; club; mace; spear; bow | shubha | command | will be a commander of armies | bs_iyer:68.47
+pmarks-mortar | palm_marks | m | mortar | mortar; pestle | shubha | ritual | will perform sacrificial fire ceremonies | bs_iyer:68.47
+pmarks-crocodile-flag-cowshed | palm_marks | m | crocodile, flag or cowshed | crocodile; makara; flag; cowshed; cow shed; cattle shed | shubha | wealth | will be very rich | bs_iyer:68.48
+pmarks-vedi | palm_marks | m | sacrificial altar (vedi) at the thumb root | vedi; altar; sacrificial altar | shubha | ritual | will perform sacrificial rites | bs_iyer:68.48
+pmarks-tank-temple | palm_marks | m | tank, temple or triangle | tank; pond; temple; triangle | shubha | charity | will do acts of charity | bs_iyer:68.49
+pmarks-goad-circle-discus-gp | palm_marks | f | goad, circle or discus on the palm (Garuda Purana, women) | goad; circle; discus; chakra | shubha | children; marriage | gives birth to a son and obtains a king as husband | gp_dutt:64
+pmarks-gate-gp | palm_marks | f | wall or gateway on the palm (Garuda Purana, women) | wall; gateway; gate; archway | shubha | kingship | becomes a queen even if born a maid servant | gp_dutt:64
+pmarks-bad-animal-f | palm_marks | f | hawk, wolf, crow, heron, serpent or owl shapes | hawk; wolf; crow; heron; serpent; snake; owl | ashubha | poverty; hardship | will be poor and miserable | bs_iyer:70.22

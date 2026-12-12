@@ -1,0 +1,172 @@
+{
+ "_note": "Brihat Samhita ch. 69 (Iyer numbering): the five great men (pancha-mahapurusha), each born when a strong non-luminary planet stands in its own or exaltation sign in a kendra. Figures are as the translation gives them; where the chapter contradicts itself the entry says so (see 'discrepancies'). Lifespans, realms and manner of death are what the text says, not findings.",
+ "source": "bs_iyer",
+ "chapter": 69,
+ "planet_order_verse": "69.2",
+ "types": {
+  "hamsa": {
+   "name": "Hamsa",
+   "planet": "Jupiter",
+   "verses": "69.24-26",
+   "span_digits_v7": 96,
+   "height_digits_stated": 96,
+   "body": [
+    "reddish face with fleshy cheeks",
+    "raised nose",
+    "golden hue",
+    "round head",
+    "honey-coloured eyes",
+    "red nails",
+    "voice sweet as a swan's",
+    "fond of water sports"
+   ],
+   "marks": [
+    "garland",
+    "goad",
+    "conch",
+    "pair of fish",
+    "sacrificial vessel",
+    "pot",
+    "lotus"
+   ],
+   "realm": "Khasas, Surasenas, Gandharas and the country between the Ganga and the Yamuna",
+   "life": "rules 90 years and dies in a forest (penance-grove)",
+   "attendant": "Kubja"
+  },
+  "shasha": {
+   "name": "Shasha",
+   "planet": "Saturn",
+   "verses": "69.20-23",
+   "span_digits_v7": 99,
+   "height_digits_stated": 92,
+   "body": [
+    "slightly raised small teeth",
+    "thin nails",
+    "large eyeballs",
+    "brisk gait",
+    "plump cheeks",
+    "slender waist",
+    "not very corpulent"
+   ],
+   "marks": [
+    "shield",
+    "sword",
+    "lute",
+    "cot",
+    "garland",
+    "tabor",
+    "trident"
+   ],
+   "realm": "lord of foresters or governor of a province",
+   "life": "dies at 70, afflicted by colic or a fistula",
+   "attendant": "Sacin"
+  },
+  "rucaka": {
+   "name": "Rucaka",
+   "planet": "Mars",
+   "verses": "69.27-30",
+   "span_digits_v7": 102,
+   "height_digits_stated": 100,
+   "body": [
+    "fine brows and hair",
+    "dark-red complexion",
+    "conch-like neck",
+    "oblong face",
+    "waist girth equal to the length of the face"
+   ],
+   "marks": [
+    "club",
+    "lute",
+    "bull",
+    "bow",
+    "thunderbolt",
+    "spear",
+    "trident"
+   ],
+   "realm": "the Vindhyas, the Sahya mountain and Ujjain",
+   "life": "dies at 70 by weapons or fire",
+   "attendant": "Mandalaka"
+  },
+  "bhadra": {
+   "name": "Bhadra",
+   "planet": "Mercury",
+   "verses": "69.13-19",
+   "span_digits_v7": 105,
+   "height_digits_stated": 84,
+   "body": [
+    "well-developed equal round long arms",
+    "height equal to arm-span",
+    "temples covered with fine hair",
+    "tiger-like face",
+    "gait of a lordly elephant",
+    "lotus-lustre hands and feet",
+    "dark curly hair, one in each pore"
+   ],
+   "marks": [
+    "plough",
+    "staff",
+    "mace",
+    "sword",
+    "conch",
+    "wheel",
+    "elephant",
+    "crocodile",
+    "lotus",
+    "chariot"
+   ],
+   "realm": "ruler of the middle country (an emperor of the whole earth if height and span are each 105 digits)",
+   "life": "lives 80 years and dies in a holy place",
+   "attendant": "Vamanaka"
+  },
+  "malavya": {
+   "name": "Malavya",
+   "planet": "Venus",
+   "verses": "69.10-12",
+   "span_digits_v7": 108,
+   "height_digits_stated": null,
+   "body": [
+    "arms long like an elephant's trunk, hands reaching the knees",
+    "full-fleshed joints",
+    "even symmetrical body",
+    "slender waist",
+    "face 13 digits high",
+    "ear-holes 10 digits apart",
+    "shining eyes",
+    "equal white teeth"
+   ],
+   "marks": [],
+   "realm": "Malava, Barukaccha (Broach), Saurashtra, the Latas, Sindhu and the Pariyatra region",
+   "life": "lives 70 years and dies in a sacred place through yoga or penance",
+   "attendant": "Jaghanya"
+  }
+ },
+ "other_attendants": {
+  "vamanaka": "69.32 (servant of the Bhadra king)",
+  "jaghanya": "69.33-34 (servant of the Malavya king)",
+  "kubja": "69.35-36 (attendant of the Hamsa king)",
+  "mandalaka": "69.37-38 (follower of the Rucaka king)",
+  "sacin": "69.39 (serves under the Shasha man)"
+ },
+ "planet_gifts": {
+  "Sun": "inner strength (sattva)",
+  "Moon": "physical lustre and mental strength",
+  "Mars": "valour",
+  "Mercury": "physical growth and weight",
+  "Jupiter": "voice",
+  "Venus": "glossiness",
+  "Saturn": "colour or complexion",
+  "verses": "69.3-5"
+ },
+ "three_gunas": {
+  "sattva": "kind-hearted, steady, courageous, straightforward, devoted to Brahmins and gods",
+  "rajas": "interested in poetry, fine arts, sacrifices and women, and very heroic",
+  "tamas": "deceitful, foolish, lazy, hot-tempered, addicted to sleep",
+  "verses": "69.8-9",
+  "note": "mixtures of the three give seven categories (three unmixed, four mixed)"
+ },
+ "discrepancies": [
+  "Arm-span/height in digits: verse 7 gives Hamsa 96, Shasha 99, Rucaka 102, Bhadra 105, Malavya 108, but the type descriptions give Hamsa 96 (v25), Shasha 92 (v21), Rucaka 100 (v29) and Bhadra 84 (v18, which then adds that 105 makes an emperor).",
+  "Weight units: the translator glosses a bhara as 200 palas (69.18) and as 160 lbs (68.106), so the weight figures (Hamsa 1600 palas, Rucaka 1000 palas, 'half a bhara', 'a bhara', 'a bhara and a half') cannot be converted reliably.",
+  "Chapter numbering differs between editions by one: Iyer has 68 men, 69 five great men, 70 women; editions that count the elephant chapter differently (Bhat; Zysk) cite the men's marks as ch. 67 and the women's as ch. 69."
+ ]
+}

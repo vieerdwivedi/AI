@@ -89,6 +89,17 @@ def special_for_day(E: Ephem, frame: DayFrame) -> dict[str, Any]:
     }
 
 
+def directions_for_day(frame: DayFrame, moon_signs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Disha Shool (direction to avoid by weekday) and Chandra Vasa (Moon's direction by sign through the day)."""
+    return {
+        "disha_shool": {"avoid_travel_towards": data.DISHA_SHOOL[frame.weekday],
+                        "note": "Starting a journey towards this direction is traditionally avoided on this weekday."},
+        "chandra_vasa": [{"moon_sign": m["name"], "direction": data.CHANDRA_VASA[m["index"]],
+                          "start_jd": max(m["start_jd"], frame.sunrise), "end_jd": min(m["end_jd"], frame.next_sunrise)}
+                         for m in moon_signs],
+    }
+
+
 def full_day(E: Ephem, loc: Location, options: PanchangOptions, d: date) -> dict[str, Any]:
     frame = astro.day_frame(d, loc, options)
     limbs = limbs_for_day(E, frame)
@@ -107,8 +118,10 @@ def full_day(E: Ephem, loc: Location, options: PanchangOptions, d: date) -> dict
         "calendar": cal,
         "timings": timings_for_day(E, loc, frame),
         "special": special_for_day(E, frame),
+        "directions": directions_for_day(frame, moon_signs),
     }
     rec["summary"] = summary_text(rec, loc, frame, d)
+    rec["summary_hi"] = summary_hindi(rec, loc, frame, d)
     out = render.humanize(rec, loc.tz, frame.sunrise)
     return out
 
@@ -145,6 +158,32 @@ def summary_text(rec: dict[str, Any], loc: Location, frame: DayFrame, d: date) -
         lines.append(f"Abhijit {_clk(ab['start_jd'], tz, d)}-{_clk(ab['end_jd'], tz, d)}"
                      + ("" if ab.get("effective", True) else " (not used on Wednesday)"))
     return "\n".join(lines)
+
+
+def summary_hindi(rec: dict[str, Any], loc: Location, frame: DayFrame, d: date) -> str:
+    """Devanagari digest of the day (same facts as `summary`)."""
+    tz = loc.tz
+    P = rec["panchang"]
+    cal = rec["calendar"]
+    lm = cal["lunar_month"]
+    sm = rec["sun_moon"]
+    def seg(lst, key):
+        out = []
+        for s in lst:
+            nm = s["name_hi"]
+            if key == "tithi":
+                nm = f"{data.PAKSHA_HI[s['paksha']]} {nm}"
+            out.append(f"{nm} {_clk(s['end_jd'], tz, d, frame)} तक")
+        return "; फिर ".join(out)
+    return "\n".join([
+        f"{rec['weekday']['name_hi']} {d.isoformat()} - {loc.place_name}",
+        f"{lm['amanta_hi']} (अमान्त) / {lm['purnimanta_hi']} (पूर्णिमान्त), {data.PAKSHA_HI[cal['paksha']]} पक्ष, विक्रम संवत् {cal['years']['vikram_samvat']}",
+        f"सूर्योदय {_clk(frame.sunrise, tz, d)}  सूर्यास्त {_clk(frame.sunset, tz, d)}  चन्द्रोदय {_clk(sm['moonrise_jd'], tz, d)}  चन्द्रास्त {_clk(sm['moonset_jd'], tz, d)}",
+        "तिथि: " + seg(P["tithi"]["list"], "tithi"),
+        "नक्षत्र: " + seg(P["nakshatra"]["list"], "nakshatra"),
+        "योग: " + seg(P["yoga"]["list"], "yoga"),
+        "करण: " + seg(P["karana"]["list"], "karana"),
+    ])
 
 
 def _seg_line(segs: list[dict[str, Any]], tz, d: date, key: str, frame: Optional[DayFrame] = None) -> str:

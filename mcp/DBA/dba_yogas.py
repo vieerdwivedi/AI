@@ -41,6 +41,29 @@ my own reading of the Sanskrit). The rest are written from memory of the common 
                         Jupiter). `yukte drishte` is read as "conjoins or aspects" for EACH named planet; aspects are the
                         whole-sign graha drishti of dba_context (7th for all, Mars 4/8, Jupiter 5/9, Saturn 3/10).
                BPHS 41.17 adds that results are to be judged by benefic / malefic and strength; not done here.
+  Nabhasa yogas, BPHS ch.35 v.7-17 (Devanagari read 2026-12-02): they depend only on where the SEVEN planets (Sun..Saturn; the
+  verses name no node) stand by sign type or house, so they are listed with all seven as participants. Readings (mine; the verses
+  do not spell them out): "n successive houses" means the set of occupied houses EQUALS that set (each named house holds a planet),
+  the same for Gada (two adjacent kendras), Shakata (1, 7), Vihaga (4, 10), Shringataka (1, 5, 9), Hala (one of 2-6-10, 3-7-11,
+  4-8-12), Kamala (all four kendras, with both benefics and malefics present); Vapi = every planet outside the kendras.
+    Ashraya 35.7  Rajju (all in movable signs), Musala (fixed), Nala (dual)
+    Dala 35.8     Mala (a benefic in each of at least three kendras), Bhujanga (a malefic in each of at least three kendras)
+    Akriti 35.9-15 Gada, Shakata, Vihaga, Shringataka, Hala, Vajra (every benefic in the 1st or 7th, every malefic in the 4th or
+                  10th), Yava (the reverse), Kamala, Vapi, Yupa (1-4), Shara (4-7), Shakti (7-10), Danda (10-1), Naukaa (1-7), Kuta (4-10),
+                  Chhatra (7-1), Chapa (10-4), Chakra (1,3,5,7,9,11), Samudra (2,4,6,8,10,12)
+    Sankhya 35.16-17  Gola, Yuga, Shula, Kedara, Pasha, Dama, Veena = 1..7 signs occupied. Verse 17 says Veena is counted apart
+                  from the others mentioned (`vihaya anyan`); every Sankhya entry therefore carries `superseded_by` (the Ashraya /
+                  Akriti yogas present) and a caller can ignore it when that list is not empty. Benefic = Jupiter, Venus, Mercury and the
+                  waxing Moon; the others (Sun, Mars, Saturn, waning Moon) are malefic.
+  Lunar yogas, BPHS ch.37 (Devanagari read 2026-12-02), counted by whole signs from the Moon, planets = Mars, Mercury, Jupiter,
+  Venus, Saturn (the Sun is excluded by the verse; the nodes are NOT counted, the verse does not name them):
+    SUNAPHA / ANAPHA / DURUDHARA 37.7   a planet other than the Sun in the 2nd from the Moon / in the 12th / in both (exclusive classes)
+    ADHIYOGA 37.5     benefics (Mercury, Venus, Jupiter) in the 6th, 7th AND 8th from the Moon: each of the three houses holds at
+                      least one (the usual reading of the plural; the verse does not say "each")
+    KEMADRUMA 37.11-12  no planet other than the Sun in the 2nd and 12th from the Moon. The verse adds a second clause about a
+                      planet other than the Moon in a kendra from the lagna whose logic (alternative cause or cancellation) is
+                      ambiguous in the text; it is REPORTED in `detail`, not applied. BPHS 37.13 says the lunar yogas, especially
+                      Kemadruma, destroy the results of other yogas; that is NOT applied here (no source of evidence).
   More BPHS ch.36 yogas, all read in the Devanagari on 2026-12-02, built only where no strength test is needed (benefic =
   Venus, Mercury, Jupiter, and the Moon when waxing; every other planet incl. the nodes and a waning Moon is "not benefic"):
     AMALA 36.5      the 10th house from the lagna (or from the Moon) is joined or aspected ONLY by benefics (at least one)
@@ -60,9 +83,9 @@ my own reading of the Sanskrit). The rest are written from memory of the common 
                trikona. Fully structural (whole-sign houses).
 Written from memory, NOT checked against a text: BUDHA-ADITYA, CHANDRA-MANGALA, PARIVARTANA (the Maha / Khala / Dainya
 classes are not built), YOGAKARAKA-SINGLE (one planet owning a kendra 4/7/10 and a trikona 5/9; same test as the dossier tag).
-Not built: the Dhana yogas of other texts and the 2nd/9th-lord rule of BPHS 41.16 (which every chart has), Viparita Raja, Neecha Bhanga, Kemadruma,
-Sunapha / Anapha / Durudhara, Kalasarpa, Nabhasa yogas, the other BPHS 36 yogas (several need a strength test or a
-division chart); no strength scoring (participant facts are given as flags, no number).
+Not built: the Dhana yogas of other texts and the 2nd/9th-lord rule of BPHS 41.16 (which every chart has), Viparita Raja, Neecha Bhanga, Kalasarpa,
+the cancellation of other yogas by Kemadruma (BPHS 37.13), the BPHS ch.36 yogas that need a strength test or a division chart;
+no strength scoring (participant facts are given as flags, no number).
 """
 import dba_context as ctx
 
@@ -82,6 +105,12 @@ STATUS = {
                        "(the verse does not list them)"),
     "YOGAKARAKA-SINGLE": STATUS_MEMORY,
     "KHADGA": "checked against the Devanagari of BPHS 36.25 (read 2026-12-01); structural reading, whole-sign houses",
+    "NABHASA": "checked against the Devanagari of BPHS 35.7-17 (read 2026-12-02); the occupied-house readings are mine (see module docstring)",
+    "SUNAPHA": "checked against the Devanagari of BPHS 37.7 (read 2026-12-02); nodes are not counted",
+    "ANAPHA": "checked against the Devanagari of BPHS 37.7 (read 2026-12-02); nodes are not counted",
+    "DURUDHARA": "checked against the Devanagari of BPHS 37.7 (read 2026-12-02); nodes are not counted",
+    "ADHIYOGA": "checked against the Devanagari of BPHS 37.5 (read 2026-12-02); `all three houses occupied` is the usual reading",
+    "KEMADRUMA": "checked against the Devanagari of BPHS 37.11-12 (read 2026-12-02); the second clause (kendra from the lagna) is reported, not applied",
     "AMALA": "checked against the Devanagari of BPHS 36.5 (read 2026-12-02); benefic convention is mine",
     "KALANIDHI": "checked against the Devanagari of BPHS 36.31 (read 2026-12-02); how the two clauses combine follows the usual reading",
     "HARI": "checked against the Devanagari of BPHS 36.35 (read 2026-12-02); `all three houses occupied` is the usual reading",
@@ -122,6 +151,12 @@ DEFINITIONS = {
     "YOGAKARAKA-SINGLE": "one planet owns both a kendra (4/7/10) and a trikona (5/9)",
     "DHANA-5-11": "the 5th house is the own sign of X and holds X, and the 11th house holds the planets BPHS 41.2-8 names for X",
     "DHANA-LAGNA": "the lagna is the own sign of X and holds X, and each planet BPHS 41.9-15 names for X conjoins or aspects the lagna",
+    "NABHASA": "a pattern of the seven planets by sign type or occupied houses (BPHS 35.7-17); the detail names the rule",
+    "SUNAPHA": "a planet other than the Sun (and the nodes) in the 2nd from the Moon, none in the 12th (BPHS 37.7)",
+    "ANAPHA": "a planet other than the Sun (and the nodes) in the 12th from the Moon, none in the 2nd (BPHS 37.7)",
+    "DURUDHARA": "planets other than the Sun (and the nodes) in both the 2nd and the 12th from the Moon (BPHS 37.7)",
+    "ADHIYOGA": "benefics (Mercury, Venus, Jupiter) in the 6th, 7th and 8th from the Moon (BPHS 37.5)",
+    "KEMADRUMA": "no planet other than the Sun (and the nodes) in the 2nd and 12th from the Moon (BPHS 37.11-12)",
     "AMALA": "the 10th house from the lagna or the Moon is joined or aspected only by benefics (BPHS 36.5)",
     "KALANIDHI": "Jupiter in the 2nd or 5th, joined or aspected by Mercury and Venus or in a sign of either (BPHS 36.31)",
     "HARI": "benefics in the 2nd, 12th and 8th from the 2nd lord (BPHS 36.35)",
@@ -209,6 +244,58 @@ def gajakesari_check(cx):
     return out
 
 
+_MOVABLE, _FIXED, _DUAL = (0, 3, 6, 9), (1, 4, 7, 10), (2, 5, 8, 11)
+_RUN = lambda start, n: {((start - 1 + i) % 12) + 1 for i in range(n)}
+_ALT = lambda start: {((start - 1 + 2 * i) % 12) + 1 for i in range(6)}
+_EXACT = (("Gada", ({1, 4}, {4, 7}, {7, 10}, {10, 1})), ("Shakata", ({1, 7},)), ("Vihaga", ({4, 10},)),
+          ("Shringataka", ({1, 5, 9},)), ("Hala", ({2, 6, 10}, {3, 7, 11}, {4, 8, 12})), ("Kamala", ({1, 4, 7, 10},)),
+          ("Yupa", (_RUN(1, 4),)), ("Shara", (_RUN(4, 4),)), ("Shakti", (_RUN(7, 4),)), ("Danda", (_RUN(10, 4),)),
+          ("Nauka", (_RUN(1, 7),)), ("Kuta", (_RUN(4, 7),)), ("Chhatra", (_RUN(7, 7),)), ("Chapa", (_RUN(10, 7),)),
+          ("Chakra", (_ALT(1),)), ("Samudra", (_ALT(2),)))
+_SANKHYA = {1: "Gola", 2: "Yuga", 3: "Shula", 4: "Kedara", 5: "Pasha", 6: "Dama", 7: "Veena"}
+
+
+def _nabhasa(cx):
+    """Nabhasa yogas of BPHS ch.35 as a list of yoga dicts (see the module docstring for the readings)."""
+    ben = _benefic_set(cx)
+    houses = {p: ctx.count_from(cx.lagna, cx.sign[p]) for p in ctx.SEVEN}
+    occupied = set(houses.values())
+    signs = {cx.sign[p] for p in ctx.SEVEN}
+    found = []
+
+    def add(name, rule, detail):
+        found.append((name, rule, detail))
+    types = {"Rajju": _MOVABLE, "Musala": _FIXED, "Nala": _DUAL}
+    for name, group in types.items():
+        if signs <= set(group):
+            add(name, "Ashraya 35.7", {"signs": [ctx.SIGNS[x] for x in sorted(signs)]})
+    kend = {1, 4, 7, 10}
+    for name, kind in (("Mala", ben), ("Bhujanga", set(ctx.SEVEN) - ben)):
+        occ = {houses[p] for p in kind if houses[p] in kend}
+        if len(occ) >= 3:
+            add(name, "Dala 35.8", {"kendras_occupied": sorted(occ), "planets": [p for p in ctx.SEVEN if p in kind and houses[p] in kend]})
+    for name, sets in _EXACT:
+        if any(occupied == st for st in sets):
+            add(name, "Akriti 35.9-15", {"occupied_houses": sorted(occupied)})
+    if all(houses[p] in (1, 7) for p in ben) and all(houses[p] in (4, 10) for p in set(ctx.SEVEN) - ben) and ben and set(ctx.SEVEN) - ben:
+        add("Vajra", "Akriti 35.11", {"benefics": sorted(ben), "malefics": sorted(set(ctx.SEVEN) - ben)})
+    if all(houses[p] in (4, 10) for p in ben) and all(houses[p] in (1, 7) for p in set(ctx.SEVEN) - ben) and ben and set(ctx.SEVEN) - ben:
+        add("Yava", "Akriti 35.11", {"benefics": sorted(ben), "malefics": sorted(set(ctx.SEVEN) - ben)})
+    if not occupied & kend:
+        add("Vapi", "Akriti 35.12", {"occupied_houses": sorted(occupied)})
+    # Kamala also needs mixed nature
+    found = [f for f in found if not (f[0] == "Kamala" and not (set(ctx.SEVEN) & ben and set(ctx.SEVEN) - ben))]
+    main = [n for n, r, _ in found if r.startswith(("Ashraya", "Akriti"))]
+    k = len(signs)
+    out = []
+    for name, rule, detail in found:
+        parts = tuple(detail["planets"]) if rule.startswith("Dala") else ctx.SEVEN      # Mala / Bhujanga: the planets in the kendras
+        out.append(_yoga(cx, "NABHASA", name, parts, {"rule": rule, **detail}))
+    out.append(_yoga(cx, "NABHASA", _SANKHYA[k], ctx.SEVEN, {"rule": "Sankhya 35.16-17", "signs_occupied": k,
+                                                              "superseded_by": main}))
+    return out
+
+
 def find_yogas(cx, links=DEFAULT_LINKS, gajakesari=DEFAULT_GAJAKESARI):
     """All yogas of the chart in a fixed order (rule order above, then planet order)."""
     links = tuple(links)
@@ -289,6 +376,26 @@ def find_yogas(cx, links=DEFAULT_LINKS, gajakesari=DEFAULT_GAJAKESARI):
             out.append(_yoga(cx, "DHANA-LAGNA", "Dhana (BPHS 41.%d)" % verse, (x,) + need, {
                 "verse": "41.%d" % verse, "lagna_sign": ctx.SIGNS[cx.lagna],
                 "named_planets": {y: ("conjunction" if cx.sign[y] == cx.lagna else "aspect") for y in need}}))
+    # Nabhasa yogas of BPHS ch.35 (the seven planets only)
+    out.extend(_nabhasa(cx))
+    # Lunar yogas of BPHS ch.37
+    cls5 = ("Mars", "Mercury", "Jupiter", "Venus", "Saturn")
+    s2, s12 = (cx.moon_sign + 1) % 12, (cx.moon_sign + 11) % 12
+    in2, in12 = [q for q in cls5 if cx.sign[q] == s2], [q for q in cls5 if cx.sign[q] == s12]
+    if in2 and in12:
+        out.append(_yoga(cx, "DURUDHARA", "Duradhara", tuple(dict.fromkeys(["Moon"] + in12 + in2)), {"second_from_moon": in2, "twelfth_from_moon": in12}))
+    elif in2:
+        out.append(_yoga(cx, "SUNAPHA", "Sunapha", tuple(["Moon"] + in2), {"second_from_moon": in2}))
+    elif in12:
+        out.append(_yoga(cx, "ANAPHA", "Anapha", tuple(["Moon"] + in12), {"twelfth_from_moon": in12}))
+    else:
+        kendra_other = [q for q in cls5 + ("Sun",) if ctx.count_from(cx.lagna, cx.sign[q]) in KENDRA]
+        out.append(_yoga(cx, "KEMADRUMA", "Kemadruma", ("Moon",), {
+            "planet_other_than_moon_in_kendra_from_lagna": kendra_other, "sun_in_second_or_twelfth_ignored": cx.sign["Sun"] in (s2, s12)}))
+    ben3 = {h: [q for q in ("Mercury", "Venus", "Jupiter") if cx.sign[q] == (cx.moon_sign + h - 1) % 12] for h in (6, 7, 8)}
+    if all(ben3.values()):
+        out.append(_yoga(cx, "ADHIYOGA", "Adhiyoga", tuple(dict.fromkeys(["Moon"] + [q for h in (6, 7, 8) for q in ben3[h]])), {
+            "benefics_by_house_from_moon": {str(h): v for h, v in ben3.items()}}))
     # Further BPHS ch.36 yogas (no strength test needed)
     ben = _benefic_set(cx)
 

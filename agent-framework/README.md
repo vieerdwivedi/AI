@@ -23,7 +23,7 @@ Config and prompt live in your existing `/agents` folder; the code is flat in `/
   tools.py          tool registry + built-ins (current_time, calculator, read_file, list_files)
   config.py session.py  config loader, saved conversations
   evals.py evals/   eval harness + sample cases  (python agent-framework/run.py --eval agent-framework/evals/sample_evals.json)
-  tests/            118 tests, all in temp folders (the 3 dashboard-JS tests run in node and skip without it)  (python -m unittest discover -s agent-framework/tests)
+  tests/            126 tests, all in temp folders (the 3 dashboard-JS tests run in node and skip without it)  (python -m unittest discover -s agent-framework/tests)
 ```
 
 ## Quick start (from /workspaces/AI)
@@ -170,6 +170,7 @@ def register(registry):
     def word_count(text): return len(text.split())
 ```
 Point `[tools] custom_module` at the file and add `word_count` to `[tools] enabled`.
+The function may also take the sandbox folder: `def register(registry, workspace):` (the `[tools] workspace` path, so a tool can read/write files safely). A missing file, a missing `register`, or an error while loading is reported as a clean config error. See `test/sample-agent/tools/custom_tools.py` for three real examples.
 
 ## Use as a library
 ```python

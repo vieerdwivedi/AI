@@ -308,3 +308,21 @@ TERMS = {
     "pradosh": "Twilight window after sunset when Trayodashi prevails; Shiva worship day.",
     "sankashti chaturthi": "Chaturthi of Krishna paksha dedicated to Ganesha; fast is broken after moonrise.",
 }
+
+
+# ----------------------------------------------------------------------------------------------------
+# Directions and sankalpa vocabulary
+# ----------------------------------------------------------------------------------------------------
+# Disha Shool: direction to avoid travelling towards, by weekday (0 = Sunday). Classical rule used by all panchangs.
+DISHA_SHOOL = ["West", "East", "North", "North", "South", "West", "East"]
+# Chandra Vasa: direction in which the Moon "resides", by Moon sign (0 = Mesha). Travelling towards it is favourable.
+CHANDRA_VASA = ["East", "South", "West", "North", "East", "South", "West", "North", "East", "South", "West", "North"]
+
+PAKSHA_HI = {"Shukla": "शुक्ल", "Krishna": "कृष्ण"}
+
+# Locative forms used in the sankalpa (IAST without diacritics, as commonly printed)
+TITHI_LOCATIVE = [
+    "Pratipadayam", "Dvitiyayam", "Tritiyayam", "Chaturthyam", "Panchamyam", "Shashthyam", "Saptamyam", "Ashtamyam",
+    "Navamyam", "Dashamyam", "Ekadashyam", "Dvadashyam", "Trayodashyam", "Chaturdashyam",
+]
+VARA_SANKALPA = ["Ravi", "Indu", "Bhauma", "Saumya", "Guru", "Bhrigu", "Sthira"]  # Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn
