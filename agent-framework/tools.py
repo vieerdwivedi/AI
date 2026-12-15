@@ -123,7 +123,7 @@ def _register_builtins(reg: ToolRegistry, workspace: Path) -> None:
 BUILTINS = {"current_time", "calculator", "read_file", "list_files"}
 
 
-def build_registry(cfg: ToolsConfig, root: Path) -> ToolRegistry:
+def build_registry(cfg: ToolsConfig, root: Path, full_cfg=None) -> ToolRegistry:
     full = ToolRegistry()
     workspace = (root / cfg.workspace).resolve() if not Path(cfg.workspace).is_absolute() else Path(cfg.workspace)
     _register_builtins(full, workspace)
@@ -154,4 +154,8 @@ def build_registry(cfg: ToolsConfig, root: Path) -> ToolRegistry:
         raise ValueError(f"[tools] enabled lists unknown tools: {', '.join(sorted(unknown))}")
     reg = ToolRegistry()
     reg._tools = {n: t for n, t in full._tools.items() if n in enabled}
+    if full_cfg is not None and full_cfg.agent.mcp_server_list:
+        # tools of the MCP servers this agent uses ([agent] mcp_servers, servers in [mcp]); always on, not part of [tools] enabled
+        from mcp_bridge import register_mcp_servers
+        register_mcp_servers(reg, full_cfg)
     return reg

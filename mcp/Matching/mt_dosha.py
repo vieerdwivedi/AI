@@ -65,6 +65,7 @@ def _cancellations(ch: Chart, house: int, mars_sign: int) -> list[dict[str, Any]
         r("M5", "Jupiter aspects Mars's sign (5th, 7th or 9th from Jupiter).", "widely cited", jup is not None and jup != mars_sign and aspects_sign("Jupiter", jup, mars_sign)),
         r("M6", "Mercury is in Mars's sign or aspects it.", "cited by some (Jataka Parijata)", mer is not None and (mer == mars_sign or aspects_sign("Mercury", mer, mars_sign))),
         r("M7", "Lagna is Leo or Cancer (signs of the Sun and Moon).", "cited by some (verse quoted in Kuja dosha texts)", ch.lagna in (3, 4)),
+        r("M8", "Mars is the 7th lord placed in the 8th (Taurus or Libra Lagna).", "cited by one practitioner source", ch.lagna in (1, 6) and ch.house_from(mars_sign, ch.lagna) == 8),
     ]
 
 

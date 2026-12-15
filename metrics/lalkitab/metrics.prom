@@ -1,0 +1,40 @@
+# HELP agentfw_llm_calls_total LLM calls
+# TYPE agentfw_llm_calls_total counter
+agentfw_llm_calls_total 1
+# HELP agentfw_llm_errors_total Failed LLM calls
+# TYPE agentfw_llm_errors_total counter
+agentfw_llm_errors_total 0
+# HELP agentfw_tokens_total Tokens used
+# TYPE agentfw_tokens_total counter
+agentfw_tokens_total{type="input"} 2789
+agentfw_tokens_total{type="output"} 8
+# HELP agentfw_llm_latency_milliseconds LLM latency
+# TYPE agentfw_llm_latency_milliseconds gauge
+agentfw_llm_latency_milliseconds{stat="avg"} 0.12
+agentfw_llm_latency_milliseconds{stat="p50"} 0.12
+agentfw_llm_latency_milliseconds{stat="p95"} 0.12
+agentfw_llm_latency_milliseconds{stat="max"} 0.12
+# HELP agentfw_tool_calls_total Tool calls
+# TYPE agentfw_tool_calls_total counter
+agentfw_tool_calls_total 0
+# HELP agentfw_tool_errors_total Tool errors
+# TYPE agentfw_tool_errors_total counter
+agentfw_tool_errors_total 0
+# HELP agentfw_runs_total Agent runs
+# TYPE agentfw_runs_total counter
+agentfw_runs_total 1
+# HELP agentfw_run_failures_total Failed agent runs
+# TYPE agentfw_run_failures_total counter
+agentfw_run_failures_total 0
+# HELP agentfw_run_steps_total Loop steps across runs
+# TYPE agentfw_run_steps_total counter
+agentfw_run_steps_total 1
+# HELP agentfw_cost_usd Estimated cost in USD
+# TYPE agentfw_cost_usd counter
+agentfw_cost_usd 0.0
+# HELP agentfw_context_used_tokens Tokens currently in the context window
+# TYPE agentfw_context_used_tokens gauge
+agentfw_context_used_tokens 2801
+# HELP agentfw_memory_items Long-term memory entries
+# TYPE agentfw_memory_items gauge
+agentfw_memory_items 0

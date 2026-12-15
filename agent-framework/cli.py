@@ -1,6 +1,7 @@
 """Command line: interactive chat or one-shot, with live plan checklist + progress bar.
 
     python agent-framework/run.py
+    python agent-framework/run.py --agent lalkitab          # an agent from agents/<name>/ (settings from the shared agents/config.env)
     python agent-framework/run.py --once "plan: research; draft; review"
     python agent-framework/run.py --session work --prompt agents/prompt.md
     python agent-framework/run.py --once "hi" --metrics-out metrics.prom --metrics-format prometheus
@@ -169,7 +170,8 @@ def _handle_command(agent: Agent, cfg, line: str, monitor=None) -> bool:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="agent-framework", description="Run an agent.")
-    ap.add_argument("--config", default=str(DEFAULT_CONFIG), help="path to config file")
+    ap.add_argument("--config", default=str(DEFAULT_CONFIG), help="path to the shared config file (default: agents/config.env)")
+    ap.add_argument("--agent", metavar="NAME", help="run the agent in agents/<NAME>/ (prompt.md, optional tools.py); per-agent overrides come from [<section>:<NAME>] in the shared config")
     ap.add_argument("--prompt", help="system prompt file (overrides [agent] prompt_file)")
     ap.add_argument("--session", help="session name; saved & resumed from [memory] session_dir")
     ap.add_argument("--once", metavar="MESSAGE", help="send one message, print reply, exit")
@@ -184,7 +186,7 @@ def main(argv=None) -> int:
 
     if args.eval:
         try:
-            cfg = load_config(args.config)
+            cfg = load_config(args.config, agent=args.agent)
             prompt = load_prompt(cfg.resolve(args.prompt or cfg.agent.prompt_file))
             cases = load_cases(args.eval)
             report = run_cases(cfg, prompt, cases)
@@ -198,7 +200,7 @@ def main(argv=None) -> int:
         return 0 if report["failed"] == 0 else 1
 
     try:
-        cfg = load_config(args.config)
+        cfg = load_config(args.config, agent=args.agent)
         if args.metrics_out:
             cfg.metrics.enabled, cfg.metrics.export_path = True, args.metrics_out
         if args.metrics_format:

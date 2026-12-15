@@ -22,7 +22,7 @@ from planner import Plan, PlanError, write_status
 from safety import LoopGuard, redact, run_with_timeout
 from tools import safe_eval
 
-SHIPPED_CONFIG = FRAMEWORK.parent / "agents" / "configfile.config"
+SHIPPED_CONFIG = FRAMEWORK.parent / "agents" / "config.env"
 
 
 class Scripted(LLMProvider):
@@ -524,7 +524,7 @@ class CLITests(Base):
     def project(self):
         (self.tmp / "agents").mkdir()
         (self.tmp / "agents" / "prompt.md").write_text("You are a CLI test agent.")
-        cfgp = self.tmp / "agents" / "configfile.config"
+        cfgp = self.tmp / "agents" / "config.env"
         cfgp.write_text("[logging]\ntrace_file =\n")
         return cfgp
 

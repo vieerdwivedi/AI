@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-12-15T15:23:06+0000",
+  "uptime_s": 1.247,
+  "llm": {
+    "calls": 1,
+    "errors": 0,
+    "calls_with_estimated_tokens": 1,
+    "input_tokens": 2789,
+    "output_tokens": 8,
+    "total_tokens": 2797,
+    "latency_ms": {
+      "avg": 0.12,
+      "p50": 0.12,
+      "p95": 0.12,
+      "max": 0.12
+    },
+    "by_label": {
+      "chat": 1
+    }
+  },
+  "tools": {
+    "calls": 0,
+    "errors": 0,
+    "by_name": {}
+  },
+  "runs": {
+    "count": 1,
+    "failures": 0,
+    "steps_total": 1,
+    "avg_steps": 1.0,
+    "avg_duration_s": 0.0011
+  },
+  "cost_usd": 0.0,
+  "context": {
+    "used_tokens": 2801,
+    "budget_tokens": 6976,
+    "percent": 40.2,
+    "messages": 2,
+    "has_summary": false,
+    "summarized_messages": 0,
+    "dropped_messages": 0,
+    "clamped_messages": 0
+  },
+  "plan": null,
+  "memory_items": 0
+}

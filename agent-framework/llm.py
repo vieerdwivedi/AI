@@ -28,6 +28,46 @@ class LLMResponse:
     raw: Any = None
 
 
+# urllib's default "Python-urllib/x.y" User-Agent is blocked by Cloudflare (HTTP 403, error code 1010)
+# on proxied endpoints; send our own. A caller-supplied User-Agent in `headers` wins.
+_USER_AGENT = "agent-framework/1.0"
+
+
+def _open_stream(url: str, headers: dict, payload: dict, cfg: LLMConfig):
+    """POST and return the open response so the body can be read line by line (server-sent events).
+    Retries like _post_json, but only until the response starts; the timeout then applies to each read."""
+    data = json.dumps(payload).encode("utf-8")
+    last: Exception | None = None
+    for attempt in range(cfg.max_retries + 1):
+        req = urllib.request.Request(
+            url,
+            data=data,
+            headers={"Content-Type": "application/json", "User-Agent": _USER_AGENT,
+                     "Accept": "text/event-stream", **headers},
+            method="POST",
+        )
+        try:
+            return urllib.request.urlopen(req, timeout=cfg.timeout)
+        except urllib.error.HTTPError as e:
+            try:
+                body = e.read().decode("utf-8", errors="replace")[:500]
+            finally:
+                e.close()
+            err = LLMError(f"HTTP {e.code} from {url}: {body}")
+            if e.code in (408, 409, 429) or e.code >= 500:
+                last = err
+            else:
+                raise err from None
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            last = LLMError(f"Network error calling {url}: {e}")
+        if attempt < cfg.max_retries:
+            delay = cfg.retry_backoff ** attempt
+            log.warning("LLM call failed (%s); retrying in %.1fs", last, delay)
+            time.sleep(delay)
+    assert last is not None
+    raise last
+
+
 def _post_json(url: str, headers: dict, payload: dict, cfg: LLMConfig) -> dict:
     data = json.dumps(payload).encode("utf-8")
     last: Exception | None = None
@@ -35,7 +75,7 @@ def _post_json(url: str, headers: dict, payload: dict, cfg: LLMConfig) -> dict:
         req = urllib.request.Request(
             url,
             data=data,
-            headers={"Content-Type": "application/json", **headers},
+            headers={"Content-Type": "application/json", "User-Agent": _USER_AGENT, **headers},
             method="POST",
         )
         try:
@@ -68,6 +108,11 @@ class LLMProvider:
     def chat(self, messages: list[dict]) -> LLMResponse:  # pragma: no cover
         raise NotImplementedError
 
+    def chat_stream(self, messages: list[dict], on_token) -> LLMResponse:
+        """Like chat(), but calls on_token(text) for each piece as it arrives. Providers that cannot stream
+        fall back to a normal call (on_token is never called, so the caller prints the final text instead)."""
+        return self.chat(messages)
+
     def _api_key(self) -> str:
         if not self.cfg.api_key_env:
             return ""
@@ -99,6 +144,54 @@ class OpenAICompatibleProvider(LLMProvider):
             raise LLMError(f"Unexpected response shape: {str(out)[:300]}") from None
         usage = out.get("usage", {}) or {}
         return LLMResponse(text, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0), out)
+
+    def chat_stream(self, messages, on_token):
+        base = (self.cfg.base_url or "https://api.openai.com/v1").rstrip("/")
+        headers = {}
+        key = self._api_key()
+        if key:
+            headers["Authorization"] = f"Bearer {key}"
+        payload = {
+            "model": self.cfg.model,
+            "messages": messages,
+            "temperature": self.cfg.temperature,
+            "max_tokens": self.cfg.max_output_tokens,
+            "stream": True,
+            "stream_options": {"include_usage": True},
+        }
+        resp = _open_stream(f"{base}/chat/completions", headers, payload, self.cfg)
+        parts: list[str] = []
+        usage: dict = {}
+        try:
+            with resp:
+                for raw in resp:
+                    line = raw.decode("utf-8", errors="replace").strip()
+                    if not line.startswith("data:"):
+                        continue  # blank separators, comments / keep-alives
+                    chunk = line[5:].strip()
+                    if chunk == "[DONE]":
+                        break
+                    try:
+                        obj = json.loads(chunk)
+                    except ValueError:
+                        continue
+                    if not isinstance(obj, dict):
+                        continue
+                    if obj.get("error"):
+                        raise LLMError(f"Stream error: {str(obj['error'])[:300]}")
+                    if obj.get("usage"):
+                        usage = obj["usage"]
+                    choices = obj.get("choices") or []
+                    if not choices:
+                        continue
+                    piece = (choices[0].get("delta") or {}).get("content")  # reasoning_content is not shown
+                    if piece:
+                        parts.append(piece)
+                        on_token(piece)
+        except (OSError, ConnectionError, TimeoutError) as e:  # URLError, socket timeouts, resets
+            raise LLMError(f"Stream interrupted: {e}") from None
+        return LLMResponse("".join(parts), usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0),
+                           {"streamed": True})
 
 
 class AnthropicProvider(LLMProvider):

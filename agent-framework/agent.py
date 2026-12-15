@@ -156,7 +156,7 @@ class Agent:
         self._loop_guard = LoopGuard(cfg.safety.loop_limit)
         self._approval_tools = set(cfg.safety.require_approval_list)
 
-        self.tools = tools if tools is not None else build_registry(cfg.tools, cfg.root)
+        self.tools = tools if tools is not None else build_registry(cfg.tools, cfg.root, cfg)
         if memory is not None:
             self.memory: Optional[LongTermMemory] = memory
         elif cfg.memory.enabled:
@@ -211,6 +211,19 @@ class Agent:
             except Exception:  # a broken UI must never break the agent
                 log.exception("event listener failed")
         self._trace(event)
+
+    def _emit_token(self, text: str) -> None:
+        """Streamed text goes only to listeners that set `wants_tokens` (not to the trace file or the monitor)."""
+        event = {"type": "token", "run": self.run_id, "text": text}
+        for fn in list(self._listeners):
+            if getattr(fn, "wants_tokens", False):
+                try:
+                    fn(event)
+                except Exception:
+                    log.exception("event listener failed")
+
+    def _wants_stream(self) -> bool:
+        return self.cfg.llm.stream and any(getattr(fn, "wants_tokens", False) for fn in self._listeners)
 
     def emit_event(self, type_: str, **data) -> None:
         """Publish a custom event on the agent's event bus (the monitor uses this for alerts)."""
@@ -327,11 +340,14 @@ class Agent:
                 return "Forgotten." if ok else "ERROR: no memory with that id"
 
     # ---- LLM access (timed + counted) ---------------------------------------------------------
-    def _llm(self, messages: list, label: str) -> LLMResponse:
+    def _llm(self, messages: list, label: str, stream: bool = False) -> LLMResponse:
         self._emit("llm_start", label=label)
         t0 = time.perf_counter()
         try:
-            resp = self.provider.chat(messages)
+            if stream and self._wants_stream():
+                resp = self.provider.chat_stream(messages, self._emit_token)
+            else:
+                resp = self.provider.chat(messages)
         except Exception as e:
             seconds = time.perf_counter() - t0
             self.metrics.record_llm(label, seconds, 0, 0, estimated=True, error=True)
@@ -437,7 +453,7 @@ class Agent:
                     break
                 steps += 1
                 self._refresh_plan_block()
-                resp = self._llm(self.ctx.build(), "chat")
+                resp = self._llm(self.ctx.build(), "chat", stream=True)
                 text, thoughts = extract_thinking(resp.text)
                 for th in thoughts:
                     self._emit("think", text=th)
