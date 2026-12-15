@@ -357,5 +357,265 @@
    ],
    "note": "Counts and part names are as the Gangadharan translation gives them; its own text is partly doubtful (a bracketed query marks one list). Where the two texts name different numbers for the same quality (both give six raised parts and five long parts, with different members), the difference is shown, not smoothed over."
   }
- }
+ },
+ "forehead_line_ages": {
+  "note": "What each text says a given pattern of forehead lines means. 'age' is the length of life the text promises; None means the reading is not an age.",
+  "bs_iyer_68_75_78": [
+   {
+    "pattern": "three long lines",
+    "age": 100,
+    "also": "",
+    "cite": "bs_iyer:68.75"
+   },
+   {
+    "pattern": "four lines",
+    "age": 95,
+    "also": "a king",
+    "cite": "bs_iyer:68.75"
+   },
+   {
+    "pattern": "no lines",
+    "age": 90,
+    "also": "",
+    "cite": "bs_iyer:68.76"
+   },
+   {
+    "pattern": "lines near the hairline",
+    "age": 80,
+    "also": "",
+    "cite": "bs_iyer:68.76"
+   },
+   {
+    "pattern": "five lines",
+    "age": 70,
+    "also": "",
+    "cite": "bs_iyer:68.77"
+   },
+   {
+    "pattern": "lines of equal length",
+    "age": 60,
+    "also": "",
+    "cite": "bs_iyer:68.77"
+   },
+   {
+    "pattern": "many lines",
+    "age": 50,
+    "also": "",
+    "cite": "bs_iyer:68.77"
+   },
+   {
+    "pattern": "bent lines",
+    "age": 40,
+    "also": "",
+    "cite": "bs_iyer:68.77"
+   },
+   {
+    "pattern": "lines touching the brows",
+    "age": 30,
+    "also": "",
+    "cite": "bs_iyer:68.78"
+   },
+   {
+    "pattern": "lines bent to the left",
+    "age": 20,
+    "also": "",
+    "cite": "bs_iyer:68.78"
+   },
+   {
+    "pattern": "short lines",
+    "age": null,
+    "also": "early death",
+    "cite": "bs_iyer:68.78"
+   },
+   {
+    "pattern": "broken lines",
+    "age": null,
+    "also": "a moral lapse",
+    "cite": "bs_iyer:68.76"
+   }
+  ],
+  "gp_dutt_63": [
+   {
+    "pattern": "three lines",
+    "age": 60,
+    "also": "happy, with sons",
+    "cite": "gp_dutt:63"
+   },
+   {
+    "pattern": "broken lines",
+    "age": null,
+    "also": "accidental death",
+    "cite": "gp_dutt:63"
+   },
+   {
+    "pattern": "trident-shaped mark on the head",
+    "age": 100,
+    "also": "riches and children",
+    "cite": "gp_dutt:63"
+   }
+  ],
+  "gp_abridged": [
+   {
+    "pattern": "two parallel lines",
+    "age": 40,
+    "also": "",
+    "cite": "gp_abridged:forehead"
+   }
+  ]
+ },
+ "contradictions": [
+  {
+   "id": "forehead_three_lines",
+   "topic": "Three lines on the forehead",
+   "statements": [
+    {
+     "source": "bs_iyer",
+     "locator": "68.75",
+     "says": "three long lines: 100 years"
+    },
+    {
+     "source": "gp_dutt",
+     "locator": "63",
+     "says": "three lines: a happy man with sons who lives sixty years"
+    }
+   ],
+   "note": "Same pattern, two different lifespans."
+  },
+  {
+   "id": "forehead_two_lines",
+   "topic": "Two forehead lines",
+   "statements": [
+    {
+     "source": "gp_abridged",
+     "locator": "forehead",
+     "says": "two parallel lines: forty years"
+    },
+    {
+     "source": "bs_iyer",
+     "locator": "68.75-78",
+     "says": "no pattern of exactly two lines is listed"
+    }
+   ],
+   "note": "One text has a reading the other lacks."
+  },
+  {
+   "id": "life_line",
+   "topic": "The life line",
+   "statements": [
+    {
+     "source": "bs_iyer",
+     "locator": "68.50",
+     "says": "lines reaching the root of the forefinger: 100 years"
+    },
+    {
+     "source": "gp_dutt",
+     "locator": "63",
+     "says": "a clear unbroken life line with the knowledge line to the thumb: 100 years; a life line from the little finger to the middle finger: 80 years"
+    }
+   ],
+   "note": "Different lines are named as the carriers of the age."
+  },
+  {
+   "id": "palms_alike",
+   "topic": "Both palms alike or unalike",
+   "statements": [
+    {
+     "source": "bs_iyer",
+     "locator": "68.40",
+     "says": "men: both palms alike means poverty and wickedness"
+    },
+    {
+     "source": "bs_iyer",
+     "locator": "70.22",
+     "says": "women: hands dried up, muscular and unlike each other mean poverty and misery"
+    }
+   ],
+   "note": "The same property is bad for one sex when present and for the other when absent."
+  },
+  {
+   "id": "mahapurusha_measures",
+   "topic": "Spans of the five great men",
+   "statements": [
+    {
+     "source": "bs_iyer",
+     "locator": "69.7",
+     "says": "96, 99, 102, 105 and 108 digits for Hamsa, Shasha, Rucaka, Bhadra and Malavya"
+    },
+    {
+     "source": "bs_iyer",
+     "locator": "69.21, 69.29, 69.18",
+     "says": "Shasha 92, Rucaka 100, Bhadra 84 digits (and 105 for an emperor)"
+    }
+   ],
+   "note": "The chapter does not agree with itself."
+  },
+  {
+   "id": "bhara_units",
+   "topic": "The bhara",
+   "statements": [
+    {
+     "source": "bs_iyer",
+     "locator": "69.18",
+     "says": "a bhara is glossed as 200 palas"
+    },
+    {
+     "source": "bs_iyer",
+     "locator": "68.106",
+     "says": "a bhara is glossed as 160 lbs"
+    }
+   ],
+   "note": "The translator's glosses cannot both be exact."
+  },
+  {
+   "id": "kings_marks_members",
+   "topic": "The six raised parts",
+   "statements": [
+    {
+     "source": "bs_iyer",
+     "locator": "68.86",
+     "says": "breast, armpit, nails, nose, face and nape"
+    },
+    {
+     "source": "agni",
+     "locator": "243.16-26",
+     "says": "chest, shoulders, nails, nose, face and back of the neck"
+    }
+   ],
+   "note": "Same count, different members."
+  },
+  {
+   "id": "sunken_parts",
+   "topic": "Sunken features",
+   "statements": [
+    {
+     "source": "bs_iyer",
+     "locator": "68.80",
+     "says": "a sunk head: a great man"
+    },
+    {
+     "source": "bs_iyer",
+     "locator": "68.56, 68.70, 68.6",
+     "says": "a sunk face, sunk temples and sunk knees: no sons, no money, subjection"
+    }
+   ],
+   "note": "Depression is good in the head and bad nearly everywhere else."
+  },
+  {
+   "id": "chapter_numbers",
+   "topic": "Chapter numbering",
+   "statements": [
+    {
+     "source": "bs_iyer",
+     "locator": "68, 69, 70",
+     "says": "men, five great men, women"
+    },
+    {
+     "source": "gp_zysk",
+     "locator": "",
+     "says": "cites the men's marks as 67 and the women's as 69"
+    }
+   ],
+   "note": "Editions differ by one; cross-check before quoting."
+  }
+ ]
 }

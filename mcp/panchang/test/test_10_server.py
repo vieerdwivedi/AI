@@ -15,6 +15,7 @@ EXPECTED_TOOLS = {
     "get_lagna_table", "get_special_yogas", "get_chandra_tara_balam", "get_hindu_calendar", "get_month_panchang", "get_new_full_moons",
     "get_sankrantis", "find_hindu_date", "get_tithi_birthday", "find_element", "get_planet_positions", "get_festivals", "get_eclipses",
     "find_muhurta", "list_muhurta_activities", "find_place", "list_ayanamsas", "explain_term", "get_server_info",
+    "get_sankalpa", "get_panchang_table",
 }
 
 
@@ -41,6 +42,8 @@ def all_calls(loc):
         "get_festivals": lambda: S.get_festivals(loc, "2026-11-01", "2026-11-30", ["major", "ekadashi", "pradosh"]),
         "get_eclipses": lambda: S.get_eclipses(loc, "2026-01-01", "2027-12-31"),
         "find_muhurta": lambda: S.find_muhurta(loc, "vehicle_purchase", "2026-12-01", "2026-12-12", top_n=3),
+        "get_sankalpa": lambda: S.get_sankalpa(loc, "2026-12-01T10:00"),
+        "get_panchang_table": lambda: S.get_panchang_table(loc, "2026-12-01", "2026-12-07", "csv"),
     }
 
 

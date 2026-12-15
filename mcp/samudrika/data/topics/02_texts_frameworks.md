@@ -5,8 +5,9 @@ title: The Brihat Samhita chapters on marks
 category: texts
 stance: text
 tags: brihat samhita, varahamihira, purusha lakshana, kanya lakshana, mahapurusha, chapters
-sources: bs_iyer, bs_sanskrit, wiki_samudrika, jainqq_placeholder_removed
+sources: bs_iyer, bs_sanskrit, wiki_samudrika, modi1947
 related: bs_numbering, twelve_aspects, pancha_mahapurusha, stri_lakshana
+summary: Varahamihira's Brihat Samhita (6th century) treats bodily marks in three chapters: the features of men (68), the five great men (69) and the features of women (70), in Iyer's numbering.
 
 Varahamihira's Brihat Samhita (6th century, Ujjain) treats the marks of the body in three consecutive chapters. In Iyer's numbering:
 
@@ -63,6 +64,7 @@ stance: text
 tags: samudrika-tilaka, samudrika-chintamani, manuscripts, jain, nepal, mithila, commentary
 sources: wiki_samudrika, zysk2016
 related: what_is_samudrika, jain_samudrika
+summary: About 600 Samudrika manuscripts are known (Zysk 2016): anonymous or legendary authors, extracts of Puranas and the Brihat Samhita, the 12th-century Samudrika-tilaka, Samudrika-chintamani (c. 1700), Jain and Nepalese works, and over 50 with commentaries.
 
 Kenneth Zysk's 2016 study (The Indian System of Human Marks, Brill), as summarised on Wikipedia, finds about 600 manuscripts of the Samudrika shastras, most of them anonymous or ascribed to legendary authors, and many of them extracts or redactions. Some points:
 

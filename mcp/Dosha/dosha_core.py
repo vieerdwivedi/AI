@@ -70,7 +70,7 @@ def aspects_sign(planet: str, planet_sign: int, target_sign: int) -> bool:
 
 
 def navamsa_sign(sign: int, deg: float) -> int:
-    idx = min(int(deg / (30.0 / 9.0)), 8)
+    idx = min(int(deg * 9.0 / 30.0), 8)  # multiply first: deg / (30/9) drifts below the integer on exact boundaries
     start = sign if sign % 3 == 0 else (sign + 8) % 12 if sign % 3 == 1 else (sign + 4) % 12
     return (start + idx) % 12
 
@@ -82,8 +82,8 @@ def angular_sep(a: float, b: float) -> float:
 
 def nak_info(lon: float) -> dict[str, Any]:
     lon %= 360.0
-    idx = min(int(lon / NAK_SPAN), 26)
-    pada = min(int((lon - idx * NAK_SPAN) / PADA_SPAN), 3) + 1
+    pidx = min(int(lon * 108.0 / 360.0), 107)  # 108 padas; multiply first so exact boundaries (40.0, 200.0...) do not drift
+    idx, pada = pidx // 4, pidx % 4 + 1
     return {"index": idx, "name": NAKSHATRAS[idx], "pada": pada, "lord": NAK_LORD[idx],
             "sign": SIGNS_EN[int(lon // 30)], "degree_in_sign": round(lon % 30, 4)}
 

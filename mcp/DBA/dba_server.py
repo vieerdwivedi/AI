@@ -35,6 +35,7 @@ import dba_vimshottari as vim
 import dba_yogas as yogas_
 import dba_ashtakavarga as ashtak_
 import dba_strength as strength_
+DEFAULT_ASHTAKAVARGA_VARIANT = ashtak_.DEFAULT_VARIANT
 from dba_core import to_fraction
 from dba_time import to_utc
 
@@ -666,11 +667,11 @@ def _dasha_overlay(c, windows, lo, hi, rule, cap):
 def dba_sade_sati_overlay(birth: str, timezone: Optional[str] = None, longitude: Optional[float] = None,
                           start: Optional[str] = None, end: Optional[str] = None, extras: Optional[list[str]] = None,
                           dasha_rule: Optional[dict] = None, latitude: Optional[float] = None,
-                          geo_longitude: Optional[float] = None, variant: str = "standard",
+                          geo_longitude: Optional[float] = None, variant: str = DEFAULT_ASHTAKAVARGA_VARIANT,
                           ayanamsa: str = "LAHIRI", year_days: str = "julian",
                           max_windows: int = 300, ambiguous: str = "earlier",
                           nonexistent: str = "shift_forward") -> dict[str, Any]:
-    """Exact windows in which Saturn is in the 12th, 1st and 2nd sign from the natal Moon (Sade Sati phases: rising, peak, setting), optionally also the 8th (`extras` = ["ashtama"]) and the 4th / 7th / 10th (["kantaka"]). Whole signs, sidereal, chosen ayanamsa; Saturn's retrograde steps back over a sign boundary split a phase into separate visits and are counted (`retrograde_reentries`). Default range: birth to birth + 100 years (max 150). Optional `dasha_rule` = {"lords_by_level": [[...], ...], "mode": "all"|"any", "system": "vimshottari" (default) or another native system} intersects the union of the Sade Sati windows with that rule and reports exact coverage next to `expected_by_chance` (product of coverages; one chart's rules are not independent, so the ratio shows overlap, not an effect). Facts only: no source gives evidence of what the phases do, and Saturn's Ashtakavarga / sign-strength modifiers are not built. Needs birth time only (the natal Moon); no latitude. If latitude and geo_longitude (east positive) are given, each phase also reports Saturn's own Bhinnashtakavarga bindus and the Sarvashtakavarga total in the phase's sign (`variant` = standard or pvr_rao, see dba_ashtakavarga); facts only, no threshold is applied."""
+    """Exact windows in which Saturn is in the 12th, 1st and 2nd sign from the natal Moon (Sade Sati phases: rising, peak, setting), optionally also the 8th (`extras` = ["ashtama"]) and the 4th / 7th / 10th (["kantaka"]). Whole signs, sidereal, chosen ayanamsa; Saturn's retrograde steps back over a sign boundary split a phase into separate visits and are counted (`retrograde_reentries`). Default range: birth to birth + 100 years (max 150). Optional `dasha_rule` = {"lords_by_level": [[...], ...], "mode": "all"|"any", "system": "vimshottari" (default) or another native system} intersects the union of the Sade Sati windows with that rule and reports exact coverage next to `expected_by_chance` (product of coverages; one chart's rules are not independent, so the ratio shows overlap, not an effect). Facts only: no source gives evidence of what the phases do, and Saturn's Ashtakavarga / sign-strength modifiers are not built. Needs birth time only (the natal Moon); no latitude. If latitude and geo_longitude (east positive) are given, each phase also reports Saturn's own Bhinnashtakavarga bindus and the Sarvashtakavarga total in the phase's sign (`variant` = bphs (default) or alternate, see dba_ashtakavarga); facts only, no threshold is applied."""
     c = _chart(birth, timezone, longitude, ayanamsa, year_days, ambiguous, nonexistent)
     lo, hi = _transit_range(c, start, end)
     moon_sign = int(c.moon["longitude_deg"] // 30)
@@ -761,10 +762,11 @@ def dba_double_transit(birth: str, timezone: Optional[str] = None, longitude: Op
 @tool
 def dba_ashtakavarga(birth: str, timezone: Optional[str] = None, longitude: Optional[float] = None,
                      latitude: Optional[float] = None, geo_longitude: Optional[float] = None,
-                     variant: str = "standard", transit_at: Optional[str] = None, include_prastara: bool = False,
+                     variant: str = DEFAULT_ASHTAKAVARGA_VARIANT, transit_at: Optional[str] = None, include_prastara: bool = False,
+                     include_sodhana: bool = False, rasimana: str = "pvr", occupancy: str = "pyjhora",
                      ayanamsa: str = "LAHIRI", year_days: str = "julian", node: str = "mean",
                      ambiguous: str = "earlier", nonexistent: str = "shift_forward") -> dict[str, Any]:
-    """Bhinnashtakavarga (one bindu table per planet Sun..Saturn, Aries first) and Sarvashtakavarga of the natal chart, from the eight contributors Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn and Lagna counted by whole signs. The totals are fixed by the table (Sun 48, Moon 49, Mars 39, Mercury 54, Jupiter 56, Venus 52, Saturn 39; sum 337) and reported as a check. `variant`: `standard` (default) or `pvr_rao`; they differ in four entries (Moon from Moon, Mars and Jupiter; Venus from Mars) and the sources disagree: which one is the BPHS verse is NOT settled here (BPHS 66.43-68 was read only where it agrees with the Sun's table); both reproduce PyJHora exactly (its default is pvr_rao). include_prastara adds the per-contributor rows. With `transit_at` (local date/time) it also reports, for each planet, the sign it occupies then and the planet's own bindus and the Sarvashtakavarga total in that sign (the 'gochara bindus'). Facts only: no bindu threshold ("28 is good") is applied, Trikona / Ekadhipatya reductions, Pindas and Kakshya are not built, and Rahu / Ketu are not contributors. Needs latitude and geo_longitude (east positive) for the lagna."""
+    """Bhinnashtakavarga (one bindu table per planet Sun..Saturn, Aries first) and Sarvashtakavarga of the natal chart, from the eight contributors Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn and Lagna counted by whole signs. The totals are fixed by the table (Sun 48, Moon 49, Mars 39, Mercury 54, Jupiter 56, Venus 52, Saturn 39; sum 337) and reported as a check. `variant`: `bphs` (default) or `alternate`; they differ in four entries (Moon from Moon, Mars and Jupiter; Venus from Mars). The `bphs` table is the one the Devanagari of BPHS ch.66 supports (its per-house bindu counts for the Sun, Moon, Mars, Mercury, Jupiter, Saturn and the Moon's rekha lists were read; see dba_ashtakavarga); `alternate` is the older textbook table; both reproduce PyJHora exactly (the PyJHora default is `bphs`). include_prastara adds the per-contributor rows. With `transit_at` (local date/time) it also reports, for each planet, the sign it occupies then and the planet's own bindus and the Sarvashtakavarga total in that sign (the 'gochara bindus'). include_sodhana adds the Trikona and Ekadhipatya reductions and the Rasi / Graha / Sodhya pindas (standard rules from PVR Narasimha Rao and secondary references, equal to PyJHora on 2,000 layouts; the BPHS verses on them were NOT decoded; `rasimana` pvr (Virgo 6) or alternate (Virgo 5), `occupancy` pyjhora (any planet, node or lagna) or seven_planets; the Ekadhipatya equal-value case follows PyJHora). The transit rows also give the Kakshya (3 deg 45 min division, lords Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon, Lagna from the start of the sign; order from memory, not decoded from a verse) and whether that Kakshya lord gives the planet a bindu in the sign. Facts only: no bindu threshold ("28 is good") is applied, and Rahu / Ketu are not contributors. Needs latitude and geo_longitude (east positive) for the lagna."""
     la, lo_ = _geo(latitude, geo_longitude, longitude)
     c = _chart(birth, timezone, longitude, ayanamsa, year_days, ambiguous, nonexistent)
     pos = natal.positions(c.utc, ayanamsa, node)
@@ -777,7 +779,12 @@ def dba_ashtakavarga(birth: str, timezone: Optional[str] = None, longitude: Opti
            "bhinnashtakavarga": {p: {"by_sign": dict(zip(ctx.SIGNS, av["bav"][p])), "total": sum(av["bav"][p])} for p in ctx.SEVEN},
            "sarvashtakavarga": {"by_sign": dict(zip(ctx.SIGNS, av["sav"])), "total": sum(av["sav"])},
            "totals_match_table": {p: sum(av["bav"][p]) == ashtak_.BAV_TOTALS[p] for p in ctx.SEVEN},
-           "not_built": ["Trikona / Ekadhipatya sodhana", "Pinda values", "Kakshya", "bindu thresholds", "Rahu / Ketu as contributors"]}
+           "not_built": ["bindu thresholds", "Rahu / Ketu as contributors", "BPHS ch.67-68 verses for sodhana / pindas / Kakshya (not decoded)"]}
+    if include_sodhana:
+        out["sodhana"] = {"rasimana": rasimana, "occupancy": occupancy,
+                          "planets": {p: {"trikona": dict(zip(ctx.SIGNS, v["trikona"])), "ekadhipatya": dict(zip(ctx.SIGNS, v["ekadhipatya"])),
+                                          "rasi_pinda": v["rasi_pinda"], "graha_pinda": v["graha_pinda"], "sodhya_pinda": v["sodhya_pinda"]}
+                                      for p, v in ashtak_.sodhana(cx, variant, rasimana, occupancy).items()}}
     if include_prastara:
         out["prastara"] = {p: {w: dict(zip(ctx.SIGNS, row)) for w, row in ashtak_.prastara(p, signs, variant).items()} for p in ctx.SEVEN}
     if transit_at:
@@ -787,11 +794,14 @@ def dba_ashtakavarga(birth: str, timezone: Optional[str] = None, longitude: Opti
         rows = {}
         for p in ctx.SEVEN:
             s_ = int(tp[p]["lon"] // 30)
-            rows[p] = {"sign": ctx.SIGNS[s_], "own_bav_bindus": av["bav"][p][s_], "sav_bindus": av["sav"][s_]}
+            kk, klord = ashtak_.kakshya(tp[p]["lon"])
+            given = ashtak_.prastara(p, signs, variant)[klord][s_]
+            rows[p] = {"sign": ctx.SIGNS[s_], "own_bav_bindus": av["bav"][p][s_], "sav_bindus": av["sav"][s_],
+                       "kakshya": {"index": kk + 1, "lord": klord, "lord_gives_bindu": bool(given)}}
         out["transit"] = {"at": c.when(t), "planets": rows}
     out["provenance"] = c.provenance(
-        rule_id="ASHTAKAVARGA", school="Parashari benefic-place table, two variants (see variant)",
-        source="table written from the standard Parashari listing, not decoded from the BPHS verses; totals checked, both variants equal PyJHora on 3,000 random layouts",
+        rule_id="ASHTAKAVARGA", school="Parashari benefic-place table; `bphs` follows the verses, `alternate` the older textbook table",
+        source="BPHS ch.66 per-house bindu counts and the Moon's rekha lists (Devanagari, hand-parsed; Venus partly derived); both variants equal PyJHora on 3,000 random layouts",
         context_options={"variant": variant, "node": node})
     return out
 
@@ -847,11 +857,11 @@ def dba_transit_windows(birth: str, planet: str, timezone: Optional[str] = None,
 @tool
 def dba_running_lord_gochara(birth: str, timezone: Optional[str] = None, longitude: Optional[float] = None,
                              latitude: Optional[float] = None, geo_longitude: Optional[float] = None,
-                             at: Optional[str] = None, depth: int = 3, variant: str = "standard",
+                             at: Optional[str] = None, depth: int = 3, variant: str = DEFAULT_ASHTAKAVARGA_VARIANT,
                              ayanamsa: str = "LAHIRI", year_days: str = "julian", node: str = "mean",
                              node_aspects: str = "none", ambiguous: str = "earlier",
                              nonexistent: str = "shift_forward") -> dict[str, Any]:
-    """Where the running Vimshottari lords are transiting on local date/time `at` (default: birth), Maha down to `depth`, set against the natal chart: for each running lord its natal sign and house (from lagna and from the Moon), its transit sign and house (from natal lagna and natal Moon), whether it transits its own natal sign or whole-sign aspects it (graha drishti; nodes aspect nothing unless node_aspects="jupiter_like"), whether it is retrograde, and its own Bhinnashtakavarga bindus and the Sarvashtakavarga total in the transit sign (`variant` standard or pvr_rao; nodes have no bindu table). The slow transiters Saturn, Jupiter, Rahu and Ketu are listed the same way in `slow_planets`. Facts only: no source gives evidence of what these positions mean, and Kakshya and bindu thresholds are not built. Needs latitude and geo_longitude (east positive)."""
+    """Where the running Vimshottari lords are transiting on local date/time `at` (default: birth), Maha down to `depth`, set against the natal chart: for each running lord its natal sign and house (from lagna and from the Moon), its transit sign and house (from natal lagna and natal Moon), whether it transits its own natal sign or whole-sign aspects it (graha drishti; nodes aspect nothing unless node_aspects="jupiter_like"), whether it is retrograde, and its own Bhinnashtakavarga bindus and the Sarvashtakavarga total in the transit sign (`variant` bphs (default) or alternate; nodes have no bindu table). The slow transiters Saturn, Jupiter, Rahu and Ketu are listed the same way in `slow_planets`. Facts only: no source gives evidence of what these positions mean, and Kakshya and bindu thresholds are not built. Needs latitude and geo_longitude (east positive)."""
     from datetime import timedelta
     la, lo_ = _geo(latitude, geo_longitude, longitude)
     c = _chart(birth, timezone, longitude, ayanamsa, year_days, ambiguous, nonexistent)

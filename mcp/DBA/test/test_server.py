@@ -348,8 +348,8 @@ for bad in ({"reference": "sun"}, {"houses": [1, 1]}, {"houses": [13]}, {"refere
 
 
 # ---- Ashtakavarga tool
-avs = {v: data(call("dba_ashtakavarga", **B, **GN, variant=v, transit_at="2026-12-01T12:00")) for v in ("standard", "pvr_rao")}
-a = avs["standard"]
+avs = {v: data(call("dba_ashtakavarga", **B, **GN, variant=v, transit_at="2026-12-01T12:00")) for v in ("bphs", "alternate")}
+a = avs["bphs"]
 check("ashtakavarga: totals Sun 48 ... Saturn 39, SAV 337, flags all true",
       all(a["totals_match_table"].values()) and a["sarvashtakavarga"]["total"] == 337
       and [a["bhinnashtakavarga"][p]["total"] for p in ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")] == [48, 49, 39, 54, 56, 52, 39])
@@ -358,7 +358,7 @@ check("ashtakavarga: SAV in each sign equals the sum of the seven BAVs in it",
 check("ashtakavarga: the lagna sign agrees with the yoga tool's lagna",
       a["lagna"]["sign"] == data(call("dba_yoga_activation", **B, **GN))["lagna"]["sign"])
 check("ashtakavarga: variants differ only where the tables differ (Moon and Venus rows), the other five planets are identical",
-      all(avs["standard"]["bhinnashtakavarga"][p] == avs["pvr_rao"]["bhinnashtakavarga"][p] for p in ("Sun", "Mars", "Mercury", "Jupiter", "Saturn"))
+      all(avs["bphs"]["bhinnashtakavarga"][p] == avs["alternate"]["bhinnashtakavarga"][p] for p in ("Sun", "Mars", "Mercury", "Jupiter", "Saturn"))
      )
 tr = a["transit"]["planets"]
 check("ashtakavarga transit: each planet's gochara bindus equal its BAV / the SAV in the sign it occupies on the date",
@@ -367,7 +367,7 @@ pr = data(call("dba_ashtakavarga", **B, **GN, include_prastara=True))["prastara"
 check("ashtakavarga prastara: rows sum to the BAV, eight contributors",
       all(len(pr[p]) == 8 for p in pr) and all([sum(pr["Sun"][w][sg] for w in pr["Sun"]) for sg in pr["Sun"]["Sun"]] == list(a["bhinnashtakavarga"]["Sun"]["by_sign"].values()) for _ in [0]))
 try:
-    call("dba_ashtakavarga", **B, **GN, variant="bphs"); check("ashtakavarga rejects an unknown variant", False)
+    call("dba_ashtakavarga", **B, **GN, variant="raman"); check("ashtakavarga rejects an unknown variant", False)
 except Exception:
     check("ashtakavarga rejects an unknown variant", True)
 ssa = data(call("dba_sade_sati_overlay", **B, **GN))
@@ -423,6 +423,23 @@ check("partial shadbala: seven planets, parts in range, sums add up, nothing lik
               and abs(v["sum_of_built_parts"] - (v["uccha"] + v["kendradi"] + v["naisargika"] + v["dig"])) < 0.011 for v in sb["virupas"].values())
       and "total / rupa / strong verdict" in sb["not_built"] and "total" not in sb["virupas"]["Sun"], sb["virupas"]["Sun"])
 check("partial shadbala: lagna agrees with the yoga tool", sb["lagna"]["sign"] == data(call("dba_yoga_activation", **B, **GN))["lagna"]["sign"])
+
+
+# ---- sodhana and Kakshya through the tool
+so = data(call("dba_ashtakavarga", **B, **GN, include_sodhana=True, transit_at="2026-12-01T12:00"))
+pl = so["sodhana"]["planets"]
+check("ashtakavarga sodhana: reductions never raise a value, pindas add up (sodhya = rasi + graha), and every planet is present",
+      set(pl) == set(so["bhinnashtakavarga"]) and all(
+          all(pl[p]["trikona"][sg] <= so["bhinnashtakavarga"][p]["by_sign"][sg] and pl[p]["ekadhipatya"][sg] <= pl[p]["trikona"][sg] for sg in pl[p]["trikona"])
+          and pl[p]["sodhya_pinda"] == pl[p]["rasi_pinda"] + pl[p]["graha_pinda"] for p in pl))
+check("ashtakavarga transit rows carry the Kakshya (1..8) with its lord and whether the lord gives a bindu",
+      all(1 <= r["kakshya"]["index"] <= 8 and r["kakshya"]["lord"] in ("Saturn", "Jupiter", "Mars", "Sun", "Venus", "Mercury", "Moon", "Lagna")
+          and isinstance(r["kakshya"]["lord_gives_bindu"], bool) for r in so["transit"]["planets"].values()))
+for badk in ({"rasimana": "x"}, {"occupancy": "y"}):
+    try:
+        call("dba_ashtakavarga", **B, **GN, include_sodhana=True, **badk); check("sodhana rejects %s" % badk, False)
+    except Exception:
+        check("sodhana rejects %s" % badk, True)
 
 print("ALL PASSED" if not F else "FAILED %d" % len(F))
 sys.exit(1 if F else 0)

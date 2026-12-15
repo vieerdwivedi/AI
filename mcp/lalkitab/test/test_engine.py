@@ -183,7 +183,7 @@ def test_analyze_shape():
     for k in ("teva", "planets", "debts", "masnui", "sleeping", "cycle", "remedies", "limits", "teva_type", "co_tenants"):
         assert k in a
     assert a["cycle"]["current"]["planet"] == "Venus"
-    assert {d["id"] for d in a["debts"]["debts_pattern_found"]} == {"matru"}
+    assert {d["id"] for d in a["debts"]["debts_pattern_found"]} == {"matru", "rishtedar"}  # Ketu 4; Mercury 1
     assert a["masnui"]["masnui"][0]["makes"].startswith("Masnui Mars")
 
 

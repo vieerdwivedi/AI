@@ -156,6 +156,26 @@ class AgentTests(Base):
         self.assertIn("--monitor", h.stdout)
 
 
+class EntryPointTests(Base):
+    def test_clear_error_when_the_framework_cannot_be_found(self):
+        elsewhere = self.tmp.parent / "a" / "b"
+        elsewhere.mkdir(parents=True)
+        shutil.copy(HERE / "run.py", elsewhere / "run.py")
+        env = {k: v for k, v in os.environ.items() if k != "AGENTFW_HOME"}
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        r = subprocess.run([sys.executable, str(elsewhere / "run.py"), "--once", "hi"], capture_output=True,
+                           text=True, timeout=60, env=env)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("AGENTFW_HOME", r.stderr)
+        self.assertNotIn("Traceback", r.stderr)
+        # ...and pointing AGENTFW_HOME at the framework makes the same copy work
+        env["AGENTFW_HOME"] = str(HERE.parents[1] / "agent-framework")
+        ok = subprocess.run([sys.executable, str(elsewhere / "run.py"), "--config", str(self.config_path),
+                             "--once", "calc 2+2", "--quiet"], capture_output=True, text=True, timeout=60, env=env)
+        self.assertEqual(ok.returncode, 0, ok.stderr)
+        self.assertIn("4", ok.stdout)
+
+
 class DemoTests(Base):
     def test_demo_uses_every_tool_and_stays_isolated(self):
         result = demo.run_demo(self.cfg, echo=lambda *_: None)

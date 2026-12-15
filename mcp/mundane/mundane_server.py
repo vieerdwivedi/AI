@@ -2,7 +2,7 @@
 
 Run as a script (NOT `python -m`), so the folder name `mcp` does not shadow the official `mcp` SDK:
 
-    python mcp/mundane/main.py --http     # streamable-http on 127.0.0.1:8090/mcp
+    python mcp/mundane/main.py --http     # streamable-http on 127.0.0.1:8120/mcp
     python mcp/mundane/main.py            # stdio
 
 Every tool returns plain JSON. Astronomy is exact; interpretation is tradition: see get_evidence_and_limits.

@@ -181,4 +181,4 @@ agent = Agent.from_files(load_config(), session="demo", approver=lambda name, ar
 agent.on(lambda e: print(e["type"]))
 print(agent.run("plan: a; b; c"), agent.progress_bar())
 ```
-Runtime data (sessions, memory, metrics, plan status, trace log) is written under `agent-framework/` and ignored by git.
+Runtime data goes where `agents/configfile.config` says. The defaults keep a new project tidy: everything under `data/` (memory, sessions, plan status, audit trace), metrics under `metrics/`, tool sandbox `workspace/` (all relative to the folder that contains `agents/`). Add `data/` and `metrics/` to that project's `.gitignore`.

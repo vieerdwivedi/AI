@@ -70,7 +70,7 @@ GRAHAS = [
         "dana_classical": "a tawny (kapilā) cow", "dana_popular": ["wheat", "jaggery", "copper vessel", "red cloth"],
         "dana_verification": "verified_online", "stotras": ["Āditya-hṛdayam (Rāmāyaṇa, Yuddha-kāṇḍa; recalled)", "Navagraha stotra by Vyāsa, 'japākusuma-saṅkāśaṃ…' (recalled)"],
         "conduct": ["honour and serve one's father or father-figures", "rise early; some traditions add water offered to the rising Sun (arghya)"],
-        "temple": "Sūriyanār Kōvil (Tamil Nadu)", "temple_verification": "recalled_standard",
+        "temple": "Sūriyanār Kōvil (Tamil Nadu)", "temple_verification": "verified_online",
         "caution": "Ruby is a strong stone in the tradition; see gem_guide before any purchase.",
     },
     {
@@ -85,7 +85,7 @@ GRAHAS = [
         "dana_classical": "a conch (śaṅkha)", "dana_popular": ["rice", "milk", "white cloth", "sugar"],
         "dana_verification": "verified_online", "stotras": ["Navagraha stotra by Vyāsa (recalled)", "Śiva worship on Mondays (popular)"],
         "conduct": ["honour and serve one's mother or mother-figures", "regular sleep and calm routines (modern gloss on the Moon as mind)"],
-        "temple": "Tingaḷūr (Tamil Nadu)", "temple_verification": "recalled_standard",
+        "temple": "Tingaḷūr (Tamil Nadu)", "temple_verification": "verified_online",
         "caution": "Pearl is organic and soft; many 'pearls' sold are cultured, dyed or imitation.",
     },
     {
@@ -100,7 +100,7 @@ GRAHAS = [
         "dana_classical": "a bull", "dana_popular": ["red lentils (masoor)", "red cloth", "sweets"],
         "dana_verification": "verified_online", "stotras": ["Hanumān Chālīsā on Tuesdays (popular)", "Maṅgala stotra / Ṛṇa-mocana stotra (recalled)"],
         "conduct": ["channel anger into exercise or constructive work (modern gloss)", "respect for brothers and land/property matters (popular)"],
-        "temple": "Vaitheeswaran Kōvil (Tamil Nadu)", "temple_verification": "recalled_standard",
+        "temple": "Vaitheeswaran Kōvil (Tamil Nadu)", "temple_verification": "verified_online",
         "caution": "Red coral is a marine organism; ask about sourcing. Mars-related 'dosha' labels carry social weight in marriage matching; see get_dosha('mangala-dosha').",
     },
     {
@@ -115,7 +115,7 @@ GRAHAS = [
         "dana_classical": "gold", "dana_popular": ["mung beans (green gram)", "green cloth"],
         "dana_verification": "verified_online", "stotras": ["Viṣṇu-sahasranāma (popular; Viṣṇu is Budha's presiding deity in the Matsya scheme)"],
         "conduct": ["keep promises and accounts in order; study and honest speech (popular gloss)"],
-        "temple": "Tiruvenkāḍu (Tamil Nadu)", "temple_verification": "secondary_online",
+        "temple": "Tiruvenkāḍu (Tamil Nadu)", "temple_verification": "verified_online",
         "caution": "Emerald is routinely oiled or resin-filled; see gem_buying_safety.",
     },
     {
@@ -130,7 +130,7 @@ GRAHAS = [
         "dana_classical": "yellow cloth", "dana_popular": ["turmeric", "yellow cloth", "chana dal"],
         "dana_verification": "verified_online", "stotras": ["Guru stotras; Dakṣiṇāmūrti stotra (popular)"],
         "conduct": ["respect teachers and elders; support learning"],
-        "temple": "Āluṅguḍi (Tamil Nadu)", "temple_verification": "secondary_online",
+        "temple": "Āluṅguḍi (Tamil Nadu)", "temple_verification": "verified_online",
         "caution": "Yellow sapphire is corundum like ruby and blue sapphire: heat treatment is common.",
     },
     {
@@ -145,7 +145,7 @@ GRAHAS = [
         "dana_classical": "a white horse", "dana_popular": ["white rice", "white cloth"],
         "dana_verification": "verified_online", "stotras": ["Lakṣmī or Durgā worship (jyotish.ws attributes Durgā/Lakṣmī to BPHS for some Rahu-Venus periods)"],
         "conduct": ["respect for women and for the household's comforts; cleanliness (popular gloss)"],
-        "temple": "Kañjanūr (Tamil Nadu)", "temple_verification": "secondary_online",
+        "temple": "Kañjanūr (Tamil Nadu)", "temple_verification": "verified_online",
         "caution": "Diamonds are the most heavily marketed stone; a diamond is not required for any Venus remedy.",
     },
     {

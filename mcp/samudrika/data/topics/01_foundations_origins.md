@@ -80,6 +80,7 @@ stance: legend
 tags: samudra, garga, skanda, kartikeya, ganapati, vishnu, origin, legend
 sources: agni, modi1947, wiki_samudrika, scribd_history
 related: earliest_traces, what_is_samudrika
+summary: Origin stories for the name and the science (Samudra teaching Garga in the Agni Purana; Skanda and the sea; Vishnu as the Brahmin Samudra; the Sea-god); only the first is in a classical text, and none is history.
 
 Where the science got its name is told in several ways, none of them history.
 

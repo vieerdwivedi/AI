@@ -361,11 +361,6 @@ def _row(E: Ephem, loc: Location, options: PanchangOptions, spec_name: str, cat:
     return row
 
 
-def fe_prev_month(months: list[dict[str, Any]], month: dict[str, Any]) -> Optional[dict[str, Any]]:
-    i = months.index(month)
-    return months[i - 1] if i > 0 else None
-
-
 def _in_range(d: date, a: date, b: date) -> bool:
     return a <= d <= b
 
@@ -458,20 +453,14 @@ def build_calendar(E: Ephem, loc: Location, options: PanchangOptions, start: dat
         # Pitru Paksha: Purnima Shraddha and Pratipada..Amavasya Shraddha in amanta Bhadrapada (purnimanta Ashwina) Krishna paksha
         if want("pitru_paksha") and month["number0"] == 5 and not month["adhika"] and (not q or q in "pitru paksha shraddha"):
             for pk, t in [("S", 15)] + [("K", i) for i in range(1, 16)]:
+                ts, te = tithi_interval(E, month, pk, t)
                 if pk == "S":
-                    pm = fe_prev_month(months, month)
-                    if pm is None or pm["adhika"] or pm["number0"] != 5:
-                        pm = month
-                    ts, te = tithi_interval(E, month, "S", 15)
                     nm_ = "Purnima Shraddha"
-                    mon = month
                 else:
-                    ts, te = tithi_interval(E, month, "K", t)
                     nm_ = "Amavasya Shraddha (Sarva Pitru Amavasya)" if t == 15 else f"{data.TITHI_BASE[t - 1]} Shraddha"
-                    mon = month
                 d, info = observance_day(E, loc, options, ts, te, "aparahna", "first")
                 if _in_range(d, start, end):
-                    rows.append(_row(E, loc, options, nm_, "pitru_paksha", d, mon, pk, t, ts, te, info,
+                    rows.append(_row(E, loc, options, nm_, "pitru_paksha", d, month, pk, t, ts, te, info,
                                      "Shraddha is performed in Aparahna (Kutup / Rohina muhurta). A tithi that never touches Aparahna is observed on the day it occurs."))
         # Shukla paksha monthly
         if want("purnima") and (not q or q in "purnima"):

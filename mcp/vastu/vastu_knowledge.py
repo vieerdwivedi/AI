@@ -303,6 +303,7 @@ LIMITATIONS = [
     "Chart-to-direction scoring is a transparent synthesis of classical correspondences (sign directions, dikpala, digbala, dignity). It is NOT a single classical algorithm and gives no predictions.",
     "Never replace structural safety, local building codes, engineering or legal advice with Vastu; do not make costly demolition decisions from this output alone.",
     "Accurate birth time matters: the lagna and 4th house change every ~2 hours. With only a name (vastu_by_name) results are low-confidence.",
+    "Vastu and Jyotish traditions were formulated for the Indian subcontinent (northern hemisphere, Lahiri sidereal). Applying them elsewhere, especially south of the equator, is debated; the tools do not mirror directions.",
 ]
 
 

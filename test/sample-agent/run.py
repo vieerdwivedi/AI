@@ -15,6 +15,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FRAMEWORK = Path(os.environ.get("AGENTFW_HOME") or HERE.parents[1] / "agent-framework")
+if not (FRAMEWORK / "cli.py").is_file():
+    sys.exit(f"Cannot find the agent framework at {FRAMEWORK}.\n"
+             "Set the AGENTFW_HOME environment variable to the agent-framework folder (the one containing cli.py).")
 sys.path.insert(0, str(FRAMEWORK))
 
 from cli import main  # noqa: E402  (the framework's CLI)

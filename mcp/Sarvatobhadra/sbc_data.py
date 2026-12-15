@@ -235,24 +235,25 @@ def border_geometry(rc: tuple[int, int]) -> Optional[dict]:
 SPECIAL_SCHEMES = {
     "phaladeepika_28": {
         "count": 28,
-        "points": {"Janma": 1, "Sampat": 2, "Karma": 10, "Sanghatika": 16, "Samudayika": 18, "Adhana": 19, "Vinashika": 23, "Manasa": 25,
+        "points": {"Janma": 1, "Sampat": 2, "Naidhana": 7, "Karma": 10, "Sanghatika": 16, "Samudayika": 18, "Adhana": 19, "Vinashika": 23, "Manasa": 25,
                    "Jati": 26, "Desha": 27, "Abhisheka": 28},
     },
     "rao_27": {
         "count": 27,
-        "points": {"Janma": 1, "Jati": 4, "Karma": 10, "Desha": 12, "Abhisheka": 13, "Sanghatika": 16, "Samudayika": 18, "Adhana": 19, "Vinashika": 22, "Manasa": 25},
+        "points": {"Janma": 1, "Jati": 4, "Naidhana": 7, "Karma": 10, "Desha": 12, "Abhisheka": 13, "Sanghatika": 16, "Samudayika": 18, "Adhana": 19, "Vinashika": 22, "Manasa": 25},
     },
 }
 SPECIAL_MEANING = {
     "Janma": "birth star, general well-being", "Sampat": "wealth and prosperity", "Karma": "profession and workplace", "Sanghatika": "group and social activity; losses and debts",
     "Samudayika": "overall well-being and results", "Adhana": "family well-being / where one settles", "Vinashika": "destruction, strife with relatives and friends",
-    "Manasa": "state of mind", "Jati": "community and its support", "Desha": "country, support from the home land", "Abhisheka": "power, authority, coronation",
+    "Manasa": "state of mind", "Naidhana": "the 7th star (Vadha tara): danger, death-related matters; Rao reads it with Vinashika in questions of death", "Jati": "community and its support", "Desha": "country, support from the home land", "Abhisheka": "power, authority, coronation",
 }
 # What the classical manuals (Mansagari, as summarised by M.K. Agrawal / Wikipedia) say when each is pierced at the start of a work.
 SPECIAL_VEDHA_TEXT = {
     "Janma": "failure or setback at the start of an undertaking", "Karma": "difficulty and suffering", "Adhana": "affliction of the mind",
     "Vinashika": "strife with relatives and friends", "Samudayika": "various difficulties", "Sanghatika": "losses",
     "Jati": "harm to family or community standing", "Abhijit": "restriction / confinement",
+    "Naidhana": "danger to life or health; Rao reads it, with Vinashika, only together with the dasas and other charts",
 }
 
 # --------------------------------------------------------------------------------------------- classical readings
@@ -264,3 +265,18 @@ GRAHA_VEDHA_TEXT = {
 REF_VEDHA_TEXT = {  # what a pierced natal reference signifies (Mansagari)
     "nakshatra": "travel or purposeless wandering", "akshara": "loss", "svara": "illness", "tithi": "fear", "rasi": "great opposition or serious difficulty",
 }
+
+# spelling variants accepted for the special-nakshatra names
+SPECIAL_ALIASES = {
+    "janma": "Janma", "sampat": "Sampat", "naidhana": "Naidhana", "nidhana": "Naidhana", "vadha": "Naidhana", "vadh": "Naidhana", "karma": "Karma",
+    "sanghatika": "Sanghatika", "samghatika": "Sanghatika", "samudayika": "Samudayika", "adhana": "Adhana", "vinashika": "Vinashika", "vinasika": "Vinashika",
+    "vainasika": "Vinashika", "vainashika": "Vinashika", "vainaasika": "Vinashika", "vinasha": "Vinashika", "manasa": "Manasa", "mansa": "Manasa",
+    "jati": "Jati", "jaati": "Jati", "desha": "Desha", "desa": "Desha", "abhisheka": "Abhisheka", "abhiseka": "Abhisheka",
+}
+
+
+def norm_special(name: str) -> str:
+    k = "".join(ch for ch in name.strip().lower() if ch.isalpha())
+    if k in SPECIAL_ALIASES:
+        return SPECIAL_ALIASES[k]
+    raise ValueError(f"Unknown special nakshatra '{name}'. Use one of {sorted(set(SPECIAL_ALIASES.values()))}")

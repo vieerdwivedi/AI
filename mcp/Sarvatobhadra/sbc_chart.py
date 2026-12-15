@@ -64,6 +64,7 @@ class Moment(BaseModel):
         None, description="Alternative to a real moment: sidereal longitudes 0-360 for Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu (Ketu derived)")
     manual_motion: Optional[Dict[str, str]] = Field(None, description="With manual_longitudes: per graha 'retrograde' | 'swift' | 'mean' (default mean; nodes are always retrograde)")
     manual_weekday: Optional[str] = Field(None, description="With manual_longitudes: weekday name, e.g. 'Thursday' (else weekday-based references are skipped)")
+    manual_lagna: Optional[float] = Field(None, description="With manual_longitudes: sidereal longitude of the ascendant (0-360), needed for lagna/house references")
 
     @field_validator("ayanamsa")
     @classmethod
@@ -113,6 +114,8 @@ class Moment(BaseModel):
                         raise ValueError(f"manual_motion: '{k}': '{v}' invalid (graha name; motion one of {MOTIONS})")
                     mm[kk] = vv
                 self.manual_motion = mm
+            if self.manual_lagna is not None:
+                self.manual_lagna = float(self.manual_lagna) % 360.0
             if self.manual_weekday:
                 wd = self.manual_weekday.strip().capitalize()
                 if wd not in D.VARA_LORDS:
@@ -147,6 +150,7 @@ class Sky:
     local: Optional[str] = None
     weekday: Optional[str] = None
     vara_note: Optional[str] = None
+    lagna: Optional[float] = None  # sidereal ascendant, when place (or manual_lagna) is known
     source: str = "ephemeris"
     notes: list = field(default_factory=list)
 
@@ -246,7 +250,7 @@ def build_sky(m: Moment) -> Sky:
         notes = ["Manual longitudes: motion defaults to 'mean' unless manual_motion says otherwise."]
         if not m.manual_weekday:
             notes.append("No manual_weekday: weekday-based references and the Mercury/Moon phase rules that need none are unaffected, vara is unavailable.")
-        return Sky(lon=lon, motion=motion, ayanamsa=m.ayanamsa, source="manual", weekday=m.manual_weekday, notes=notes)
+        return Sky(lon=lon, motion=motion, ayanamsa=m.ayanamsa, source="manual", weekday=m.manual_weekday, lagna=m.manual_lagna, notes=notes)
     utc = _utc_of(m)
     swe = _swe()
     with _LOCK:
@@ -269,10 +273,17 @@ def build_sky(m: Moment) -> Sky:
         lon["Rahu"], speed["Rahu"] = rahu, rsp
         lon["Ketu"], speed["Ketu"] = (rahu + 180.0) % 360.0, rsp
         wd, note = _weekday(m, utc, jd)
+        lagna = None
+        if m.latitude is not None and m.longitude is not None:
+            try:
+                _, ascmc = swe.houses_ex(jd, m.latitude, m.longitude, b"P", swe.FLG_SIDEREAL)
+                lagna = ascmc[0] % 360.0
+            except Exception:  # polar latitudes: no ascendant
+                lagna = None
     motion = {g: _classify_motion(g, speed[g]) for g in D.GRAHAS}
     loc = _local_of(m, utc)
     return Sky(lon=lon, speed=speed, motion=motion, ayanamsa=m.ayanamsa, ayanamsa_value=ay, jd_ut=jd, utc=utc.strftime("%Y-%m-%d %H:%M:%S UTC"),
-               local=loc.strftime("%Y-%m-%d %H:%M:%S"), weekday=wd, vara_note=note)
+               local=loc.strftime("%Y-%m-%d %H:%M:%S"), weekday=wd, vara_note=note, lagna=lagna)
 
 
 def shift(m: Moment, hours: float) -> Moment:

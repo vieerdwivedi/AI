@@ -25,3 +25,9 @@ Started 2026-12-12. Local, deterministic MCP server (FastMCP; stdio and `--http`
 * Planet-in-house readings are **rule-derived** (dignity + house owners + friendship) instead of 108 hand-written prose entries I could not verify. Curated textual principles are limited to ones read on astrosage.
 * Everything carries an evidence tier: B = named modern compilation, C = commercial/aggregator page, V = variants disagree.
 * No predictions, no medical/legal/financial advice, no "debts" framed as guilt.
+
+## Status: DONE (2026-12-15)
+* 24 tools + prompt + resource; `python mcp/lalkitab/main.py --http` serves on 8080.
+* 69 pytest tests pass (data integrity, engine, MCP protocol over stdio and HTTP). Cross-check vs PyJHora: 300 random births, Ascendant and all nine planet signs, 0 mismatches (PyJHora charts use the TRUE node; compared with node="true").
+* Root Readme updated. requirements.txt and requirements-dev.txt added (nothing installed by this work).
+* Known gaps: varshphal (120-row table not obtained), partial drishti table, Rin rules with author variants, masnui table from one modern source.

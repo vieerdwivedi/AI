@@ -16,14 +16,14 @@ flines-three-long | forehead_lines | m | three long lines | three; 3; three long
 flines-three-gp | forehead_lines | m | three lines (Garuda Purana version) | three; 3 | shubha | longevity; children; comfort | will be happy, have sons and live sixty years | gp_dutt:63
 flines-two-gp | forehead_lines | m | two parallel lines (Garuda Purana abridged) | two; 2; parallel | mixed | longevity | will live to forty | gp_abridged:forehead
 flines-four | forehead_lines | m | four lines | four; 4 | shubha | kingship; longevity | will be a king and live 95 years | bs_iyer:68.75
-flines-broken | forehead_lines | m | broken lines | broken; interrupted; fragmented; discontinuous | ashubha | bad-character | moral lapse (the text says adultery); Garuda Purana: accidental death | bs_iyer:68.76, gp_dutt:63
+flines-broken | forehead_lines | m | broken lines | broken; interrupted; fragmented; discontinuous | ashubha | bad-character | a moral lapse; the Garuda Purana says accidental death | bs_iyer:68.76, gp_dutt:63
 flines-none | forehead_lines | m | no lines | none; no lines; smooth; unlined; without lines | mixed | longevity | will live 90 years | bs_iyer:68.76
 flines-near-hair | forehead_lines | m | lines near the hairline | hairline; near hair; close to hair | mixed | longevity | will live 80 years | bs_iyer:68.76
 flines-five | forehead_lines | m | five lines | five; 5 | mixed | longevity | will live 70 years | bs_iyer:68.77
 flines-equal | forehead_lines | m | lines of equal length | equal; same length; even length | mixed | longevity | will live 60 years | bs_iyer:68.77
 flines-many | forehead_lines | m | many lines | many; numerous; several; lots; deep wrinkles | mixed | longevity | will live 50 years | bs_iyer:68.77
 flines-bent | forehead_lines | m | bent lines | bent; curved; curving; wavy | mixed | longevity | will live 40 years | bs_iyer:68.77
-flines-touch-brows | forehead_lines | m | lines touching the brows | touching brows; touch the brows; brows; eyebrows | ashubha | longevity | will live 30 years | bs_iyer:68.78
+flines-touch-brows | forehead_lines | m | lines touching the brows | touching brows; touching the brows; touch the brows; touches the brows; reaching the brows | ashubha | longevity | will live 30 years | bs_iyer:68.78
 flines-left-bent | forehead_lines | m | lines bent to the left | left; bent left | ashubha | short-life | will live 20 years | bs_iyer:68.78
 flines-short | forehead_lines | m | short lines | short; stubby; brief | ashubha | short-life | will die early | bs_iyer:68.78
 flines-trident | head | m | trident-shaped mark on the head | trident; trishula; pattisha | shubha | wealth; children; longevity | will have riches and children and live 100 years | gp_dutt:63

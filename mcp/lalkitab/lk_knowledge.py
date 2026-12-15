@@ -72,7 +72,7 @@ CONCEPTS = {
 # Remedy themes per planet. origin: 'read' = seen in a source opened for this build; 'recalled' = standard folk theme not re-read
 REMEDY_THEMES = {
     "Sun": [("Do not accept free gifts / charity from others", "read"), ("Float a copper coin in flowing water", "read"), ("Offer wheat or jaggery to monkeys", "read")],
-    "Moon": [("Serve and respect the mother", "recalled"), ("Keep water/milk charity out of the problem window the sources warn about (Moon in 6: no milk charity)", "read"), ("Silver item kept with you", "recalled")],
+    "Moon": [("Serve and respect the mother", "recalled"), ("If the Moon is in house 6, avoid milk charity (a cautionary rule read in Lesson 10)", "read"), ("Silver item kept with you", "recalled")],
     "Mars": [("Fast on Tuesdays", "read"), ("Float red lentils (masoor dal) in flowing water", "read"), ("Help brothers and siblings", "read")],
     "Mercury": [("Gift green bangles or clothes", "read"), ("Float a holed copper coin in flowing water", "read"), ("Respect sisters, daughters, aunts", "recalled")],
     "Jupiter": [("Serve elders, teachers, priests", "recalled"), ("Saffron tilak", "recalled"), ("Do not build a temple/idol room inside the house if Jupiter is in 7 (a cautionary rule)", "read")],

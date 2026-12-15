@@ -83,9 +83,10 @@ LEGAL_CONTEXT = [
      "summary": "Sellers should disclose a treatment that is not permanent, that creates special care requirements, or that significantly affects the stone's value.",
      "implication": "Ask for treatment information in writing. Other countries have their own rules.", "sources": ["ftc_gems", "gia_ruby"], "verification": "verified_online"},
     {"id": "state-anti-superstition", "jurisdiction": "India (some states)", "item": "State laws against exploitative 'black magic' and inhuman practices (e.g. Maharashtra 2013; Karnataka 2017)",
-     "summary": "Several states have enacted laws against fraudulent or harmful occult practices. Their scope and enforcement differ and were not read here.",
+     "summary": "Maharashtra's Act No. XXX of 2013 (enacted 20 December 2013, per IndiaCode) prohibits human sacrifice and the 'inhuman, evil and aghori practices and black magic' listed in its Schedule, and its definitions refer to the Drugs and Magic Remedies Act 1954. "
+                "Karnataka's Prevention and Eradication of Inhuman Evil Practices and Black Magic bill passed its assembly on 16 November 2017 and is cited as the 2017 Act (the pages seen do not give its commencement date). Scope and enforcement differ by state; the Schedules were not read in full here.",
      "implication": "A practitioner who threatens, coerces, abuses or demands harmful acts may be committing an offence; check the law in your state.",
-     "sources": [], "verification": "recalled_standard"},
+     "sources": ["maharashtra_act_2013", "karnataka_act_2017_news"], "verification": "verified_online"},
 ]
 LEGAL_NOTE = "This is general information, not legal advice. Laws change; check the current text and seek a lawyer or consumer forum for a dispute."
 

@@ -16,7 +16,7 @@ from mcp.client.streamable_http import streamablehttp_client
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = str(ROOT / "main.py")
-EXPECTED = 26
+EXPECTED = 28
 
 
 def parse(result):
@@ -111,7 +111,7 @@ class TestHttp(unittest.TestCase):
         out = subprocess.run([sys.executable, MAIN, "--help"], capture_output=True, text=True, cwd=str(ROOT), timeout=60)
         self.assertEqual(out.returncode, 0)
         self.assertIn("--http", out.stdout)
-        self.assertIn("8003", out.stdout)
+        self.assertIn("8008", out.stdout)
 
 
 if __name__ == "__main__":

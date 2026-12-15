@@ -1,0 +1,152 @@
+{
+ "note": "A rough timeline. 'check' says how the date was confirmed (see sources.json). Dates for Indian texts are approximate and many are disputed.",
+ "events": [
+  {
+   "when": "First Babylonian dynasty (2nd millennium BC)",
+   "what": "Babylonian clay-tablet physiognomic omen manuals (First Babylonian dynasty)",
+   "tradition": "world",
+   "source": "wiki_physiognomy",
+   "check": "web"
+  },
+  {
+   "when": "4th-3rd c. BC",
+   "what": "Pseudo-Aristotelian Physiognomonica, earliest surviving Greek treatise",
+   "tradition": "world",
+   "source": "pseudo_aristotle",
+   "check": "web"
+  },
+  {
+   "when": "undated (early Buddhist)",
+   "what": "Ambattha Sutta (DN 3) and Lakkhana Sutta (DN 30): the 32 marks of a Great Man",
+   "tradition": "buddhist",
+   "source": "dn30",
+   "check": "web"
+  },
+  {
+   "when": "2nd c. AD",
+   "what": "Polemon of Laodicea writes on physiognomy",
+   "tradition": "world",
+   "source": "wiki_physiognomy",
+   "check": "web"
+  },
+  {
+   "when": "4th c. AD",
+   "what": "Adamantius abridges Polemon in Alexandria",
+   "tradition": "world",
+   "source": "jewish_enc_adamantius",
+   "check": "web"
+  },
+  {
+   "when": "6th c. AD",
+   "what": "Varahamihira's Brihat Samhita: chapters 68-70 on the marks of men, the five great men and women",
+   "tradition": "indian",
+   "source": "bs_iyer",
+   "check": "web"
+  },
+  {
+   "when": "10th c. AD",
+   "what": "Utpala's commentary on the Brihat Samhita quotes verses ascribed to Samudra",
+   "tradition": "indian",
+   "source": "modi1947",
+   "check": "reference"
+  },
+  {
+   "when": "c. 1160-1175",
+   "what": "Samudrika-tilaka begun by Durlabharaja and completed by Jagaddeva",
+   "tradition": "indian",
+   "source": "wiki_samudrika",
+   "check": "web"
+  },
+  {
+   "when": "1507",
+   "what": "Oldest manuscript with a commentary: a Jain Samudrika-lakshana with Hindi commentary",
+   "tradition": "jain",
+   "source": "wiki_samudrika",
+   "check": "web"
+  },
+  {
+   "when": "c. 1700",
+   "what": "Samudrika-chintamani of Madhava Shrigramakara",
+   "tradition": "indian",
+   "source": "wiki_samudrika",
+   "check": "web"
+  },
+  {
+   "when": "1772",
+   "what": "Lavater's first essays on physiognomy",
+   "tradition": "world",
+   "source": "wiki_physiognomy",
+   "check": "web"
+  },
+  {
+   "when": "1800",
+   "what": "Nepalese Samudrika-maha-shastra manuscript (32 chapters, dialogue of Ganga and Samudra)",
+   "tradition": "indian",
+   "source": "wiki_samudrika",
+   "check": "web"
+  },
+  {
+   "when": "1847-1848",
+   "what": "Samudrika-tantra from Mithila",
+   "tradition": "indian",
+   "source": "wiki_samudrika",
+   "check": "web"
+  },
+  {
+   "when": "1894",
+   "what": "Cheiro's Language of the Hand: the Western popular palmistry layer",
+   "tradition": "world",
+   "source": "cheiro",
+   "check": "reference"
+  },
+  {
+   "when": "1911",
+   "what": "Criminal Man (Lombroso): physiognomy in criminology",
+   "tradition": "world",
+   "source": "nlm_physiognomy",
+   "check": "web"
+  },
+  {
+   "when": "1949",
+   "what": "Forer's classroom demonstration of the fallacy of personal validation",
+   "tradition": "science",
+   "source": "forer1949",
+   "check": "registry"
+  },
+  {
+   "when": "1974",
+   "what": "Wilson and Mather test the life line on 51 cadavers; no correlation",
+   "tradition": "science",
+   "source": "wilson_mather1974",
+   "check": "reference"
+  },
+  {
+   "when": "2014-2015",
+   "what": "Olivola et al. and Todorov et al. on social attributions from faces",
+   "tradition": "science",
+   "source": "todorov2015",
+   "check": "registry"
+  },
+  {
+   "when": "2016",
+   "what": "Zysk, The Indian System of Human Marks (Brill)",
+   "tradition": "scholarship",
+   "source": "zysk2016",
+   "check": "reference"
+  },
+  {
+   "when": "2019",
+   "what": "Lucas et al.: 60 cadavers, life line length and age at death, no correlation",
+   "tradition": "science",
+   "source": "lucas2019",
+   "check": "registry"
+  },
+  {
+   "when": "2026-10",
+   "what": "A commercial 'AI face reading' service mapped to Brihat Samhita chapters 68-70 is announced (press release)",
+   "tradition": "modern",
+   "source": "faceshastra_pr",
+   "check": "web"
+  }
+ ]
+}

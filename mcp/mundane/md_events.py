@@ -138,7 +138,7 @@ def solar_ingress_jd(year: int, sign_index: int, zodiac: str, ayanamsa: str) -> 
     if y != year:
         jd += 365.2422 * (year - y)
         jd = A.find_sun_longitude(target, jd, zodiac, ayanamsa)
-    return jd
+    return jd + 1e-5  # one second past the boundary so the Sun reads as inside the new sign, never at 359.99999 of the old one
 
 
 def list_solar_ingresses(year: int, zodiac: str, ayanamsa: str, tz: Optional[str]) -> dict[str, Any]:
@@ -154,6 +154,7 @@ def list_solar_ingresses(year: int, zodiac: str, ayanamsa: str, tz: Optional[str
         if zodiac == "sidereal":
             row["sankranti"] = f"{A.SIGNS_SKT[s]} Sankranti"
         rows.append(row)
+    rows.sort(key=lambda r: r["jd_ut"])
     return {"year": year, "zodiac": zodiac, "ayanamsa": ayanamsa if zodiac == "sidereal" else None, "ingresses": rows,
             "note": "Moments are exact Sun-ingress times for the chosen zodiac; a sidereal list year can contain the Makara Sankranti of January and the Dhanu Sankranti of December."}
 
@@ -288,7 +289,7 @@ def eclipses_between(a: float, b: float, zodiac: str, ayanamsa: str, tz: Optiona
             row["same_saros_previous"] = A.jd_to_dt(prev).date().isoformat() if prev else None
             row["same_saros_next"] = A.jd_to_dt(nxt).date().isoformat() if nxt else None
             if lat is not None and lng is not None:
-                row["local"] = _local_eclipse(mx, solar, lat, lng, tz)
+                row["at_location"] = _local_eclipse(mx, solar, lat, lng, tz)
             rows.append(row)
             t = mx + 20.0
     rows.sort(key=lambda r: r["jd_ut"])

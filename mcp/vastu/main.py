@@ -1,7 +1,7 @@
 """Entry point for the Vastu (Vastu Shastra x Jyotish: astrology of a person) MCP server.
 
     python mcp/vastu/main.py                       # stdio (MCP clients that launch the server themselves)
-    python mcp/vastu/main.py --http                # separate server: http://127.0.0.1:8080/mcp
+    python mcp/vastu/main.py --http                # separate server: http://127.0.0.1:8110/mcp
     python mcp/vastu/main.py --http --port 9080    # other port
     python mcp/vastu/main.py --http --host 0.0.0.0 # reachable from other machines (no authentication: trusted networks only)
 
@@ -22,7 +22,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Vastu MCP server: Vastu Shastra x Jyotish, Swiss Ephemeris + classical rule tables")
     parser.add_argument("--http", action="store_true", help="serve over streamable-http instead of stdio")
     parser.add_argument("--host", default=os.getenv("VASTU_MCP_HOST", "127.0.0.1"), help="bind address (http only)")
-    parser.add_argument("--port", type=int, default=int(os.getenv("VASTU_MCP_PORT", "8080")), help="port (http only)")
+    parser.add_argument("--port", type=int, default=int(os.getenv("VASTU_MCP_PORT", "8110")), help="port (http only)")
     args = parser.parse_args()
 
     if args.http:

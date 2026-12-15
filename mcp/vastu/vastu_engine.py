@@ -171,7 +171,7 @@ def _norm_map(res: Dict[str, Any]) -> Dict[str, float]:
     return {r["direction"]: r["normalized"] for r in res["ranking"]}
 
 
-def nearest_auspicious_padas(bearing: float, n: int = 2, max_gap: float = 70.0) -> List[Dict[str, Any]]:
+def nearest_auspicious_padas(bearing: float, n: int = 3, max_gap: float = 70.0) -> List[Dict[str, Any]]:
     cands = []
     for g, (side, i) in enumerate(D.PADA_ORDER):
         name, effect, val = D.PADAS[side][i]
@@ -287,7 +287,7 @@ def fourth_house(ch: CH.Chart) -> Dict[str, Any]:
     def add(rule: str, tone: str, text: str) -> None:
         ind.append({"rule": rule, "tone": tone, "indication": text})
 
-    if lr["house"] in (1, 4, 5, 7, 9, 10, 11) or lr["dignity"] in ("exalted", "own sign"):
+    if lr["house"] in (1, 4, 5, 7, 9, 10) or lr["dignity"] in ("exalted", "own sign"):
         add("R1", "supportive", f"4th lord {lord} sits in house {lr['house']} ({lr['dignity']}): classically supportive for owning/holding a home.")
     if lr["house"] in (6, 8, 12):
         add("R2", "caution", f"4th lord {lord} is in house {lr['house']} (dusthana): friction, delay or expense around property/home.")
@@ -481,9 +481,9 @@ def property_timing(ch: CH.Chart, from_year: int, to_year: int) -> Dict[str, Any
             if ad["end"] < win_a or ad["start"] > win_b:
                 continue
             pts = (2 if md["lord"] in primary else 1 if md["lord"] in secondary else 0) + (2 if ad["lord"] in primary else 1 if ad["lord"] in secondary else 0)
-            if pts >= 3:
+            if pts >= 3 or (pts == 2 and ad["lord"] in primary):
                 windows.append({"mahadasha": md["lord"], "antardasha": ad["lord"], "start": ad["start"].strftime("%Y-%m-%d"), "end": ad["end"].strftime("%Y-%m-%d"),
-                                "strength": "strong" if pts == 4 else "supportive",
+                                "strength": "strong" if pts == 4 else "supportive" if pts == 3 else "mild",
                                 "why": f"MD {md['lord']} ({'4th lord/occupant' if md['lord'] in primary else 'Mars/11th lord' if md['lord'] in secondary else 'unrelated'}), "
                                        f"AD {ad['lord']} ({'4th lord/occupant' if ad['lord'] in primary else 'Mars/11th lord' if ad['lord'] in secondary else 'unrelated'})",
                                 "_s": ad["start"], "_e": ad["end"]})

@@ -21,7 +21,8 @@ GUIDE: dict = {
         "corners": "A corner vowel is also struck by a graha in the last pada of the earlier and the first pada of the later nakshatra beside it (a: Bharani/Krittika 23d20'-30d Aries; "
                    "aa: Ashlesha/Magha; i: Vishakha/Anuradha; ee: Shravana/Dhanishta).",
         "verified": "Transcribed from the printed chakra on Wikipedia and checked against Rao's worked examples (Saturn in Punarvasu; Kennedy Jr.; Rajiv Gandhi 1984/1989) and the "
-                    "Phaladeepika Mrigashira example: all reproduce cell for cell (see tests).",
+                    "Phaladeepika Mrigashira example: all reproduce cell for cell (see tests). Rao's Rajiv Gandhi example also fixes the 27-star special counts: for a Purva Phalguni native "
+                    "Purva Ashadha is the karma star (10th) and Dhanishta the abhisheka star (13th).",
     },
     "vedha_lines": (
         "From the nakshatra a graha occupies three lines run inward: FRONT (straight across to the opposite wall), LEFT and RIGHT (diagonals). Left is the diagonal on the zodiacal "
@@ -40,7 +41,8 @@ GUIDE: dict = {
         "'swift' (atichari/shighra) without a number. Mean motion: Mars 0.524, Jupiter 0.0831, Saturn 0.0335, Mercury and Venus 0.9856 (the Sun's mean, which is their geocentric mean). "
         "Rahu/Ketu are always retrograde, Sun/Moon always direct."),
     "nature": {
-        "natural": "Malefic: Saturn, Sun, Mars, Rahu, Ketu. Benefic: Jupiter, Venus. Moon and Mercury are conditional.",
+        "natural": "Malefic: Saturn, Sun, Mars, Rahu, Ketu. Benefic: Jupiter, Venus. Moon and Mercury are conditional. Note that Rao's own text simply lists Moon, Mercury, Jupiter and Venus as "
+                   "benefic: moon_rule=always_benefic with mercury_rule=always_benefic reproduces that; the defaults add the classical phase/company conditions.",
         "moon": "tithi_band (default, the manuals' precise boundary): malefic from Krishna Ekadashi through Shukla Chaturthi (tithi 26-30 and 1-4), benefic Shukla Panchami to Krishna Dashami. "
                 "paksha: waning (tithi 16-30) malefic, as Phaladeepika words it. always_benefic: ignore phase.",
         "mercury": "with_malefic (default): malefic when in the same sign as a natural malefic. always_benefic: Phaladeepika's literal list (only Saturn, Sun, Rahu, Ketu, Mars malefic).",
@@ -51,7 +53,10 @@ GUIDE: dict = {
     "references": {
         "natal_points": "janma nakshatra (Moon's star), rasi (Moon's sign unless another is given), first akshara and vowel of the name, janma tithi group, janma vara; optionally special nakshatras "
                         "and the 'karma tithi' (10 x (Moon-Sun) -> tithi) and 'dhana tithi' (2 x (Moon-Sun) -> tithi) that Rao uses for career and wealth questions.",
-        "special_nakshatras": "Counted from janma = 1. phaladeepika_28 (default, Abhijit counted): Sampat 2, Karma 10, Sanghatika 16, Samudayika 18, Adhana 19, Vinashika 23, Manasa 25, Jati 26, Desha 27, Abhisheka 28. "
+        "lagna_and_houses": "With a natal place the lagna sign is added as a reference (Rao: 'the rasi occupied by lagna or any house of interest'), and `houses` (e.g. [5, 10]) adds the sign of those "
+                            "houses counted whole-sign from the lagna. Arudha lagna, GL and other special points can be passed as `extra_rasis`.",
+        "special_nakshatras": "Counted from janma = 1. Both schemes also carry Naidhana (7th, the Vadha tara; Rao's 'naidhana nakshatra' of example 8). Names accepted with variant spellings "
+                              "(Vainasika = Vinashika, Vadha = Naidhana). phaladeepika_28 (default, Abhijit counted): Sampat 2, Karma 10, Sanghatika 16, Samudayika 18, Adhana 19, Vinashika 23, Manasa 25, Jati 26, Desha 27, Abhisheka 28. "
                               "rao_27 (Abhijit skipped): Jati 4, Karma 10, Desha 12, Abhisheka 13, Sanghatika 16, Samudayika 18, Adhana 19, Vinashika 22, Manasa 25. Both are published; they conflict.",
         "name": "Roman names are read phonetically in the Indian way; d and t are taken as dental, so retroflex ड/ट need the `akshara` override (or Devanagari input). Vowel-initial names use the 'a' akshara cell.",
         "letters_without_a_cell": "Fourteen consonants (and the conjunct tra) have no cell of their own. b, sh, Sh live with v, s, kh. gha, chha, nga (and tra) are pierced by a planet in Ardra; Na and Tha by one in Hasta; dha, pha, Dha by one in "

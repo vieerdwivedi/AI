@@ -52,13 +52,13 @@ class AgentConfig:
 class PlanningConfig:
     enabled: bool = True
     # JSON file rewritten on every plan change (progress, bar, checklist) - poll it from any UI
-    status_file: str = "agent-framework/state/plan_status.json"
+    status_file: str = "data/plan_status.json"
 
 
 @dataclass
 class ToolsConfig:
     enabled: str = "current_time, calculator"
-    workspace: str = "agent-framework"
+    workspace: str = "workspace"  # sandbox for read_file / list_files (and custom tools)
     custom_module: str = ""
 
     @property
@@ -69,11 +69,11 @@ class ToolsConfig:
 @dataclass
 class MemoryConfig:
     enabled: bool = True
-    memory_file: str = "agent-framework/memory/long_term.json"
+    memory_file: str = "data/memory.json"
     top_k: int = 4
     max_items: int = 500
     max_inject_tokens: int = 400
-    session_dir: str = "agent-framework/sessions"
+    session_dir: str = "data/sessions"
     autosave: bool = True
 
 
@@ -123,7 +123,7 @@ class MonitorConfig:
 @dataclass
 class LoggingConfig:
     level: str = "WARNING"
-    trace_file: str = "agent-framework/logs/trace.jsonl"  # blank = off
+    trace_file: str = "data/trace.jsonl"  # blank = off
 
 
 @dataclass

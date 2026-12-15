@@ -5,7 +5,7 @@ Everything is rule-based tradition with the rule, source tier and any school dis
 Run as a script (NOT `python -m`) so the folder name `mcp` does not shadow the official `mcp` SDK:
 
     python mcp/vastu/main.py            # stdio
-    python mcp/vastu/main.py --http     # streamable-http on 127.0.0.1:8080/mcp
+    python mcp/vastu/main.py --http     # streamable-http on 127.0.0.1:8110/mcp
 """
 
 from __future__ import annotations

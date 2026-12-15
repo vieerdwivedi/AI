@@ -20,7 +20,7 @@
  "bs_sanskrit": {
   "short": "Brihat Samhita (Sanskrit, wisdomlib)",
   "citation": "Brihat-samhita, Sanskrit text with word analysis, wisdomlib.org (chapters 67-70)",
-  "url": "https://de.wisdomlib.org/hinduism/book/brihat-samhita-sanskrit/d/doc1218100.html",
+  "url": "https://de.wisdomlib.org/hinduism/book/brihat-samhita-sanskrit/d/doc1220134.html",
   "check": "web",
   "note": "Only snippets were seen; the translation above was not compared verse by verse with the Sanskrit."
  },
@@ -68,9 +68,8 @@
  "modi1947": {
   "short": "Modi 1947, Karlakkhan Samudrik Shastra",
   "citation": "Prafullakumar Modi, Karlakkhan Samudrik Shastra, Bharatiya Gyanpith, 1947 (Jain Samudrika text with introduction; seen on jainqq.org)",
-  "url": "https://jainqq.org/explore/020437/13",
   "check": "web",
-  "note": "Introduction seen only as a search snippet: the Agni Purana (p. 243) says Samudra taught the marks to Garga; Varahamihira treats them in chapters 67-69 and Utpala quotes verses ascribed to Samudra; Jinasena's Harivamsa Purana names Sagara as author of a nara-lakshana text."
+  "note": "Introduction seen only as a search snippet: the Agni Purana (p. 243) says Samudra taught the marks to Garga; Varahamihira treats them in chapters 67-69 and Utpala quotes verses ascribed to Samudra; Jinasena's Harivamsa Purana names Sagara as author of a nara-lakshana text. (found via a jainqq.org page; exact link not kept)"
  },
  "tamil_samudrika": {
   "short": "Samudrika Lakshanam (Tamil Digital Library)",
@@ -95,8 +94,8 @@
  },
  "piyatan_dn30": {
   "short": "Piya Tan on DN 30",
-  "citation": "Piya Tan, 'Lakkhana Sutta: The Discourse on the Marks', SD 36.9 (2007, 2011), dharmafarer.org",
-  "url": "https://dharmafarer.org/wordpress/wp-content/uploads/2010/02/36.9-Lakkhana-S-d30-piya.pdf",
+  "citation": "Piya Tan, 'Lakkhana Sutta: The Discourse on the Marks', SD 36.9 (Piya Tan's Dharma Digest collection on archive.org)",
+  "url": "https://archive.org/download/piya-tan-oke/PIYA%20TAN%20OKE.rar/PIYA%20TAN%20OKE%2FSUTTA%2FSD%2F36.9-Lakkhana-S-d30-piya.pdf",
   "check": "web",
   "note": "Seen as a search snippet only. A forum summary reports that Tan argues the 32 marks are neither distinctly Buddhist nor distinctly Brahmanical in origin; not verified against the PDF."
  },
@@ -246,15 +245,13 @@
  "scribd_history": {
   "short": "History of Palmistry (Scribd)",
   "citation": "Anonymous essay 'History of Palmistry' on Scribd: origin legends (Samudra; Skanda and Ganapati; Vishnu as the Brahmin Samudra; Samudrika Tilaka) and the claim that Meghavijayagani's Hastasanjivani credits sage Samudra",
-  "url": "https://www.scribd.com/document/323590724/History-Palmistry-pdf",
   "check": "web",
-  "note": "A weak, unsigned secondary source: used only for the legends, which are labelled legend."
+  "note": "A weak, unsigned secondary source: used only for the legends, which are labelled legend. (exact link not kept)"
  },
  "hindu_blog": {
   "short": "hindu-blog on Hasta Samudrika",
   "citation": "'Hasta Samudrika Shastra: Palmistry in Hinduism', hindu-blog.com (Feb 2025): popular overview naming three branches (hasta, anga, stri) and listing texts such as Gargasamhita, Samudrikabhoja, Parasara Samudrikashastra and Hastasanjivani",
-  "url": "https://www.hindu-blog.com/2025/02/hasta-samudrika-shastra-palmistry-in.html",
   "check": "web",
-  "note": "A popular, unsigned blog post. Used only for the modern three-way division of the subject; its list of ancient treatises was not checked."
+  "note": "A popular, unsigned blog post. Used only for the modern three-way division of the subject; its list of ancient treatises was not checked. (exact link not kept)"
  }
 }

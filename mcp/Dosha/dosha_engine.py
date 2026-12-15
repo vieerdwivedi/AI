@@ -302,7 +302,8 @@ def sade_sati_status(moon_sign: int, on: date, ayanamsa: str = "LAHIRI") -> dict
     sat = A.saturn_sign_series(on, on, ayanamsa)[0][1]
     ph = _phase(moon_sign, sat)
     nxt = None
-    series = A.saturn_sign_series(on + timedelta(days=1), on + timedelta(days=366 * 8), ayanamsa)
+    horizon = min(on + timedelta(days=366 * 8), date(A.MAX_YEAR, 12, 31))
+    series = A.saturn_sign_series(on + timedelta(days=1), horizon, ayanamsa) if on < horizon else []
     for d, s in series:
         if _phase(moon_sign, s) != ph:
             nxt = {"date": d.isoformat(), "saturn_sign": c.SIGNS_EN[s], "phase_then": _phase(moon_sign, s)}
@@ -380,7 +381,7 @@ def scan_doshas(ch: c.Chart, mangal_houses: str = "six", ks_method: str = "degre
     ]
     return {"summary": summary, "present_ids": [s["id"] for s in summary if s["status"] != "absent"],
             "details": {"mangal": m, "kala_sarpa": k, "conjunction_doshas": cd, "pitra": p, "kemadruma": ke, "gandmool": g, "gandanta": gs},
-            "warnings": _warn_degrees(ch, True),
+            "warnings": _warn_degrees(ch, True) + ([ch.meta["warning"]] if ch.meta.get("warning") else []),
             "note": "A present dosha is a placement fact with a tiered source, not a prediction. Sade Sati is date-dependent: use sade_sati_status. Remedies live in the remedies MCP; Ashtakoota in the Matching MCP."}
 
 

@@ -57,10 +57,12 @@ def _sky_info(m: Moment, sky) -> dict[str, Any]:
 
 def _refs(natal: Optional[Moment], janma_nakshatra: Optional[str], rasi: Optional[str], name: Optional[str], tithi: Optional[int], vara: Optional[str],
           special_scheme: Optional[str], special_points: Optional[list[str]], extra_nakshatras: Optional[list[str]], extra_rasis: Optional[list[str]],
-          karma_tithi: bool, dhana_tithi: bool, akshara: Optional[str], svara: Optional[str]):
+          karma_tithi: bool, dhana_tithi: bool, akshara: Optional[str], svara: Optional[str], include_lagna: bool = True, houses: Optional[list[int]] = None):
     info: dict[str, Any] = {}
+    if houses and natal is None:
+        raise E.SBCError("`houses` needs a `natal` moment (the houses are counted from its lagna). Without one, give the house signs as `extra_rasis`.")
     if natal is not None:
-        refs, info = E.refs_from_natal(natal, name, "moon", special_scheme, special_points, karma_tithi, dhana_tithi, akshara, svara)
+        refs, info = E.refs_from_natal(natal, name, "moon", special_scheme, special_points, karma_tithi, dhana_tithi, akshara, svara, include_lagna, houses)
         for nk in extra_nakshatras or []:
             n = D.norm_nak(nk)
             refs.append({"id": f"extra_nakshatra_{n.lower().replace(' ', '_')}", "type": "nakshatra", "label": f"Nakshatra {n}", "nakshatra": n, "cell": D.CELL_OF[("nakshatra", n)]})
@@ -130,11 +132,13 @@ def get_sbc_transit(transit: Moment, school: str = "all_three", moon_rule: str =
 
 @tool
 def get_natal_references(natal: Moment, name: Optional[str] = None, special_scheme: Optional[str] = "phaladeepika_28", special_points: Optional[list[str]] = None,
-                         karma_tithi: bool = False, dhana_tithi: bool = False, akshara: Optional[str] = None, svara: Optional[str] = None) -> dict[str, Any]:
+                         karma_tithi: bool = False, dhana_tithi: bool = False, akshara: Optional[str] = None, svara: Optional[str] = None,
+                         include_lagna: bool = True, houses: Optional[list[int]] = None) -> dict[str, Any]:
     """The native's reference points on the chakra from a birth moment: janma nakshatra and its cell, Moon sign, janma tithi group, janma vara, the special nakshatras
     (default Karma, Sanghatika, Samudayika, Adhana, Vinashika; `special_scheme` phaladeepika_28 or rao_27; `special_points` picks others e.g. Jati, Desha, Abhisheka, Manasa, Sampat),
-    optional name akshara/svara (`akshara` Devanagari and `svara` override the phonetic reading) and optionally Rao's karma/dhana tithi."""
-    refs, info = _refs(natal, None, None, name, None, None, special_scheme, special_points, None, None, karma_tithi, dhana_tithi, akshara, svara)
+    optional name akshara/svara (`akshara` Devanagari and `svara` override the phonetic reading) and optionally Rao's karma/dhana tithi. Also the lagna sign (needs latitude/longitude; `include_lagna`)
+    and the signs of `houses` of interest counted from the lagna (e.g. [10] for career; whole-sign). Special names accepted: Sampat, Naidhana (7th), Karma, Sanghatika, Samudayika, Adhana, Vinashika (Vainasika), Manasa, Jati, Desha, Abhisheka."""
+    refs, info = _refs(natal, None, None, name, None, None, special_scheme, special_points, None, None, karma_tithi, dhana_tithi, akshara, svara, include_lagna, houses)
     return {"natal": info, "references": [{k: v for k, v in r.items()} for r in refs]}
 
 
@@ -144,13 +148,14 @@ def analyze_transit_vedha(
     tithi: Optional[int] = None, vara: Optional[str] = None, special_scheme: Optional[str] = "phaladeepika_28", special_points: Optional[list[str]] = None,
     extra_nakshatras: Optional[list[str]] = None, extra_rasis: Optional[list[str]] = None, karma_tithi: bool = False, dhana_tithi: bool = False,
     akshara: Optional[str] = None, svara: Optional[str] = None, school: str = "all_three", moon_rule: str = "tithi_band", mercury_rule: str = "with_malefic",
-    sides_include_tithi_vara: bool = False, grahas: Optional[list[str]] = None,
+    sides_include_tithi_vara: bool = False, grahas: Optional[list[str]] = None, include_lagna: bool = True, houses: Optional[list[int]] = None,
 ) -> dict[str, Any]:
     """The core reading: which transiting grahas pierce the native's points at the `transit` moment. Give `natal` (a birth moment) OR the explicit points `janma_nakshatra`, `rasi`,
-    `name`, `tithi` (1-30), `vara` (weekday). Extra points: `extra_nakshatras`, `extra_rasis` (e.g. the 10th house sign), special nakshatras. For every point: the grahas piercing it with
+    `name`, `tithi` (1-30), `vara` (weekday). Extra points: `extra_nakshatras`, `extra_rasis`, special nakshatras, and with `natal` the lagna sign and `houses` of interest (e.g. [5, 10]). For every point: the grahas piercing it with
     direction, nature, strength, classical effect and count reading; status (free / benefic / malefic / mixed / mitigated); and an overall tone and grade (clear, favourable,
     mild_caution, caution, strong_caution). A timing caution, not a prediction."""
-    refs, info = _refs(natal, janma_nakshatra, rasi, name, tithi, vara, special_scheme, special_points, extra_nakshatras, extra_rasis, karma_tithi, dhana_tithi, akshara, svara)
+    refs, info = _refs(natal, janma_nakshatra, rasi, name, tithi, vara, special_scheme, special_points, extra_nakshatras, extra_rasis, karma_tithi, dhana_tithi, akshara, svara,
+                       include_lagna, houses)
     use = None
     if grahas:
         use = [x.strip().capitalize() for x in grahas]
@@ -166,14 +171,14 @@ def analyze_transit_vedha(
 def check_muhurta(
     muhurta: Moment, natal: Optional[Moment] = None, janma_nakshatra: Optional[str] = None, rasi: Optional[str] = None, name: Optional[str] = None,
     special_scheme: Optional[str] = "phaladeepika_28", school: str = "all_three", moon_rule: str = "tithi_band", mercury_rule: str = "with_malefic",
-    sides_include_tithi_vara: bool = False,
+    sides_include_tithi_vara: bool = False, include_lagna: bool = True, houses: Optional[list[int]] = None,
 ) -> dict[str, Any]:
     """Muhurta check for starting a work at `muhurta` (date/time/place). Reads the chakra at that moment against the native's janma nakshatra (+ special nakshatras), rasi and name
     (from `natal` or given explicitly) and also against the muhurta's own tithi group and vara, since the classics test the day itself. Returns the pierced points with graha nature and an
     overall grade; for each malefic-pierced special nakshatra the classical text of what it signifies at the start of a work."""
     tmp = build_sky(muhurta)
     extra_tithi = tmp.tithi
-    refs, info = _refs(natal, janma_nakshatra, rasi, name, None, None, special_scheme, None, None, None, False, False, None, None)
+    refs, info = _refs(natal, janma_nakshatra, rasi, name, None, None, special_scheme, None, None, None, False, False, None, None, include_lagna, houses)
     muh = E.build_references(None, None, None, extra_tithi, tmp.weekday) if tmp.weekday else E.build_references(None, None, None, extra_tithi, None)
     for r in muh:
         r["id"] = "muhurta_" + r["id"]
@@ -188,13 +193,14 @@ def scan_vedha_calendar(
     name: Optional[str] = None, tithi: Optional[int] = None, vara: Optional[str] = None, special_scheme: Optional[str] = "phaladeepika_28", special_points: Optional[list[str]] = None,
     extra_nakshatras: Optional[list[str]] = None, extra_rasis: Optional[list[str]] = None, school: str = "all_three", moon_rule: str = "tithi_band",
     mercury_rule: str = "with_malefic", sides_include_tithi_vara: bool = False, grahas: Optional[list[str]] = None, only: str = "all",
+    include_lagna: bool = True, houses: Optional[list[int]] = None,
 ) -> dict[str, Any]:
     """Windows in time when a transiting graha pierces the native's points, scanning from `start` (a real date/time/place) for `days` at `step_hours` sampling (default 6 h, max 3000
     samples). `only`: 'all', 'malefic' or 'benefic'. Each window gives graha, point, nature, the nakshatra it was in and approximate start/end (to the step). Use `grahas` to limit the scan
     (e.g. ['Moon'] is fast but changes daily; ['Saturn', 'Jupiter', 'Rahu', 'Ketu'] for long windows) and a longer step for slow grahas."""
     if only not in ("all", "malefic", "benefic"):
         raise ValueError("only must be all, malefic or benefic")
-    refs, info = _refs(natal, janma_nakshatra, rasi, name, tithi, vara, special_scheme, special_points, extra_nakshatras, extra_rasis, False, False, None, None)
+    refs, info = _refs(natal, janma_nakshatra, rasi, name, tithi, vara, special_scheme, special_points, extra_nakshatras, extra_rasis, False, False, None, None, include_lagna, houses)
     use = [x.strip().capitalize() for x in grahas] if grahas else None
     if use:
         bad = [x for x in use if x not in D.GRAHAS]

@@ -1,0 +1,5 @@
+# Mundane Astrology MCP: runtime needs (already in the repo's root requirements / .venv)
+mcp>=1.0
+pyswisseph>=2.10
+# tests
+pytest>=8

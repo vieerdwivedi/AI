@@ -9,7 +9,7 @@ shanks-dog | shanks | m | like a dog's or jackal's | dog; jackal; thin; spindly 
 knees-fleshless | knees | m | without flesh | fleshless; bony; sharp; no flesh; without flesh | ashubha | unlucky | will die while travelling (Garuda Purana: sickly) | bs_iyer:68.6, gp_dutt:63
 knees-small | knees | m | small | small; tiny; little | shubha | popularity | will become popular | bs_iyer:68.6
 knees-broad | knees | m | broad | broad; wide; big | ashubha | poverty | will become poor | bs_iyer:68.6
-knees-sunk | knees | m | sunk | sunk; sunken; hollow; deep set | ashubha | hardship | will be subject to women (the text's phrasing) | bs_iyer:68.6
+knees-sunk | knees | m | sunk | sunk; sunken; hollow; deep set | ashubha | hardship | will be under another's control | bs_iyer:68.6
 knees-fleshy | knees | m | covered with flesh | fleshy; padded; covered; plump | shubha | kingship | will be a king | bs_iyer:68.6
 knees-large | knees | m | large | large; big; prominent | shubha | longevity | will live long | bs_iyer:68.6
 rump-large | rump | m | large | large; big; wide; heavy | ashubha | poverty | will be poor | bs_iyer:68.17
@@ -38,7 +38,7 @@ navel-down | navel | m | extending downwards | downward; downwards; vertical dow
 navel-lotus | navel | m | lotus-coloured | lotus; lotus-coloured; pink | shubha | kingship | will be a king | bs_iyer:68.23
 folds-none | belly_folds | m | no skin folds on the belly | no folds; none; without folds; smooth | shubha | kingship | will be a king | bs_iyer:68.24
 folds-one | belly_folds | m | one fold | one; 1; single | ashubha | violent-death | will die wounded by a weapon | bs_iyer:68.24
-folds-two | belly_folds | m | two folds | two; 2; pair | mixed | marriage | will enjoy women (the text's phrasing) | bs_iyer:68.24
+folds-two | belly_folds | m | two folds | two; 2; pair | mixed | marriage | will be fond of pleasures | bs_iyer:68.24
 folds-three | belly_folds | m | three folds | three; 3 | shubha | learning | will become a teacher | bs_iyer:68.24
 folds-four | belly_folds | m | four folds | four; 4 | shubha | learning | will be vastly learned | bs_iyer:68.24
 chest-high-firm | chest | m | high, broad, fleshy and firm | high; broad; fleshy; firm; muscular; wide; barrel | shubha | kingship | will be a king | bs_iyer:68.28

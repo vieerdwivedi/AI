@@ -4,7 +4,7 @@ Run as a script (NOT with `python -m`), so this folder, not the project root, is
 name `mcp` does not shadow the official `mcp` SDK:
 
     python mcp/panchang/main.py            # stdio
-    python mcp/panchang/main.py --http     # streamable-http on 127.0.0.1:8003/mcp
+    python mcp/panchang/main.py --http     # streamable-http on 127.0.0.1:8008/mcp
 
 All calculation is local (pyswisseph). No network access is used at run time.
 """
@@ -28,8 +28,11 @@ import muhurta as mu
 import panchang_day as pd
 import planets as pl
 import render
+import sankalpa as sk
 import special
 from places import known_places, lookup_place
+import csv
+import io
 from state import AYANAMSA_NAMES, Location, PanchangError, PanchangOptions, date_range, parse_date, parse_datetime
 
 mcp = FastMCP("panchang")
@@ -268,6 +271,51 @@ def get_month_panchang(location: Location, year: int, month: int, options: Optio
 
 
 @tool
+def get_sankalpa(location: Location, datetime: Optional[str] = None, options: Optional[PanchangOptions] = None) -> dict:
+    """Panchanga sankalpa for a puja at a moment: 'Parabhava nama samvatsare, Dakshinayane, Hemanta ritau, Kartika maase, Krishna pakshe,
+    Ashtamyam tithau, Bhauma vasare, ... nakshatre, ... yoge, ... karane' built from the live panchang (months follow options.month_system).
+    `datetime` is local time at the place; omit for now. The personal part (name, gotra, purpose) is not generated."""
+    loc, opt, E = _ctx(location, options)
+    dt = parse_datetime(datetime, loc.tz)
+    return {**_meta(loc, opt), **sk.sankalpa(E, loc, opt, dt)}
+
+
+@tool
+def get_panchang_table(location: Location, start_date: str, end_date: str, format: Literal["json", "csv"] = "json",
+                       options: Optional[PanchangOptions] = None) -> dict:
+    """Compact day-by-day Panchang for up to 370 days, for export or planning: date, weekday, sunrise, sunset, moonrise, lunar month
+    (amanta, adhika flagged), paksha, and the tithi / nakshatra / yoga / karana at sunrise with end times, plus the Moon sign.
+    format='csv' returns the same rows as CSV text in `csv`."""
+    loc, opt, E = _ctx(location, options)
+    a, b = parse_date(start_date, loc.tz), parse_date(end_date, loc.tz)
+    days = date_range(a, b, 370)
+    rows = []
+    for d in days:
+        r = pd.brief_day(E, loc, opt, d)
+        f = astro.day_frame(d, loc, opt)
+        month = hc.lunar_month_at(E, f.sunrise)
+        labels = hc.month_labels(month, r["tithi"]["number"])
+        t = render.humanize(r, loc.tz)
+        rows.append({
+            "date": t["date"], "weekday": t["weekday"], "sunrise": t["sunrise"][11:16], "sunset": t["sunset"][11:16],
+            "moonrise": t["moonrise"] or "", "amanta_month": labels["amanta"], "purnimanta_month": labels["purnimanta"],
+            "paksha": t["tithi"]["paksha"], "tithi": t["tithi"]["name"], "tithi_end": t["tithi"]["end"],
+            "nakshatra": t["nakshatra"]["name"], "nakshatra_end": t["nakshatra"]["end"], "yoga": t["yoga"]["name"], "yoga_end": t["yoga"]["end"],
+            "karana": t["karana"]["name"], "karana_end": t["karana"]["end"], "moon_sign": t["moon_sign"],
+        })
+    out: dict[str, Any] = {**_meta(loc, opt), "days": len(rows)}
+    if format == "csv":
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+        out["csv"] = buf.getvalue()
+    else:
+        out["rows"] = rows
+    return out
+
+
+@tool
 def get_new_full_moons(location: Location, start_date: str, end_date: str, options: Optional[PanchangOptions] = None) -> dict:
     """Exact times of new moons (Amavasya) and full moons (Purnima) between two dates (max 400 days), each with the lunar
     month it belongs to (adhika flagged), the Moon's nakshatra and sign."""
@@ -413,7 +461,7 @@ def get_festivals(location: Location, start_date: str, end_date: str, categories
     """Festivals and vratas between two dates (max 400 days) for the location, with the observance rule used and tithi
     times. categories (default major, jayanti, vrat, sankranti, regional): major, jayanti, vrat, ekadashi (Smarta &
     Vaishnava dates + Parana window), pradosh, sankashti, vinayaka_chaturthi, masik_shivaratri, purnima, amavasya,
-    skanda_shashthi, sankranti, regional, eclipse. `search` filters by name (e.g. 'diwali', 'ekadashi')."""
+    skanda_shashthi, pitru_paksha (Shraddha tithis), sankranti, regional, eclipse. `search` filters by name (e.g. 'diwali', 'ekadashi')."""
     loc, opt, E = _ctx(location, options)
     a, b = parse_date(start_date, loc.tz), parse_date(end_date, loc.tz)
     date_range(a, b, 400)

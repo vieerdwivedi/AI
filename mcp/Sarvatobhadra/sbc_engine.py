@@ -349,7 +349,10 @@ def build_references(janma_nakshatra: Optional[str] = None, rasi: Optional[str] 
         add(id="janma_nakshatra", type="nakshatra", label=f"Janma nakshatra {j}", nakshatra=j, cell=D.CELL_OF[("nakshatra", j)])
         if special_scheme:
             sp = special_nakshatras(j, special_scheme)["points"]
-            want = special_points or ["Karma", "Sanghatika", "Samudayika", "Adhana", "Vinashika"]
+            try:
+                want = [D.norm_special(x) for x in special_points] if special_points else ["Karma", "Sanghatika", "Samudayika", "Adhana", "Vinashika"]
+            except ValueError as exc:
+                raise SBCError(str(exc)) from exc
             for pname in want:
                 if pname == "Janma":
                     continue
@@ -394,7 +397,8 @@ def build_references(janma_nakshatra: Optional[str] = None, rasi: Optional[str] 
 
 def refs_from_natal(natal: Moment, name: Optional[str] = None, use: str = "moon", special_scheme: Optional[str] = "phaladeepika_28",
                     special_points: Optional[list[str]] = None, karma_tithi: bool = False, dhana_tithi: bool = False,
-                    akshara: Optional[str] = None, svara: Optional[str] = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+                    akshara: Optional[str] = None, svara: Optional[str] = None, include_lagna: bool = True,
+                    houses: Optional[list[int]] = None) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """References derived from a natal moment: Moon's nakshatra and sign (use='moon'), janma tithi and vara, optional name, karma/dhana tithi."""
     sky = build_sky(natal)
     moon = sky.lon["Moon"]
@@ -415,6 +419,21 @@ def refs_from_natal(natal: Moment, name: Optional[str] = None, use: str = "moon"
             g = D.TITHI_GROUPS[(dt - 1) % 5]
             refs.append({"id": "dhana_tithi", "type": "tithi", "label": f"Dhana tithi {dt} ({g})", "group": g, "tithi": dt, "cell": D.CELL_OF[("tithi", g)]})
             info["dhana_tithi"] = dt
+    lagna_sign = int(sky.lagna // 30) if sky.lagna is not None else None
+    if lagna_sign is not None:
+        info["lagna"] = {"longitude": round(sky.lagna, 4), "sign": D.SIGNS[lagna_sign]}
+        if include_lagna:
+            refs.append({"id": "lagna_rasi", "type": "rasi", "label": f"Lagna rasi {D.SIGNS[lagna_sign]}", "rasi": D.SIGNS[lagna_sign], "cell": D.CELL_OF[("rasi", D.SIGNS[lagna_sign])]})
+    elif include_lagna:
+        info["lagna_note"] = "No lagna: give latitude and longitude (or manual_lagna) to include the ascendant sign as a reference."
+    if houses:
+        if lagna_sign is None:
+            raise SBCError("`houses` needs the lagna: give latitude and longitude with the natal moment (or manual_lagna with manual longitudes).")
+        for h in houses:
+            if not 1 <= int(h) <= 12:
+                raise SBCError(f"house must be 1..12, got {h}")
+            sg = D.SIGNS[(lagna_sign + int(h) - 1) % 12]
+            refs.append({"id": f"house_{int(h)}", "type": "rasi", "label": f"House {int(h)} ({sg})", "rasi": sg, "cell": D.CELL_OF[("rasi", sg)], "house": int(h)})
     if info["moon_in_abhijit_span"]:
         info["abhijit_note"] = "Moon lies in the Abhijit span; the janma star is read as " + janma + " (27-star rule). Abhijit's own cell can be added via extra_nakshatras."
     return refs, info
@@ -522,7 +541,7 @@ def analyze(refs: list[dict[str, Any]], sky: Sky, school: str = "all_three", moo
         "summary": {"tone": tone, "grade": grade, "points_with_unfavourable_vedha": [r["label"] for r in bad], "points_with_favourable_vedha": [r["label"] for r in good],
                     "pierced_point_types": pierced_types, "max_malefics_on_one_point": max_mal,
                     "note": "Grade is a heuristic summary of the classical counts (one pierced point = friction, several together = real caution; a benefic vedha can offset a malefic one). "
-                            "It is a timing caution, not a verdict."},
+                            "The all_three school strikes many cells, so its grades run stricter than classical_single; compare schools before leaning on a grade. It is a timing caution, not a verdict."},
     }, pcs
 
 

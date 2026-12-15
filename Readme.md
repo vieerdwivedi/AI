@@ -46,12 +46,19 @@ project/
 └── mcp/
     ├── dasha/              # Dasha MCP server (13 tools), engine, state, tests
     ├── DBA/                # DBA MCP server (24 tools): dasha timing; see DBA/Readme.md
+    ├── panchang/           # Panchang MCP server (28 tools): daily Panchang, muhurtas, festivals, eclipses, calendar conversion; fully offline; see panchang/README.md; port 8008
     ├── bnn/                # BNN (Bhrigu Nandi Nadi) MCP server (41 tools): planet-to-planet rules with source tiers, transit windows; see bnn/Readme.md and bnn/progress.md; port 8007
     ├── kp/                 # KP (Krishnamurti Paddhati) MCP server (50 tools): Swiss Ephemeris + local KP tables, no web APIs;
                             # progress.md in this folder has the design, research notes and known gaps
     ├── yoga_catalogue/     # Yoga Catalogue MCP server (8 tools): 48 poses, 8 sequences, practice builder; see yoga_catalogue/Readme.md; port 8090
-    └── karma/              # Karma MCP server (26 tools): Sanchita / Prarabdha / Kriyamana-Agami, verified scripture passages, schools, debates;
+    ├── karma/              # Karma MCP server (26 tools): Sanchita / Prarabdha / Kriyamana-Agami, verified scripture passages, schools, debates;
                             # README.md and progress.md in this folder; default port 8060
+    ├── mundane/            # Mundane Astrology MCP server (33 tools): ingress/eclipse/great-conjunction/cycle calculations, nation charts, Jyotisha Samhita
+                            # (Nava Nayaka, Kurma Chakra, graha yuddha), sourced knowledge base with evidence caveat; README.md and progress.md here; default port 8120
+    ├── lalkitab/           # Lal Kitab MCP server (24 tools): fixed-sign teva, pakka ghar, nine debts (rin), masnui planets, sleeping planets, 35-year cycle,
+                            # Swiss Ephemeris chart casting; README.md and progress.md in this folder; default port 8080
+    └── vastu/              # Vastu MCP server (30 tools): Vastu Shastra x Jyotish: 32 entrance padas, 16 zones, rooms, Ayadi, personal direction affinity,
+                            # 4th house, household, griha pravesha / bhumi pujan muhurta; offline (Swiss Ephemeris); README.md and progress.md here; default port 8110
 ```
 
 > The `mcp/` folder must **not** contain an `__init__.py` (it would shadow the official `mcp` SDK).
@@ -90,6 +97,12 @@ Then, in a second terminal from the project root with the venv active:
 | BNN MCP server (stdio) | `python mcp/bnn/main.py` |
 | BNN tests (437 checks, real Swiss Ephemeris) | `python mcp/bnn/test/run_all.py` (or each `mcp/bnn/test/test_*.py` on its own) |
 | BNN server through a real MCP client | `python mcp/bnn/test/try_client.py` (stdio) / `--http` |
+| Panchang MCP server (separate terminal, HTTP, port 8008) | `python mcp/panchang/main.py --http [--host H] [--port P]` (env `PANCHANG_MCP_HOST` / `PANCHANG_MCP_PORT`) |
+| Panchang MCP server (stdio) | `python mcp/panchang/main.py` |
+| Panchang tests (about 300 checks, incl. real protocol runs) | `python mcp/panchang/test/run_all.py` (`--fast` skips the slow files, `-f 04 07` picks files) |
+| Matching MCP server (separate terminal, HTTP, port 8080) | `python mcp/Matching/main.py --http [--host H] [--port P]` (env `MATCHING_MCP_HOST` / `MATCHING_MCP_PORT`) |
+| Matching MCP server (stdio) | `python mcp/Matching/main.py` |
+| Matching tests (78 pytest checks incl. a real MCP protocol run) | `python mcp/Matching/test/run_all.py` |
 | KP tests (566 checks, real Swiss Ephemeris) | `python mcp/kp/test/test_kp.py` |
 | KP server through a real MCP client (stdio) | `python mcp/kp/test/try_client.py` |
 | Agent <-> separate server test (no LLM) | `DASHA_MCP_URL=http://127.0.0.1:8765/mcp python -m agents.tests.test_dasha_http` (server started on that port first) |
@@ -116,6 +129,12 @@ Tools by group (all facts and classical KP rules, never predictions; `lookup_pla
 - **Moment / horary:** `get_ruling_planets`, `get_ruling_planets_timeline`, `cast_horary_chart`, `judge_horary`, `get_transit_snapshot`, `find_boundary_changes`, `get_lagna_changes`, `rectify_birth_time`, `check_birth_time_rules` (Dutta RP Moon linkage + Rule of Origin), `rectify_birth_time_bosmia` (Bosmia RP method), `find_birth_date_candidates` (Bosmia day selection), `get_kp_matching` (Murthy's matching rule), `find_muhurta_windows`.
 - **Options (`state.options`):** `ayanamsa` (KP_NEW default, KP_OLD, LAHIRI, RAMAN, LAHIRI_1940 = alias KP_UTOH, matches published example charts), `node_type` (mean default | true), `significator_method` (kp4level | four_step | six_fold), `include_type_e`, `retrograde_rule` (report_only | ksk_horary_cusp | strict), `cusp_orb_deg` + `cusp_proximity_apply`, `csl_extension` (off | own_bhava | sub_chain | both), `include_outer`, `significator_levels`.
 - Schools disagree: every school-dependent rule is an option, the default is pure KP, and each output names the rule used. Details: `mcp/kp/progress.md`.
+
+## Panchang server: daily Panchang, muhurtas and festival calendar
+`mcp/panchang/` is a local, offline MCP server (28 tools, port 8008) for the five Panchang limbs with exact start/end times, sunrise/sunset/moonrise, lunar months (amanta and purnimanta, adhika masa),
+Vikram/Shaka/Kali years, Rahu Kala and the other muhurtas, Choghadiya, Hora, lagna table, special yogas, Chandra/Tara balam, festivals and vratas (Ekadashi with Parana), eclipses with Sutak,
+Hindu-date conversion, tithi birthdays, a muhurta finder and sankalpa text. Start it with `python mcp/panchang/main.py --http`. It is not yet connected to the orchestrator.
+Validated against Drik Panchang; options, rules and known differences: `mcp/panchang/README.md`.
 
 ## DBA server: dasha timing
 `mcp/DBA/` is a local MCP server (24 tools, port 8003) for dasha periods, uncertainty, other nakshatra dashas, event-rule
