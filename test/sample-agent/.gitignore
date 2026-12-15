@@ -1,5 +1,0 @@
-# files the agent writes at runtime
-data/
-metrics/
-workspace/notes/
-__pycache__/

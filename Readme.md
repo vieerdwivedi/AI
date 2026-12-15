@@ -177,3 +177,5 @@ Details: `mcp/yoga_catalogue/Readme.md`.
 - Packages are never installed by tooling; only `requirements.txt` is edited.
 - Secrets in `.env` are never printed.
 - `progress.md` is updated after every step.
+
+- `test/kp-agent/`: a KP astrology agent on the agent-framework that talks to the KP MCP server (`python test/kp-agent/run.py`; see its README).

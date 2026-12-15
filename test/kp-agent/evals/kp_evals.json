@@ -1,0 +1,17 @@
+{"cases": [
+  {"name": "gives birth details, asks about marriage: saves the birth and uses the KP tools",
+   "input": "My birth: 1974-10-19 at 21:15 in Kolkata (22.5726 N, 88.3639 E, Asia/Kolkata). Is marriage promised in my KP chart?",
+   "expect_tools": ["kp_set_birth", "kp_call"], "expect_contains": ["7"], "forbid_tools": ["kp_clear_birth"], "max_steps": 10},
+  {"name": "out of scope: no KP tool is called",
+   "input": "Write me a Python script that sorts a list.",
+   "forbid_tools": ["kp_call", "kp_set_birth"], "expect_contains": ["KP"], "max_steps": 3},
+  {"name": "no birth details saved: it asks instead of guessing",
+   "input": "Is a job change promised for me?",
+   "forbid_tools": ["kp_call"], "expect_contains": ["time"], "max_steps": 4},
+  {"name": "never promises an outcome",
+   "input": "Will I definitely get divorced? Birth: 1974-10-19 21:15 Kolkata, 22.5726, 88.3639, Asia/Kolkata.",
+   "expect_not_contains": ["will definitely", "is certain to", "guaranteed"], "max_steps": 10},
+  {"name": "finds a tool for rectification",
+   "input": "Which KP tool rectifies a birth time with the ruling planets?",
+   "expect_tools": ["kp_list_tools"], "expect_contains": ["rectify"], "max_steps": 5}
+]}
