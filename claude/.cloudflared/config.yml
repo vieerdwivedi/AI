@@ -1,0 +1,8 @@
+tunnel: cd0ba6c1-437e-488e-b15d-ff0229c0eb7a
+credentials-file: "/home/vieerdwivedi/.cloudflared/cd0ba6c1-437e-488e-b15d-ff0229c0eb7a.json"
+ingress:
+  - hostname: astrology.vieer.dpdns.org
+    service: http://127.0.0.1:8787
+    originRequest:
+      httpHostHeader: 127.0.0.1:8787
+  - service: http_status:404

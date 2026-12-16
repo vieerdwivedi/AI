@@ -1,0 +1,11 @@
+# Secrets (.env is intentionally tracked: keep secrets out of it)
+.env.secret
+cert.pem
+*.pem
+# Cloudflare tunnel credentials (<tunnel-id>.json)
+.cloudflared/*.json
+
+# Generated
+.venv/
+__pycache__/
+*.pyc
