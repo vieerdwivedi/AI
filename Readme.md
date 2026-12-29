@@ -178,4 +178,5 @@ Details: `mcp/yoga_catalogue/Readme.md`.
 - Secrets in `.env` are never printed.
 - `progress.md` is updated after every step.
 
+- `agents/config.env` is the ONE config file for every framework agent; `agents/<name>/` holds each agent (`prompt.md`, optional `tools.py`). Run one with `python agent-framework/run.py --agent <name>`. Current agent: `agents/lalkitab/` (Lal Kitab MCP on port 8080; see its README).
 - `test/kp-agent/`: a KP astrology agent on the agent-framework that talks to the KP MCP server (`python test/kp-agent/run.py`; see its README).

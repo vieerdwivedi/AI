@@ -31,3 +31,9 @@ Started 2026-12-12. Local, deterministic MCP server (FastMCP; stdio and `--http`
 * 69 pytest tests pass (data integrity, engine, MCP protocol over stdio and HTTP). Cross-check vs PyJHora: 300 random births, Ascendant and all nine planet signs, 0 mismatches (PyJHora charts use the TRUE node; compared with node="true").
 * Root Readme updated. requirements.txt and requirements-dev.txt added (nothing installed by this work).
 * Known gaps: varshphal (120-row table not obtained), partial drishti table, Rin rules with author variants, masnui table from one modern source.
+
+## Agent (2026-12-21)
+* `agents/lalkitab/` (prompt.md, evals.json, README.md) on the agent-framework; run `python agent-framework/run.py --agent lalkitab`.
+* One shared config for ALL agents: `agents/config.env`. Framework changes: default config path, `--agent`, `[section:agent]` overrides, per-agent runtime folders, `[mcp]` servers + `agent-framework/mcp_bridge.py` (stdlib MCP client, autostart of local servers, JSON compaction/shrinking).
+* Tests: 41 new tests in `agent-framework/tests/test_agents_mcp.py` (fake MCP server + the real Lal Kitab server); framework suite 171 tests, all pass; Lal Kitab MCP suite 69 pass.
+* Not run with a real LLM (config ships with the mock provider, which cannot call tools); the 8 evals are for a real model.
