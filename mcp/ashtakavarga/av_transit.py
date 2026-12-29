@@ -11,7 +11,7 @@ import av_data as D
 import av_engine as E
 from av_core import AshtakavargaError
 from av_engine import Ctx, fmt, get_ctx, parse_when, sname
-from state import ChartState
+from state import ChartState, parse_sign
 
 
 # ------------------------------------------------------------------------------------------------- helpers
@@ -96,7 +96,6 @@ def transit_overview(state: ChartState, when: Optional[str] = None) -> dict[str,
 def kakshya_for_position(state: ChartState, planet: str, sign: str, degree: float) -> dict[str, Any]:
     ctx = get_ctx(state)
     p = E._planet(planet)
-    from state import parse_sign
     si = parse_sign(sign)
     if not 0 <= degree < 30:
         raise AshtakavargaError("degree must be 0 <= degree < 30 (degrees within the sign)")

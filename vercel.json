@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "main.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{.venv/**,claude/**,agents/**,agent-framework/**,metrics/**,tests/**,mcp/**/test/**,mcp/**/tests/**}"
+    }
+  },
+  "regions": [
+    "bom1"
+  ]
+}

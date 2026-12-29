@@ -3,7 +3,7 @@ name = "astrology-ai"
 version = "0.1.0"
 description = "Astrology MCP servers and LangGraph agents"
 readme = "Readme.md"
-requires-python = ">=3.14"
+requires-python = ">=3.13"
 dependencies = [
     "langchain",
     "langchain-google-genai",
@@ -12,7 +12,9 @@ dependencies = [
     "python-dotenv",
     "mcp>=1.12,<2",
     "PyJHora==5.0.0",
-    "pyswisseph",
+    # pysweph is the same `swisseph` module with prebuilt wheels for 3.13 (what Vercel uses here)
+    "pysweph; python_version < '3.14'",
+    "pyswisseph; python_version >= '3.14'",
     "numpy",
     "python-dateutil",
     "pytz",
@@ -26,3 +28,6 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[tool.vercel]
+entrypoint = "main:app"

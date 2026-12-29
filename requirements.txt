@@ -6,9 +6,11 @@ langchain-mcp-adapters
 python-dotenv
 
 # --- MCP servers ---
-mcp<2
+mcp>=1.12,<2
+uvicorn>=0.30
 PyJHora==5.0.0
-pyswisseph
+pysweph; python_version < '3.14'
+pyswisseph; python_version >= '3.14'
 
 # PyJHora 5.0.0 core runtime dependencies (GUI is not used).
 numpy
